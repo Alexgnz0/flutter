@@ -18,7 +18,12 @@
       "Bash(git init *)",
       "Bash(git config *)",
       "Bash(git add *)",
-      "Bash(git -c commit.gpgsign=false commit -q -m ' *)"
+      "Bash(git -c commit.gpgsign=false commit -q -m ' *)",
+      "Bash(git remote *)",
+      "Bash(git branch *)",
+      "Bash(echo \"remote: $\\(git remote get-url origin\\)\")",
+      "Bash(git push *)",
+      "Bash(git -c commit.gpgsign=false commit -q -m 'chore: permisos locales de Claude Code *)"
     ],
     "additionalDirectories": [
       "/home/agonzalez/Documents/me/labs/flutter",
