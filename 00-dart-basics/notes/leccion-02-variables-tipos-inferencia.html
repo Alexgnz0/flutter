@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 0 · Variables, tipos e inferencia</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L02 · Variables, tipos e inferencia</h1>
+  <div class="meta">
+    <span class="chip">Fase 0 — Dart desde cero</span>
+    <span class="chip">00-dart-basics</span>
+    <span class="chip">~55 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Distinguir <code>var</code>, <code>final</code> y <code>const</code> y cuándo usar cada uno.</li>
+    <li>Conocer los tipos básicos (<code>int</code>, <code>double</code>, <code>num</code>, <code>String</code>, <code>bool</code>, <code>dynamic</code>, <code>Object</code>) y la inferencia de tipos.</li>
+    <li>Dominar la <em>string interpolation</em> y entender por qué el tipado sano de Dart te protege frente al tipado laxo de PHP.</li>
+  </ul>
+</section>
+
+<h2>Declarar variables: <code>var</code>, <code>final</code>, <code>const</code></h2>
+<p>En Dart casi nunca escribes el tipo a mano: declaras con <code>var</code> y el compilador <strong>infiere</strong>
+el tipo del valor inicial, fijándolo para siempre. Una vez inferido <code>int</code>, no puedes asignarle un
+<code>String</code> después. Eso ya es radicalmente distinto a PHP, donde <code>$x</code> puede ser cualquier
+cosa en cualquier momento.</p>
+
+<p class="code-label">Dart</p>
+<pre><code>var count = 10;        // inferred as int
+count = 11;            // OK, same type
+// count = 'eleven';   // COMPILE ERROR: String can't be assigned to int
+
+final name = 'Alexis'; // runtime constant: assigned once, can't reassign
+// name = 'Other';     // COMPILE ERROR: can't assign to a final
+
+const pi = 3.14159;    // compile-time constant: known before running
+
+// You can also write the type explicitly when it helps readability:
+String city = 'Madrid';
+int year = 2026;</code></pre>
+
+<p>La diferencia clave entre <code>final</code> y <code>const</code>: <code>final</code> se calcula en
+<em>runtime</em> (puede ser el resultado de una llamada), mientras que <code>const</code> debe conocerse en
+<em>tiempo de compilación</em>. Por eso <code>final now = DateTime.now();</code> es válido pero
+<code>const now = DateTime.now();</code> no compila.</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p><code>final</code> se parece a una propiedad <code>readonly</code> de PHP 8.1 (asignable una vez). Y
+  <code>const</code> de Dart es más estricto que el <code>const</code>/<code>define()</code> de PHP: no solo
+  prohíbe reasignar, sino que exige que el valor sea <strong>canónico y conocido al compilar</strong>. En
+  Flutter <code>const</code> es además una optimización clave: los widgets <code>const</code> no se reconstruyen.</p>
+</div>
+
+<h2>Tipos básicos</h2>
+<p>Dart tiene un sistema de tipos pequeño y coherente. Los numéricos: <code>int</code> y <code>double</code>,
+ambos subtipos de <code>num</code>. <code>String</code> para texto, <code>bool</code> para
+<code>true</code>/<code>false</code>. En la cima de la jerarquía está <code>Object</code> (todo no nulo lo es),
+y existe <code>dynamic</code> como válvula de escape que <strong>desactiva</strong> la comprobación de tipos.</p>
+
+<p class="code-label">Dart</p>
+<pre><code>int qty = 3;
+double price = 19.95;
+num total = qty * price;   // num accepts both int and double
+
+bool isActive = true;
+String label = 'Order';
+
+Object anything = 'I can hold anything non-null';
+anything = 42;             // OK: Object is the supertype of all
+
+dynamic loose = 'start';   // type checks disabled
+loose = 7;                 // no error
+loose.whatever();          // compiles, but may CRASH at runtime</code></pre>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p><code>dynamic</code> es lo más cercano al <strong>tipado laxo de PHP</strong>: todo vale y los errores
+  saltan en runtime, no al compilar. <code>Object</code>, en cambio, sí está comprobado (debes hacer
+  <em>cast</em> o comprobar el tipo antes de usar métodos específicos). Regla de oro: en PHP <code>dynamic</code>
+  es el default implícito; en Dart es la <strong>excepción</strong> que solo usas cuando no hay alternativa.</p>
+</div>
+
+<h2>String interpolation</h2>
+<p>Para componer strings no concatenas con <code>.</code> como en PHP: usas <em>interpolation</em> con
+<code>$</code>. Para una variable simple, <code>$nombre</code>; para una expresión, <code>${expresion}</code>.</p>
+
+<p class="code-label">Dart</p>
+<pre><code>final user = 'Alexis';
+final items = 3;
+
+print('Hello $user');                 // Hello Alexis
+print('You have ${items + 1} items'); // You have 4 items
+print('Upper: ${user.toUpperCase()}');// Upper: ALEXIS
+
+// Multi-line string with triple quotes:
+final block = '''
+Line one
+Line two
+''';</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>La inferencia no te hace perder seguridad: <code>var x = 5;</code> es <em>exactamente</em> tan tipado como
+  <code>int x = 5;</code>. Escribir el tipo explícito es opcional y se reserva para cuando mejora la legibilidad
+  (por ejemplo, en firmas públicas de funciones y campos de clase).</p>
+</div>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p>Abusar de <code>dynamic</code> (o usarlo sin querer). Si escribes <code>var data = jsonDecode(...);</code>
+  el resultado es <code>dynamic</code>, y a partir de ahí pierdes todo el autocompletado y la red de seguridad
+  del compilador: los fallos se transforman en <em>NoSuchMethodError</em> en runtime, como en PHP. Causa raíz:
+  tratar Dart como si fuera de tipado laxo. Solución: tipa explícitamente o castea pronto al tipo real.</p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>inference</dt><dd>El compilador deduce el tipo a partir del valor inicial; <code>var x = 5</code> es <code>int</code>.</dd>
+  <dt>final</dt><dd>Variable asignable una sola vez, calculada en runtime.</dd>
+  <dt>const</dt><dd>Constante conocida en tiempo de compilación; más estricta que <code>final</code>.</dd>
+  <dt>dynamic</dt><dd>Tipo que desactiva la comprobación estática; los errores pasan a runtime.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Declara con <code>var</code> un <code>int</code>, un <code>double</code> y un <code>String</code>; imprímelos y luego intenta reasignar el <code>int</code> a un texto. Lee el error del compilador.</li>
+    <li>Construye una frase con <em>interpolation</em> que mezcle una variable simple y una expresión <code>${...}</code> (por ejemplo, el total de un carrito = cantidad por precio).</li>
+    <li><strong>Reto:</strong> declara un <code>const</code> y un <code>final</code> ambos válidos, y luego intenta poner <code>const fecha = DateTime.now();</code>. Explica con tus palabras por qué uno compila y el otro no.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 0 — Dart desde cero
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

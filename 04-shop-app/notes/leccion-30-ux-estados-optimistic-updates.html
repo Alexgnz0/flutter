@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 4 · UX: loading, errores, vacíos y optimistic updates</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L30 · UX: loading, errores, vacíos y optimistic updates</h1>
+  <div class="meta">
+    <span class="chip">Fase 4 — App completa</span>
+    <span class="chip">04-shop-app</span>
+    <span class="chip">~65 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Renderizar de forma idiomática los tres estados de un <code>AsyncValue</code> (loading / data / error) con <code>.when()</code>.</li>
+    <li>Diseñar pantallas de <strong>error con retry</strong>, <strong>empty states</strong> y <strong>skeletons/shimmer</strong> de carga.</li>
+    <li>Implementar <strong>optimistic updates</strong> en el carrito: actualizar la UI antes de confirmar, con rollback si falla.</li>
+  </ul>
+</section>
+
+<h2>Tres estados, una sola fuente: AsyncValue</h2>
+<p>Toda operación de datos remotos pasa por tres estados: cargando, con datos, o con error. En la Fase 3
+viste que <code>AsyncValue</code> los encapsula. La clave de UX profesional es <strong>tratar los tres con
+intención</strong>: nunca dejar la pantalla en blanco mientras carga, nunca mostrar un error críptico, y nunca
+confundir "vacío" con "cargando".</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>En Magento/Blade renderizas <em>después</em> de tener los datos: el controlador obtiene la colección y la
+  vista la pinta; si está vacía, muestras un bloque "no hay productos". El loading lo gestiona el navegador
+  (spinner del browser). En mobile <strong>tú</strong> diseñas explícitamente cada estado dentro del mismo widget:
+  el "skeleton" es tu spinner, el "empty state" es tu bloque vacío, y el "error con retry" sustituye a la página
+  de error 500 — pero sin recargar toda la app, solo reintentando ese provider.</p>
+</div>
+
+<h2>El patrón <code>.when()</code></h2>
+<p><code>AsyncValue.when</code> te obliga a manejar los tres casos. Es exhaustivo: el compilador no te deja
+olvidar uno.</p>
+
+<p class="code-label">Dart — AsyncValue.when con los tres estados</p>
+<pre><code>class CatalogScreen extends ConsumerWidget {
+  const CatalogScreen({super.key});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final productsAsync = ref.watch(productsProvider);
+
+    return Scaffold(
+      body: productsAsync.when(
+        loading: () =&gt; const ProductListSkeleton(),
+        error: (err, st) =&gt; ErrorRetry(
+          message: _humanize(err),
+          onRetry: () =&gt; ref.invalidate(productsProvider),
+        ),
+        data: (products) =&gt; products.isEmpty
+            ? const EmptyCatalog()
+            : ProductGrid(products: products),
+      ),
+    );
+  }
+}</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>Fíjate en el matiz: <code>data</code> recibe la lista, pero todavía hay que distinguir <strong>lista vacía</strong>
+  de <strong>lista con elementos</strong>. "Vacío" no es un error ni un loading: es un estado de datos válido que
+  merece su propia pantalla (un empty state). Confundirlos es el error de UX más común.</p>
+</div>
+
+<h2>Error con retry</h2>
+<p>Un error de red es recuperable: el usuario debe poder reintentar sin reiniciar la app. <code>ref.invalidate(provider)</code>
+descarta el estado cacheado y fuerza a recomputar el provider — el equivalente a "recargar solo esta sección".</p>
+
+<p class="code-label">Dart — widget ErrorRetry</p>
+<pre><code>class ErrorRetry extends StatelessWidget {
+  const ErrorRetry({super.key, required this.message, required this.onRetry});
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.cloud_off, size: 48),
+          const SizedBox(height: 12),
+          Text(message, textAlign: TextAlign.center),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: onRetry,
+            icon: const Icon(Icons.refresh),
+            label: const Text('Retry'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// Map raw exceptions to friendly, localized messages.
+String _humanize(Object err) =&gt; switch (err) {
+  SocketException() =&gt; 'No internet connection.',
+  TimeoutException() =&gt; 'The request took too long.',
+  _ =&gt; 'Something went wrong. Please try again.',
+};</code></pre>
+
+<h2>Empty states</h2>
+<p>Un buen empty state explica <em>por qué</em> está vacío y ofrece una acción. "Tu carrito está vacío" + botón
+"Explorar catálogo" convierte mucho mejor que un hueco en blanco.</p>
+
+<p class="code-label">Dart — EmptyCart</p>
+<pre><code>class EmptyCart extends StatelessWidget {
+  const EmptyCart({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.shopping_cart_outlined, size: 56),
+          const SizedBox(height: 12),
+          const Text('Your cart is empty'),
+          const SizedBox(height: 16),
+          OutlinedButton(
+            onPressed: () =&gt; context.go('/catalog'),
+            child: const Text('Browse products'),
+          ),
+        ],
+      ),
+    );
+  }
+}</code></pre>
+
+<h2>Skeletons / shimmer</h2>
+<p>Un skeleton (silueta gris animada con "shimmer") en lugar de un spinner reduce la sensación de espera: el
+usuario percibe que algo concreto está a punto de llegar. Puedes usar el paquete <code>shimmer</code> o
+animar una opacidad.</p>
+
+<p class="code-label">Dart — skeleton con shimmer</p>
+<pre><code>import 'package:shimmer/shimmer.dart';
+
+class ProductListSkeleton extends StatelessWidget {
+  const ProductListSkeleton({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Shimmer.fromColors(
+      baseColor: Colors.grey.shade300,
+      highlightColor: Colors.grey.shade100,
+      child: ListView.builder(
+        itemCount: 6,
+        itemBuilder: (_, __) =&gt; Container(
+          height: 84,
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      ),
+    );
+  }
+}</code></pre>
+
+<h2>Optimistic updates</h2>
+<p>Esperar a que el servidor confirme cada "+1" en el carrito se siente lento. Un <strong>optimistic update</strong>
+actualiza la UI <em>inmediatamente</em>, asumiendo que la operación tendrá éxito, y solo hace
+<strong>rollback</strong> si el servidor falla. El usuario percibe una app instantánea.</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>En el checkout AJAX de Magento, al cambiar la cantidad de una línea el JS suele actualizar el total al
+  vuelo y luego sincronizar con el servidor; si el backend rechaza (sin stock), revierte. El optimistic update
+  es exactamente eso, formalizado: <strong>aplicar el cambio local primero, confirmar con el backend después, y
+  revertir al estado previo si la confirmación falla</strong>.</p>
+</div>
+
+<p class="code-label">Dart — optimistic update con rollback</p>
+<pre><code>Future&lt;void&gt; updateQtyOptimistic(int productId, int newQty) async {
+  final previous = state;                 // 1) snapshot for rollback
+  updateQty(productId, newQty);           // 2) apply locally, UI updates now
+
+  try {
+    await ref.read(cartApiProvider).syncLine(productId, newQty); // 3) confirm
+  } catch (e) {
+    state = previous;                     // 4) rollback on failure
+    // surface a message so the user knows it didn't stick
+    ref.read(snackbarServiceProvider).show('Could not update quantity');
+    rethrow;
+  }
+}</code></pre>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p><strong>"Hice optimistic update y al fallar la red el carrito quedó en un estado imposible (cantidades
+  duplicadas)."</strong> Causa raíz: hiciste el rollback re-aplicando la operación inversa a mano
+  (<code>quantity - 1</code>) en lugar de restaurar el <strong>snapshot</strong> del estado anterior. Si entremedias
+  ocurrió otro cambio, tu "inversa" ya no es correcta. Regla: guarda el <code>state</code> completo
+  <strong>antes</strong> de la operación y, ante el fallo, asigna ese snapshot tal cual. Con estado inmutable esto
+  es trivial y a prueba de balas.</p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>AsyncValue.when</dt><dd>Método que fuerza a manejar los tres casos (<code>loading</code>, <code>data</code>, <code>error</code>) de un valor asíncrono.</dd>
+  <dt>ref.invalidate</dt><dd>Descarta el estado cacheado de un provider y lo recomputa; base del patrón "retry".</dd>
+  <dt>empty state</dt><dd>Pantalla específica para "datos válidos pero vacíos", distinta de loading y de error.</dd>
+  <dt>skeleton / shimmer</dt><dd>Placeholder visual con la forma del contenido y una animación de brillo, usado durante la carga.</dd>
+  <dt>optimistic update</dt><dd>Aplicar el cambio en la UI antes de confirmarlo con el backend, revirtiendo si falla.</dd>
+  <dt>rollback</dt><dd>Restaurar el estado previo (un snapshot) cuando la operación remota falla.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Refactoriza una pantalla que use flags <code>isLoading</code>/<code>error</code> manuales para que consuma un <code>AsyncValue</code> con <code>.when()</code>. Cuenta cuántas líneas de boilerplate eliminas.</li>
+    <li>Crea un <code>EmptySearchResults</code> que distinga "aún no buscaste" de "no hay resultados para tu término". Son dos empty states distintos.</li>
+    <li>Convierte el botón "Add to cart" en optimistic: incrementa el badge al instante y haz rollback con un <code>SnackBar</code> si la sincronización con el backend falla.</li>
+    <li><strong>Reto:</strong> implementa <code>skipLoadingOnReload</code>. Cuando recargas datos que ya tenías (pull-to-refresh), muestra los datos viejos con un indicador sutil en vez del skeleton completo. Pista: <code>AsyncValue</code> expone <code>isRefreshing</code> y <code>valueOrNull</code> para combinar "tengo datos previos" + "estoy recargando".</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 4 — App completa
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

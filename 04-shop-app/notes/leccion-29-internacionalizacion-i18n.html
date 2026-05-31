@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 4 · Internacionalización (i18n)</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L29 · Internacionalización (i18n)</h1>
+  <div class="meta">
+    <span class="chip">Fase 4 — App completa</span>
+    <span class="chip">04-shop-app</span>
+    <span class="chip">~60 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Configurar <code>flutter_localizations</code> + <code>intl</code> con <code>generate: true</code> y un <code>l10n.yaml</code>.</li>
+    <li>Escribir archivos <code>.arb</code> para <strong>es</strong> y <strong>en</strong>, con placeholders, plurales y formato de números/fechas.</li>
+    <li>Consumir <code>AppLocalizations</code> en los widgets y permitir <strong>cambiar el idioma</strong> en runtime con Riverpod.</li>
+  </ul>
+</section>
+
+<h2>i18n nativo: traducciones tipadas y generadas</h2>
+<p>Una tienda real se vende en varios idiomas. Flutter trae i18n de primera clase vía el paquete
+<code>intl</code> y la generación de código: defines las traducciones en archivos <code>.arb</code> (JSON con
+metadatos), y el build genera una clase <code>AppLocalizations</code> con un <strong>getter tipado por cada
+clave</strong>. Nada de strings mágicos: si una clave no existe, no compila.</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>Los archivos <code>.arb</code> son tus <strong>archivos de traducción <code>i18n/en_US.csv</code> de Magento</strong>
+  o los <strong><code>lang/es.json</code> de Laravel</strong>. <code>AppLocalizations.of(context).addToCart</code> es el
+  equivalente a <code>__('Add to Cart')</code> de Magento o <code>__('messages.add_to_cart')</code> de Laravel — con
+  una mejora enorme: aquí las claves están <strong>tipadas</strong> y verificadas en compilación, así que no existe el
+  clásico "se me olvidó traducir esta string" silencioso.</p>
+</div>
+
+<h2>Setup (skill <code>flutter-setup-localization</code>)</h2>
+<p>Este flujo lo automatiza la skill <code>flutter-setup-localization</code>. Manualmente son tres pasos.</p>
+
+<p class="code-label">1) pubspec.yaml</p>
+<pre><code>dependencies:
+  flutter_localizations:
+    sdk: flutter
+  intl: any   # version pinned by the Flutter SDK
+
+flutter:
+  generate: true   # turns on l10n code generation</code></pre>
+
+<p class="code-label">2) l10n.yaml (en la raíz del proyecto)</p>
+<pre><code>arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+# nullable-getter: false  # makes AppLocalizations.of(context) non-null</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>Con <code>generate: true</code>, las clases se generan al correr <code>flutter pub get</code> o
+  <code>flutter gen-l10n</code>, y aparecen en <code>.dart_tool/flutter_gen/</code> (no se versionan). El import en
+  tu código es <code>import 'package:flutter_gen/gen_l10n/app_localizations.dart';</code> — funciona aunque el IDE
+  marque el archivo como "no encontrado" hasta el primer build.</p>
+</div>
+
+<h2>Los archivos .arb</h2>
+<p>El <code>template-arb-file</code> (el de inglés) es la fuente: define las claves y, con metadatos
+<code>@clave</code>, describe placeholders y tipos. Los demás idiomas solo traducen los valores.</p>
+
+<p class="code-label">lib/l10n/app_en.arb (plantilla)</p>
+<pre><code>{
+  "@@locale": "en",
+  "appTitle": "Shop",
+  "addToCart": "Add to cart",
+  "cartItemCount": "{count, plural, =0{Empty cart} =1{1 item} other{{count} items}}",
+  "@cartItemCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "price": "{value}",
+  "@price": {
+    "placeholders": {
+      "value": { "type": "double", "format": "currency", "optionalParameters": { "symbol": "€" } }
+    }
+  },
+  "greeting": "Hello, {name}",
+  "@greeting": {
+    "placeholders": { "name": { "type": "String" } }
+  }
+}</code></pre>
+
+<p class="code-label">lib/l10n/app_es.arb</p>
+<pre><code>{
+  "@@locale": "es",
+  "appTitle": "Tienda",
+  "addToCart": "Anadir al carrito",
+  "cartItemCount": "{count, plural, =0{Carrito vacio} =1{1 articulo} other{{count} articulos}}",
+  "price": "{value}",
+  "greeting": "Hola, {name}"
+}</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>El bloque <code>{count, plural, ...}</code> es <strong>sintaxis ICU MessageFormat</strong>, un estándar de la
+  industria. Resuelve el infierno de la pluralización (en árabe hay 6 formas, en polaco 4): defines cada caso y
+  <code>intl</code> elige el correcto según el locale. Es muchísimo más potente que un simple <code>str_plural</code>.</p>
+</div>
+
+<h2>Conectar en MaterialApp y usar las traducciones</h2>
+<p class="code-label">Dart — MaterialApp con localizations</p>
+<pre><code>import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+
+MaterialApp(
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales, // [en, es]
+  // locale: ... // null = follow the device language
+  home: const CatalogScreen(),
+);</code></pre>
+
+<p class="code-label">Dart — uso en un widget</p>
+<pre><code>class AddToCartButton extends StatelessWidget {
+  const AddToCartButton({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return ElevatedButton(
+      onPressed: () {},
+      child: Text(l10n.addToCart),               // "Add to cart" / "Anadir al carrito"
+    );
+  }
+}
+
+// With placeholders / plurals:
+Text(l10n.cartItemCount(count));   // "3 items" / "3 articulos"
+Text(l10n.greeting('Alexis'));     // "Hello, Alexis"
+Text(l10n.price(19.99));           // "€19.99" formatted per locale</code></pre>
+
+<h2>Cambiar el idioma en runtime con Riverpod</h2>
+<p>Por defecto la app sigue el idioma del dispositivo. Para un selector "ES/EN" en ajustes, expones el
+<code>locale</code> como estado y lo pasas a <code>MaterialApp</code>. Al cambiarlo, toda la UI se reconstruye con
+las nuevas traducciones — el modelo reactivo brillando.</p>
+
+<p class="code-label">Dart — localeProvider</p>
+<pre><code>// lib/logic/locale/locale_provider.dart
+import 'dart:ui';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+class LocaleNotifier extends Notifier&lt;Locale?&gt; {
+  @override
+  Locale? build() =&gt; null; // null = follow the system language
+
+  void setLocale(Locale locale) =&gt; state = locale;
+  void useSystem() =&gt; state = null;
+}
+
+final localeProvider = NotifierProvider&lt;LocaleNotifier, Locale?&gt;(LocaleNotifier.new);
+
+// In the app root:
+class ShopApp extends ConsumerWidget {
+  const ShopApp({super.key});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final locale = ref.watch(localeProvider);
+    return MaterialApp(
+      locale: locale, // null -> system; Locale('es') -> forced Spanish
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: const CatalogScreen(),
+    );
+  }
+}</code></pre>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p><strong>"<code>AppLocalizations.of(context)</code> devuelve null / lanza error."</strong> Dos causas raíz
+  habituales: (1) estás leyendo el <code>context</code> <strong>por encima</strong> del <code>MaterialApp</code> que
+  registra los <code>localizationsDelegates</code> — el <code>InheritedWidget</code> de localizaciones aún no existe en
+  ese punto del árbol; mete tu UI por debajo del <code>MaterialApp</code>. (2) Olvidaste regenerar tras añadir una
+  clave: corre <code>flutter gen-l10n</code>. Recuerda que <code>of(context)</code> busca hacia <strong>arriba</strong>
+  en el árbol, igual que cualquier <code>InheritedWidget</code>.</p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>.arb</dt><dd>Application Resource Bundle: JSON con las traducciones y metadatos (<code>@clave</code>) de placeholders y formatos.</dd>
+  <dt>AppLocalizations</dt><dd>Clase generada con un getter tipado por cada clave de traducción. Se obtiene con <code>AppLocalizations.of(context)</code>.</dd>
+  <dt>localizationsDelegates</dt><dd>Objetos que cargan las traducciones (las tuyas + las de Material/Cupertino) según el locale activo.</dd>
+  <dt>supportedLocales</dt><dd>Lista de idiomas que la app soporta; Flutter elige el mejor match con el idioma del dispositivo.</dd>
+  <dt>ICU MessageFormat</dt><dd>Sintaxis estándar (<code>{count, plural, ...}</code>) para plurales, género y selección dependiente del locale.</dd>
+  <dt>locale</dt><dd>Identificador de idioma+región (<code>Locale('es')</code>). En <code>MaterialApp</code>, <code>null</code> = seguir el sistema.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Añade una tercera clave <code>checkout</code> a ambos <code>.arb</code>, regenera y úsala en un botón. Confirma que el getter aparece tipado.</li>
+    <li>Crea un <code>DropdownButton</code> en ajustes que llame a <code>localeProvider.notifier.setLocale(...)</code> y observa cómo toda la app cambia de idioma sin reiniciar.</li>
+    <li>Usa el placeholder de <code>currency</code> para formatear los precios del catálogo y verifica que el separador decimal cambia entre es y en.</li>
+    <li><strong>Reto:</strong> persiste la preferencia de idioma. Guarda el locale elegido en <code>shared_preferences</code> y rehidrátalo en <code>LocaleNotifier.build()</code>, de modo que la app recuerde el idioma entre arranques — el equivalente a guardar el <code>store_view</code>/locale del customer en Magento.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 4 — App completa
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

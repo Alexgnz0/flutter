@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 7 · Planificación del capstone</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>Planificación del capstone</h1>
+  <div class="meta">
+    <span class="chip">Fase 7 — Capstone</span>
+    <span class="chip">07-capstone</span>
+    <span class="chip">~60 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Elegir un proyecto final realista y acotar su <strong>MVP</strong> sin caer en el scope creep.</li>
+    <li>Modelar las <strong>features</strong> y mapearlas a las capas (UI / Logic / Data) antes de escribir código.</li>
+    <li>Decidir la arquitectura: Riverpod + capas + go_router, y un <strong>plan de datos</strong> (API remota + DB local).</li>
+    <li>Tener una lista escrita de criterios de <strong>calidad de producción</strong> que sirva de contrato.</li>
+  </ul>
+</section>
+
+<h2>Por qué planificar antes de teclear</h2>
+<p>Has completado las fases 0–6: ya sabes Dart, el modelo declarativo, Riverpod, capas,
+consumo de API, persistencia local, testing, seguridad y release. El capstone no introduce
+conceptos nuevos; su valor es <strong>integrarlos sin que nadie te diga qué hacer</strong>. El
+fallo número uno de un capstone no es técnico, es de <strong>alcance</strong>: empiezas con
+"una app de recetas" y a la semana intentas meter feed social, notificaciones push y pagos.
+Planificar es defenderte de ti mismo.</p>
+
+<p>La planificación tiene cinco entregables concretos, todos en papel (o en un
+<code>PLAN.md</code>) antes de crear el proyecto: <strong>(1)</strong> elección + visión en una
+frase, <strong>(2)</strong> alcance MVP, <strong>(3)</strong> mapa de features → capas,
+<strong>(4)</strong> arquitectura y plan de datos, <strong>(5)</strong> criterios de calidad.</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>Esto sería <strong>planear un módulo Magento 2 desde cero</strong> antes de tocar código:
+  primero defines el <code>registration.php</code> y el alcance del módulo (¿qué resuelve?),
+  luego el <code>etc/db_schema.xml</code> (tu plan de datos), las rutas en
+  <code>etc/frontend/routes.xml</code> (≈ go_router), los <code>Service Contracts</code> e
+  interfaces de repositorio (≈ tus capas Logic/Data con Riverpod), y por último los
+  <code>Block</code>/templates (≈ widgets). Decidir todo eso primero te ahorra reescribir el
+  módulo entero. Aquí es idéntico: el modelo mental de "module-first" se traslada 1:1.</p>
+</div>
+
+<h2>Paso 1 — Elegir el proyecto (3-4 ideas concretas)</h2>
+<p>Elige algo que <strong>te importe</strong> y que tenga las cuatro piezas que demuestran
+dominio: lista remota, detalle, estado global con acciones, y datos locales/offline. Cuatro
+ideas calibradas para un capstone de ~1-2 semanas:</p>
+
+<h3>Idea A — "PantryChef": recetas + despensa offline</h3>
+<p>Lista de recetas desde una API pública (ej. TheMealDB), detalle con ingredientes, marcar
+favoritos y una "despensa" local. Demuestra: API REST, caché offline-first en SQLite, estado
+de favoritos. <strong>Tu zona Magento</strong>: el patrón catálogo → detalle → "wishlist".</p>
+
+<h3>Idea B — "DevBoard": tablero kanban de tareas con sync</h3>
+<p>Columnas Todo/Doing/Done, drag entre columnas, persistencia local con drift y opcional sync
+a un backend simple. Demuestra: estado complejo con Riverpod, reordenamiento, DB relacional local.</p>
+
+<h3>Idea C — "FxWallet": gastos personales multimoneda</h3>
+<p>Registrar gastos, categorías, conversión con una API de tipos de cambio (rates), gráficas y
+export. Demuestra: formularios + validación, agregaciones, i18n y formato de moneda con <code>intl</code>.</p>
+
+<h3>Idea D — "CityPulse": clima + lugares cercanos</h3>
+<p>Geolocalización, clima por ciudad (API), guardar ciudades favoritas offline. Demuestra:
+permisos de plataforma, múltiples fuentes de datos remotas, estado por ubicación. (Es el
+03-weather-app subido de nivel: ideal si quieres consolidar en vez de explorar.)</p>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>Regla de oro para elegir: que puedas describir la app en <strong>una frase</strong> y dibujar
+  sus <strong>3 pantallas principales</strong> en una servilleta. Si necesitas más de una frase o
+  más de 5 pantallas para el MVP, recórtalo. "PantryChef: busca recetas, guárdalas y consulta lo
+  que tienes en la despensa, incluso sin internet." Esa frase es tu norte; cuando dudes si una
+  feature entra, contrástala con ella.</p>
+</div>
+
+<h2>Paso 2 — Definir el alcance (MVP)</h2>
+<p>El MVP es el conjunto <strong>mínimo</strong> de features que hace la app útil de punta a punta.
+La técnica: lista todo lo que se te ocurra, y clasifícalo en <strong>MoSCoW</strong> (Must / Should /
+Could / Won't). Solo los <em>Must</em> entran en el MVP. El resto va a un backlog explícito de
+"v2", para que no te tiente durante la construcción.</p>
+
+<p class="code-label">PLAN.md — recorte de alcance (ejemplo PantryChef)</p>
+<pre><code>## MVP scope (MoSCoW)
+
+MUST (this is the capstone):
+- Browse recipe list from remote API (loading / error / data states)
+- Recipe detail screen (ingredients + steps)
+- Mark/unmark favorites, persisted locally (works offline)
+- Offline-first: last fetched list cached in local DB
+- es/en localization, dark/light theme
+
+SHOULD (only if time remains):
+- Search by name
+- Filter by category
+
+COULD (nice-to-have, document as v2):
+- Pantry inventory with "what can I cook" matching
+
+WON'T (explicitly out of scope for capstone):
+- User accounts / social feed / push notifications / payments</code></pre>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p><strong>Scope creep silencioso.</strong> El error clásico del capstone es no escribir el
+  "WON'T". Sin esa lista, cada idea brillante que surge a mitad de camino parece razonable y
+  termina inflando el proyecto hasta que nunca lo cierras. La causa raíz es tratar el alcance como
+  algo implícito en tu cabeza en vez de un <strong>contrato escrito</strong>. Igual que en un
+  módulo Magento sin un ticket bien acotado: si no está escrito qué NO hace, alguien (tú) lo
+  añadirá. Escribe el "WON'T" y respétalo; las ideas nuevas van al backlog, no al sprint actual.</p>
+</div>
+
+<h2>Paso 3 — Modelar features y capas</h2>
+<p>Para cada feature, dibuja su recorrido por las tres capas. Esto convierte "quiero favoritos"
+en tareas concretas y revela qué piezas reutilizas. Estructura recomendada por feature
+(feature-first), no por tipo de archivo:</p>
+
+<p class="code-label">Estructura de carpetas (feature-first)</p>
+<pre><code>lib/
+  core/                  // shared: theme, router, errors, result type
+    router/app_router.dart
+    theme/app_theme.dart
+    error/failure.dart
+  features/
+    recipes/
+      data/              // DATA layer
+        recipe_api.dart            // remote source (http/dio)
+        recipe_local_dao.dart      // local source (drift/sqflite)
+        recipe_repository.dart     // combines remote + local
+        models/recipe.dart         // fromJson / toJson
+      logic/             // LOGIC layer (Riverpod)
+        recipe_list_provider.dart  // AsyncNotifier
+        favorites_provider.dart    // Notifier
+      ui/                // UI layer (widgets)
+        recipe_list_screen.dart
+        recipe_detail_screen.dart
+        widgets/recipe_card.dart
+  l10n/                  // generated localization
+  main.dart</code></pre>
+
+<p>El "mapa de features" se ve así (una fila por feature):</p>
+
+<p class="code-label">PLAN.md — feature → capas</p>
+<pre><code>| Feature        | UI                       | Logic (Riverpod)          | Data                          |
+|----------------|--------------------------|---------------------------|-------------------------------|
+| Recipe list    | RecipeListScreen + Card  | recipeListProvider (Async)| RecipeRepository.getAll()     |
+| Recipe detail  | RecipeDetailScreen       | recipeDetailProvider      | RecipeRepository.getById(id)  |
+| Favorites      | heart icon, FavScreen    | favoritesProvider (Notif) | FavoritesDao (local DB)       |
+| Offline cache  | (transparent to UI)      | repository decides source | RecipeLocalDao + RecipeApi    |</code></pre>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>El <code>RecipeRepository</code> que combina fuente remota y local es exactamente un
+  <strong>Repository de Magento que implementa su Service Contract</strong>
+  (<code>RecipeRepositoryInterface</code>): la UI (tu <code>Block</code>) no sabe ni le importa si
+  el dato vino de la API o de la caché local; pide <code>getById()</code> y recibe un model. La
+  capa Logic con Riverpod es el equivalente reactivo a tus <code>Service</code> classes: orquesta,
+  decide loading/error, y la UI "reacciona" en vez de que tú llames <code>$block->getData()</code>
+  imperativamente.</p>
+</div>
+
+<h2>Paso 4 — Arquitectura y plan de datos</h2>
+<p>Decisiones de arquitectura para el capstone (todas ya las dominas de fases anteriores):</p>
+<ul>
+  <li><strong>Estado:</strong> Riverpod con <code>AsyncNotifier</code> para datos remotos
+  (loading/data/error idiomático vía <code>AsyncValue</code>) y <code>Notifier</code> para estado
+  síncrono (favoritos, filtros, tema).</li>
+  <li><strong>Navegación:</strong> <code>go_router</code> con rutas tipadas, deep links a detalle
+  (<code>/recipes/:id</code>) y un <code>redirect</code> si hubiera auth.</li>
+  <li><strong>Datos:</strong> repository pattern. Remoto con <code>http</code>/<code>dio</code>;
+  local con <code>drift</code> (relacional, type-safe) o <code>sqflite</code>. Secretos en
+  <code>flutter_secure_storage</code>, nunca hardcodeados.</li>
+  <li><strong>Errores:</strong> un tipo <code>Failure</code> sellado (sealed class) o
+  <code>Result&lt;T&gt;</code> para que la capa Data no lance excepciones crudas a la UI.</li>
+</ul>
+
+<p class="code-label">Dart — tipo Result sellado para errores (core/error)</p>
+<pre><code>sealed class Result&lt;T&gt; {
+  const Result();
+}
+
+final class Ok&lt;T&gt; extends Result&lt;T&gt; {
+  const Ok(this.value);
+  final T value;
+}
+
+final class Err&lt;T&gt; extends Result&lt;T&gt; {
+  const Err(this.failure);
+  final Failure failure;
+}
+
+sealed class Failure {
+  const Failure(this.message);
+  final String message;
+}
+
+final class NetworkFailure extends Failure {
+  const NetworkFailure() : super('No internet connection');
+}
+
+final class ServerFailure extends Failure {
+  const ServerFailure(super.message);
+}
+
+// Usage in the repository: never leak a raw exception to the UI.
+Future&lt;Result&lt;List&lt;Recipe&gt;&gt;&gt; getAll() async {
+  try {
+    final recipes = await _api.fetchRecipes();
+    await _local.cacheAll(recipes);
+    return Ok(recipes);
+  } on SocketException {
+    final cached = await _local.readAll();
+    return cached.isNotEmpty ? Ok(cached) : const Err(NetworkFailure());
+  } catch (e) {
+    return Err(ServerFailure(e.toString()));
+  }
+}</code></pre>
+
+<p class="code-label">Dart — plan de datos: el repository decide la fuente</p>
+<pre><code>// Offline-first strategy, decided once in the Data layer.
+// 1) Try remote, cache the result, return it.
+// 2) On network error, fall back to the local cache.
+// 3) If nothing cached, surface a typed NetworkFailure.
+//
+// The Logic layer (AsyncNotifier) only sees Result&lt;T&gt;;
+// the UI only sees AsyncValue&lt;T&gt; (loading / data / error).</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>Escribe el <strong>plan de datos</strong> antes que la UI. Define los endpoints exactos
+  (método, URL, shape del JSON), el esquema de la tabla local, y la estrategia de sincronización
+  (offline-first vs online-only vs cache-then-network). Si la API no existe aún, usa un mock
+  estático en <code>assets/</code> y crea la abstracción <code>RecipeApi</code> igual: cambiar la
+  implementación luego no toca ni Logic ni UI. Esto es exactamente el valor de programar contra
+  interfaces que ya practicas en Magento.</p>
+</div>
+
+<h2>Paso 5 — Criterios de "calidad de producción"</h2>
+<p>Antes de construir, fija el listón. Esta es la versión resumida (la checklist exhaustiva está
+en la L44). El capstone aprueba si cumple TODO esto:</p>
+<ul>
+  <li><strong>Arquitectura:</strong> capas separadas, sin lógica de negocio en widgets, sin
+  dependencias de UI en la capa Data.</li>
+  <li><strong>Estado:</strong> Riverpod consistente; nada de <code>setState</code> para estado
+  compartido; <code>AsyncValue</code> maneja loading/error en todas las pantallas remotas.</li>
+  <li><strong>Tests:</strong> unit (repos/logic) + widget (pantallas) + al menos un integration
+  (flujo principal), con coverage objetivo &gt;= 70 %.</li>
+  <li><strong>Calidad de código:</strong> <code>flutter analyze</code> sin warnings,
+  <code>flutter_lints</code> activado, <code>const</code> donde aplica.</li>
+  <li><strong>i18n + tema:</strong> es/en y dark/light, sin strings hardcodeados en la UI.</li>
+  <li><strong>Seguridad:</strong> sin secretos en el código, storage seguro para tokens, HTTPS.</li>
+  <li><strong>Release:</strong> build firmado que arranca en tu celular físico, README con cómo
+  correr y probar.</li>
+</ul>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>MVP</dt><dd>Minimum Viable Product: el set mínimo de features que hace la app útil de extremo a extremo. Solo los "Must" del MoSCoW.</dd>
+  <dt>MoSCoW</dt><dd>Técnica de priorización: Must / Should / Could / Won't. El "Won't" escrito es tu defensa contra el scope creep.</dd>
+  <dt>scope creep</dt><dd>Crecimiento incontrolado del alcance: features que se cuelan sin estar planeadas y hunden el proyecto.</dd>
+  <dt>feature-first</dt><dd>Organizar el código por funcionalidad (carpeta por feature, con sus capas dentro) en vez de por tipo de archivo.</dd>
+  <dt>offline-first</dt><dd>Estrategia de datos donde la app funciona con caché local y la red es una mejora, no un requisito.</dd>
+  <dt>Result&lt;T&gt;</dt><dd>Tipo sellado que representa éxito (Ok) o fallo (Err) sin lanzar excepciones, para que la capa Data no filtre errores crudos a la UI.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Elige una de las 4 ideas (o la tuya) y escribe la <strong>visión en una frase</strong> + las 3 pantallas principales. Dibújalas a mano en la sección de notas.</li>
+    <li>Crea un <code>PLAN.md</code> en <code>07-capstone/</code> con la tabla MoSCoW completa, incluyendo al menos 3 ítems en "WON'T".</li>
+    <li>Rellena la tabla <strong>feature → capas</strong> (UI / Logic / Data) para tus features "Must", nombrando cada provider y cada método de repository.</li>
+    <li><strong>Reto:</strong> Escribe el <strong>plan de datos</strong> completo: cada endpoint (método + URL + shape JSON), el esquema de la tabla local, y declara por escrito la estrategia de sincronización (online-only / cache-then-network / offline-first) con una frase justificando la elección.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 7 — Capstone
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

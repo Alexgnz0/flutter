@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 2 · Formularios y validación</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L15 · Formularios y validación</h1>
+  <div class="meta">
+    <span class="chip">Fase 2 · Interacción y estado local</span>
+    <span class="chip">02-todo-app</span>
+    <span class="chip">~65 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Montar un <code>Form</code> con <code>GlobalKey&lt;FormState&gt;</code> y campos <code>TextFormField</code>.</li>
+    <li>Validar con <code>validator</code>, capturar valores con <code>onSaved</code> o <code>TextEditingController</code>, y manejar el foco.</li>
+    <li>Disparar la validación de todo el formulario y leer el resultado antes de "guardar".</li>
+  </ul>
+</section>
+
+<h2>El Form y su FormState</h2>
+<p>
+  Un formulario en Flutter no es un único widget mágico: es un <code>Form</code> que agrupa varios campos
+  (<code>TextFormField</code>, <code>DropdownButtonFormField</code>…) y coordina su validación y su guardado. Para
+  hablar con ese formulario desde fuera —pedirle "valídate" o "guarda"— necesitas un puntero a su estado:
+  un <code>GlobalKey&lt;FormState&gt;</code>.
+</p>
+<p>
+  La <code>GlobalKey</code> es una referencia estable que te da acceso al <code>FormState</code> vivo. Con ella llamas a
+  <code>_formKey.currentState!.validate()</code> (ejecuta todos los <code>validator</code>) y a <code>.save()</code> (ejecuta todos los
+  <code>onSaved</code>). Cada campo se valida solo, pero el <code>FormState</code> los orquesta a todos a la vez.
+</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>
+    Piensa en el <code>validator</code> de cada campo como las <strong>reglas de un Form Request de Laravel</strong>
+    (<code>'title' =&gt; 'required|max:255'</code>), pero escritas en Dart y evaluadas en el cliente. <code>validate()</code> sería
+    el momento en que Laravel corre todas las reglas y, si fallan, rebota con los <code>$errors</code>. La diferencia: aquí
+    no hay servidor; la validación es local e instantánea, y el "mensaje de error" lo devuelve el propio <code>validator</code> como un <code>String</code>.
+  </p>
+</div>
+
+<p class="code-label">Dart</p>
+<pre><code>class TaskForm extends StatefulWidget {
+  const TaskForm({super.key});
+  @override
+  State&lt;TaskForm&gt; createState() =&gt; _TaskFormState();
+}
+
+class _TaskFormState extends State&lt;TaskForm&gt; {
+  // Stable handle to the form's live state.
+  final _formKey = GlobalKey&lt;FormState&gt;();
+  String _title = '';
+
+  void _submit() {
+    final form = _formKey.currentState!;
+    if (!form.validate()) return; // runs every validator
+    form.save();                  // runs every onSaved
+    debugPrint('Saving task: $_title');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Form(
+      key: _formKey,
+      child: Column(
+        children: [
+          TextFormField(
+            decoration: const InputDecoration(labelText: 'Title'),
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return 'Title is required';
+              }
+              if (value.trim().length &lt; 3) {
+                return 'Use at least 3 characters';
+              }
+              return null; // null means valid
+            },
+            onSaved: (value) =&gt; _title = value!.trim(),
+          ),
+          const SizedBox(height: 16),
+          ElevatedButton(onPressed: _submit, child: const Text('Save')),
+        ],
+      ),
+    );
+  }
+}</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte · validator devuelve String? o null</span>
+  <p>
+    Un <code>validator</code> devuelve <code>null</code> cuando el valor es válido y un <code>String</code> con el mensaje cuando no lo es.
+    Ese mensaje aparece automáticamente bajo el campo. No tienes que pintar el error tú: <code>TextFormField</code> lo hace.
+  </p>
+</div>
+
+<h2>Controller vs onSaved: dos formas de leer el valor</h2>
+<p>
+  Hay dos maneras de obtener lo que el usuario escribió. <code>onSaved</code> es el camino "del formulario": el valor te
+  llega cuando llamas a <code>form.save()</code>. La otra es un <code>TextEditingController</code>, que te da acceso al texto
+  <em>en cualquier momento</em> vía <code>controller.text</code>, y además te deja prellenar el campo (útil para editar una
+  tarea ya existente). Un detalle de mobile: el controller es un recurso y hay que <strong>liberarlo</strong> en <code>dispose</code>.
+</p>
+
+<p class="code-label">Dart</p>
+<pre><code>final _titleController = TextEditingController(text: 'Initial value');
+final _titleFocus = FocusNode();
+
+@override
+void dispose() {
+  _titleController.dispose(); // free the resource
+  _titleFocus.dispose();
+  super.dispose();
+}
+
+// ...inside build:
+TextFormField(
+  controller: _titleController,
+  focusNode: _titleFocus,
+  textInputAction: TextInputAction.next, // keyboard "next" button
+  onFieldSubmitted: (_) =&gt; FocusScope.of(context).nextFocus(),
+);</code></pre>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p>
+    <strong>Crear el <code>TextEditingController</code> dentro de <code>build()</code>.</strong> Como <code>build()</code> se re-ejecuta en cada
+    rebuild, crearías un controller nuevo cada vez: pierdes el texto escrito y el cursor "salta". Causa raíz: el
+    estado mutable (incluidos controllers y <code>FocusNode</code>) debe vivir como <strong>campo del <code>State</code></strong>, creado una vez,
+    no en <code>build()</code>. Y si lo creas, <strong>recuerda liberarlo en <code>dispose()</code></strong> o tendrás un memory leak.
+  </p>
+</div>
+
+<h2>Foco y validación en vivo</h2>
+<p>
+  Por defecto un <code>Form</code> valida cuando tú llamas a <code>validate()</code>. Si quieres feedback mientras el usuario
+  escribe, ajusta <code>autovalidateMode</code> (por ejemplo <code>AutovalidateMode.onUserInteraction</code>): valida un campo en
+  cuanto el usuario lo ha tocado, sin marcar en rojo lo que aún no ha rellenado. Para el foco, <code>FocusNode</code> te
+  permite mover el cursor entre campos programáticamente y <code>FocusScope.of(context).unfocus()</code> cierra el teclado.
+</p>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>Form</dt><dd>Widget contenedor que agrupa campos y coordina su validación y guardado a través de un <code>FormState</code>.</dd>
+  <dt>GlobalKey&lt;FormState&gt;</dt><dd>Referencia estable al estado del formulario; con ella llamas a <code>validate()</code> y <code>save()</code>.</dd>
+  <dt>TextFormField</dt><dd>Campo de texto integrado con <code>Form</code>: acepta <code>validator</code> y <code>onSaved</code> y muestra el error bajo el campo.</dd>
+  <dt>validator</dt><dd>Función que recibe el valor y devuelve <code>null</code> (válido) o un <code>String</code> con el mensaje de error.</dd>
+  <dt>TextEditingController</dt><dd>Objeto que controla y lee el texto de un campo en cualquier momento; hay que liberarlo en <code>dispose()</code>.</dd>
+  <dt>FocusNode</dt><dd>Maneja el foco de un campo: permite moverlo por código y reaccionar a ganar/perder foco.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Crea un <code>Form</code> con un solo <code>TextFormField</code> para el título de una tarea. Valida que no esté vacío y que tenga al menos 3 caracteres.</li>
+    <li>Añade un botón "Save" que llame a <code>validate()</code> y, si pasa, muestre el valor con un <code>SnackBar</code>.</li>
+    <li>Cambia <code>autovalidateMode</code> a <code>onUserInteraction</code> y observa la diferencia: el error aparece al teclear, no solo al pulsar Save.</li>
+    <li><strong>Reto:</strong> añade un segundo campo (notas, opcional) y enlaza el botón "next" del teclado para saltar del título a las notas con <code>FocusNode</code>. Asegúrate de liberar controllers y nodes en <code>dispose()</code>.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 2
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

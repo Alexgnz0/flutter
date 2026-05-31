@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 3 · Serialización JSON</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L23 · Serialización JSON</h1>
+  <div class="meta">
+    <span class="chip">Fase 3 — Arquitectura + Riverpod + datos remotos</span>
+    <span class="chip">03-weather-app</span>
+    <span class="chip">~60 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Escribir models con <code>fromJson</code> / <code>toJson</code> manuales.</li>
+    <li>Mapear la respuesta de la API (un <code>Map&lt;String, dynamic&gt;</code>) a objetos Dart tipados, incluyendo listas.</li>
+    <li>Conocer <code>json_serializable</code> + <code>build_runner</code> como opción avanzada para generar ese código.</li>
+  </ul>
+</section>
+
+<h2>De JSON sin tipo a objetos tipados</h2>
+<p>Cuando hiciste <code>jsonDecode(response.body)</code> en la L22 obtuviste un <code>Map&lt;String, dynamic&gt;</code>: una bolsa sin tipos donde <code>map['main']['temp']</code> podría ser cualquier cosa y el compilador no te protege. El objetivo es convertir ese <code>Map</code> dinámico en tu entity <code>Weather</code> tipada lo antes posible, en la <strong>capa de datos</strong>, para que el resto de la app trabaje con objetos seguros.</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>Es exactamente la <strong>hidratación de un Eloquent model</strong> desde un array. <code>Weather.fromJson(map)</code> es como <code>new Weather($attributes)</code> rellenando propiedades desde el array de la respuesta; <code>toJson()</code> es tu <code>$model->toArray()</code> para volver a serializar. La diferencia: en Laravel Eloquent hace la hidratación por convención (mass assignment); en Dart, por seguridad de tipos, escribes el mapeo a mano (o lo generas), pero a cambio el compilador garantiza que cada campo tiene su tipo correcto.</p>
+</div>
+
+<h2>Estructura del JSON de la API</h2>
+<p>OpenWeatherMap devuelve algo así (simplificado). Fíjate en que está <strong>anidado</strong> (<code>main.temp</code>) y en que <code>weather</code> es una <strong>lista</strong> de objetos.</p>
+
+<p class="code-label">JSON de respuesta</p>
+<pre><code>{
+  "name": "Madrid",
+  "main": { "temp": 21.5, "humidity": 40 },
+  "weather": [
+    { "main": "Clear", "description": "clear sky" }
+  ]
+}</code></pre>
+
+<h2><code>fromJson</code> / <code>toJson</code> manuales</h2>
+<p>Defines un constructor <code>factory fromJson</code> que recibe el <code>Map</code> y un método <code>toJson</code> que produce uno. Casteas cada campo a su tipo y das valores por defecto donde el JSON pueda faltar.</p>
+
+<p class="code-label">Dart — domain/weather.dart</p>
+<pre><code>class Weather {
+  const Weather({
+    required this.city,
+    required this.temperatureC,
+    required this.humidity,
+    required this.description,
+  });
+
+  final String city;
+  final double temperatureC;
+  final int humidity;
+  final String description;
+
+  factory Weather.fromJson(Map&lt;String, dynamic&gt; json) {
+    final main = json['main'] as Map&lt;String, dynamic&gt;;
+    // 'weather' is a JSON array; take the first element.
+    final weatherList = json['weather'] as List&lt;dynamic&gt;;
+    final firstCondition = weatherList.first as Map&lt;String, dynamic&gt;;
+
+    return Weather(
+      city: json['name'] as String,
+      // The API may send an int or double; (num) handles both.
+      temperatureC: (main['temp'] as num).toDouble(),
+      humidity: main['humidity'] as int,
+      description: firstCondition['description'] as String,
+    );
+  }
+
+  Map&lt;String, dynamic&gt; toJson() =&gt; {
+    'name': city,
+    'main': {'temp': temperatureC, 'humidity': humidity},
+    'weather': [
+      {'description': description},
+    ],
+  };
+}</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>Castea los números con <code>(value as num).toDouble()</code>, no con <code>value as double</code>. El JSON no distingue <code>21</code> de <code>21.0</code>: si la API manda un entero, <code>as double</code> lanza un error de cast en tiempo de ejecución. <code>num</code> es la superclase de <code>int</code> y <code>double</code>, así que <code>(x as num).toDouble()</code> nunca falla.</p>
+</div>
+
+<h2>Parsear listas de objetos</h2>
+<p>Cuando la API devuelve un array de elementos (p. ej. un pronóstico de varios días), mapeas la lista con <code>.map(...).toList()</code>.</p>
+
+<p class="code-label">Dart — lista de modelos</p>
+<pre><code>List&lt;Weather&gt; parseForecast(Map&lt;String, dynamic&gt; json) {
+  final list = json['list'] as List&lt;dynamic&gt;;
+  return list
+      .map((item) =&gt; Weather.fromJson(item as Map&lt;String, dynamic&gt;))
+      .toList();
+}</code></pre>
+
+<p>Y en el repositorio, conectas el <em>data source</em> con el modelo: el <code>WeatherApi</code> devuelve el <code>Map</code> crudo y el <code>WeatherRepository</code> lo convierte en <code>Weather</code>.</p>
+
+<p class="code-label">Dart — data/weather_repository.dart</p>
+<pre><code>Future&lt;Weather&gt; getWeatherForCity(String city) async {
+  final json = await _api.fetchWeather(city); // Map&lt;String, dynamic&gt;
+  return Weather.fromJson(json);              // typed entity
+}</code></pre>
+
+<h2>Opción avanzada: <code>json_serializable</code></h2>
+<p>Escribir <code>fromJson</code>/<code>toJson</code> a mano es tedioso y propenso a errores en modelos grandes. <code>json_serializable</code> + <code>build_runner</code> lo <strong>genera</strong> a partir de anotaciones, como una macro de compilación.</p>
+
+<p class="code-label">Dart — con json_serializable</p>
+<pre><code>import 'package:json_annotation/json_annotation.dart';
+part 'weather.g.dart';
+
+@JsonSerializable()
+class Weather {
+  Weather({required this.city, required this.temperatureC});
+  final String city;
+  final double temperatureC;
+
+  factory Weather.fromJson(Map&lt;String, dynamic&gt; json) =&gt;
+      _\$WeatherFromJson(json);
+  Map&lt;String, dynamic&gt; toJson() =&gt; _\$WeatherToJson(this);
+}</code></pre>
+
+<p class="code-label">Terminal — generar el código</p>
+<pre><code>flutter pub add json_annotation
+flutter pub add dev:json_serializable dev:build_runner
+dart run build_runner build --delete-conflicting-outputs</code></pre>
+
+<p>Genera <code>weather.g.dart</code> con la lógica de serialización. Para esta weather app, como el JSON viene anidado de forma rara, el mapeo manual es más claro; usa la generación cuando tengas decenas de modelos planos (la shop-app).</p>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p>Acceder a una clave que puede no existir sin defensa: <code>json['main']['temp']</code> cuando la API a veces no manda <code>main</code>. <strong>Causa raíz:</strong> indexar un <code>Map</code> con clave ausente devuelve <code>null</code>, y luego encadenar <code>['temp']</code> sobre ese <code>null</code> lanza <em>"NoSuchMethodError: '[]' called on null"</em>. En el borde de tu app (el <code>fromJson</code>) trata el JSON como hostil: castea explícitamente, usa <code>?? defaultValue</code> para campos opcionales y valida lo crítico. Ese <code>fromJson</code> es tu única frontera entre el caos del exterior y los tipos sanos de tu dominio.</p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>jsonDecode / jsonEncode</dt><dd>De dart:convert. Convierten String JSON a Map/List dinámicos y viceversa.</dd>
+  <dt>factory fromJson</dt><dd>Constructor que hidrata un objeto desde un Map. La frontera tipada de tu app.</dd>
+  <dt>toJson</dt><dd>Método que serializa el objeto a un Map. Equivale a $model->toArray().</dd>
+  <dt>num</dt><dd>Superclase de int y double. Castea con (x as num).toDouble() para tolerar ambos.</dd>
+  <dt>json_serializable / build_runner</dt><dd>Generan el código de serialización a partir de anotaciones @JsonSerializable.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Escribe <code>Weather.fromJson</code> mapeando el JSON real de OpenWeatherMap (anidado en <code>main</code> y con la lista <code>weather</code>). Prueba con un JSON pegado a mano y un <code>print</code>.</li>
+    <li>Añade <code>toJson</code> y verifica el <em>round-trip</em>: <code>Weather.fromJson(w.toJson())</code> debe producir un objeto equivalente.</li>
+    <li>Conecta el <code>WeatherRepository</code> para que devuelva un <code>Weather</code> tipado a partir del <code>Map</code> del <code>WeatherApi</code>.</li>
+    <li><strong>Reto:</strong> migra el modelo a <code>json_serializable</code> + <code>build_runner</code>, genera el <code>.g.dart</code> y comprueba que la app sigue funcionando. Luego escribe en tus notas cuándo merece la pena cada enfoque (manual vs generado) en función del número y la forma de los modelos.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 3
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

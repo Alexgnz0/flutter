@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 4 · Estado de carrito con Riverpod</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L28 · Estado de carrito con Riverpod</h1>
+  <div class="meta">
+    <span class="chip">Fase 4 — App completa</span>
+    <span class="chip">04-shop-app</span>
+    <span class="chip">~70 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Modelar <code>Cart</code> y <code>CartItem</code> como objetos <strong>inmutables</strong> y razonar por qué la inmutabilidad es clave en el modelo reactivo.</li>
+    <li>Escribir un <code>CartNotifier</code> con las operaciones del carrito: <code>add</code>, <code>remove</code>, <code>updateQty</code>, <code>clear</code>.</li>
+    <li>Exponer <strong>totales derivados</strong> con providers calculados y <strong>persistir</strong> el carrito entre sesiones.</li>
+  </ul>
+</section>
+
+<h2>El carrito es tu quote: el corazón del e-commerce</h2>
+<p>Esta lección es tu terreno. El carrito mantiene una colección de líneas (producto + cantidad), calcula
+subtotales y totales, y debe sobrevivir a cerrar y reabrir la app. Lo modelaremos como estado global con
+Riverpod usando un <code>Notifier</code> moderno.</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>El <code>Cart</code> es <strong>tu <code>quote</code> de Magento</strong>, y cada <code>CartItem</code> es un
+  <strong><code>quote_item</code></strong>. <code>add()</code> es <code>$quote-&gt;addProduct()</code>,
+  <code>updateQty()</code> es <code>$item-&gt;setQty()</code>, <code>clear()</code> es vaciar el quote, y los
+  <strong>totales derivados</strong> son los <code>quote totals collectors</code> (subtotal, grand_total). La diferencia
+  de modelo: en Magento mutas el quote y llamas a <code>collectTotals()</code> manualmente; aquí el estado es
+  <strong>inmutable</strong> y los totales se recalculan solos cada vez que el estado cambia, porque la UI es función del estado.</p>
+</div>
+
+<h2>Modelos inmutables</h2>
+<p>En el modelo reactivo de Riverpod, "cambiar el estado" significa <strong>reemplazarlo por uno nuevo</strong>, no
+mutar el existente. Si mutaras la <code>List</code> interna, Riverpod no detectaría el cambio (la referencia es la
+misma) y la UI no se reconstruiría. Por eso modelamos con clases inmutables y un método <code>copyWith</code>.</p>
+
+<p class="code-label">Dart — CartItem y Cart</p>
+<pre><code>// lib/logic/cart/cart_model.dart
+import 'package:flutter/foundation.dart';
+
+@immutable
+class CartItem {
+  const CartItem({
+    required this.productId,
+    required this.name,
+    required this.unitPrice,
+    required this.quantity,
+  });
+
+  final int productId;
+  final String name;
+  final double unitPrice;
+  final int quantity;
+
+  double get lineTotal =&gt; unitPrice * quantity;
+
+  CartItem copyWith({int? quantity}) =&gt; CartItem(
+        productId: productId,
+        name: name,
+        unitPrice: unitPrice,
+        quantity: quantity ?? this.quantity,
+      );
+}
+
+@immutable
+class Cart {
+  const Cart({this.items = const []});
+  final List&lt;CartItem&gt; items;
+
+  // Derived totals: computed, never stored.
+  int get itemCount =&gt; items.fold(0, (sum, i) =&gt; sum + i.quantity);
+  double get subtotal =&gt; items.fold(0.0, (sum, i) =&gt; sum + i.lineTotal);
+  bool get isEmpty =&gt; items.isEmpty;
+
+  Cart copyWith({List&lt;CartItem&gt;? items}) =&gt; Cart(items: items ?? this.items);
+}</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>Los totales (<code>itemCount</code>, <code>subtotal</code>) son <strong>getters derivados</strong>: nunca se
+  guardan en un campo. Esto elimina toda una clase de bugs ("el total dice 3 pero hay 4 items"): el total
+  <em>no puede</em> desincronizarse porque siempre se calcula desde la fuente de verdad (<code>items</code>). Es el
+  equivalente a no cachear <code>grand_total</code> en una columna que olvidas actualizar.</p>
+</div>
+
+<h2>El CartNotifier</h2>
+<p>Usamos un <code>Notifier&lt;Cart&gt;</code> (la versión moderna y síncrona; el carrito vive en memoria/local,
+no necesita <code>AsyncNotifier</code>). Cada operación construye una <code>List</code> nueva y asigna un
+<code>Cart</code> nuevo a <code>state</code>.</p>
+
+<p class="code-label">Dart — CartNotifier</p>
+<pre><code>// lib/logic/cart/cart_notifier.dart
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'cart_model.dart';
+
+final cartProvider = NotifierProvider&lt;CartNotifier, Cart&gt;(CartNotifier.new);
+
+class CartNotifier extends Notifier&lt;Cart&gt; {
+  @override
+  Cart build() =&gt; const Cart();
+
+  void add(int productId, String name, double unitPrice, {int qty = 1}) {
+    final existing = state.items.indexWhere((i) =&gt; i.productId == productId);
+    if (existing == -1) {
+      // New line.
+      state = state.copyWith(items: [
+        ...state.items,
+        CartItem(productId: productId, name: name, unitPrice: unitPrice, quantity: qty),
+      ]);
+    } else {
+      // Bump quantity of an existing line.
+      final updated = [...state.items];
+      final item = updated[existing];
+      updated[existing] = item.copyWith(quantity: item.quantity + qty);
+      state = state.copyWith(items: updated);
+    }
+  }
+
+  void updateQty(int productId, int quantity) {
+    if (quantity &lt;= 0) {
+      remove(productId);
+      return;
+    }
+    state = state.copyWith(
+      items: [
+        for (final i in state.items)
+          if (i.productId == productId) i.copyWith(quantity: quantity) else i,
+      ],
+    );
+  }
+
+  void remove(int productId) {
+    state = state.copyWith(
+      items: state.items.where((i) =&gt; i.productId != productId).toList(),
+    );
+  }
+
+  void clear() =&gt; state = const Cart();
+}</code></pre>
+
+<h2>Totales derivados como providers</h2>
+<p>Aunque <code>Cart</code> ya expone getters, a veces quieres que un widget concreto (p.ej. el badge del icono
+del carrito) se reconstruya <strong>solo</strong> cuando cambia el conteo, no en cada cambio del carrito. Para eso
+usas <code>select</code> o un provider derivado.</p>
+
+<p class="code-label">Dart — providers derivados y uso en UI</p>
+<pre><code>// Re-builds only when the count changes.
+final cartCountProvider = Provider&lt;int&gt;((ref) {
+  return ref.watch(cartProvider.select((c) =&gt; c.itemCount));
+});
+
+final cartSubtotalProvider = Provider&lt;double&gt;((ref) {
+  return ref.watch(cartProvider.select((c) =&gt; c.subtotal));
+});
+
+// In a widget: the badge only rebuilds when itemCount changes.
+class CartBadge extends ConsumerWidget {
+  const CartBadge({super.key});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final count = ref.watch(cartCountProvider);
+    return Badge(label: Text('$count'), child: const Icon(Icons.shopping_cart));
+  }
+}</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p><code>ref.watch(cartProvider.select((c) =&gt; c.itemCount))</code> es una optimización de rebuilds: el widget
+  solo reacciona cuando el <em>valor seleccionado</em> cambia, no ante cualquier cambio del <code>Cart</code>. Sin
+  <code>select</code>, añadir una nota a una línea (sin tocar la cantidad) re-renderizaría el badge inútilmente.</p>
+</div>
+
+<h2>Persistir el carrito</h2>
+<p>El carrito debe sobrevivir al cierre de la app. Para un carrito local-only puedes serializarlo a JSON y
+guardarlo (con <code>shared_preferences</code> si no es sensible). Si el carrito está ligado a la cuenta del
+usuario, lo persistirías en el backend (como el quote de Magento), pero el patrón de "rehidratar al arrancar"
+es el mismo.</p>
+
+<p class="code-label">Dart — persistencia con listen</p>
+<pre><code>class CartNotifier extends Notifier&lt;Cart&gt; {
+  @override
+  Cart build() {
+    // Persist on every change. Riverpod cleans up listeners automatically.
+    listenSelf((_, next) =&gt; _save(next));
+    return _load() ?? const Cart();
+  }
+
+  void _save(Cart cart) {
+    final json = jsonEncode({
+      'items': [
+        for (final i in cart.items)
+          {'productId': i.productId, 'name': i.name, 'unitPrice': i.unitPrice, 'quantity': i.quantity},
+      ],
+    });
+    ref.read(prefsProvider).setString('cart', json);
+  }
+
+  Cart? _load() {
+    final raw = ref.read(prefsProvider).getString('cart');
+    if (raw == null) return null;
+    final data = jsonDecode(raw) as Map&lt;String, dynamic&gt;;
+    final items = (data['items'] as List).map((e) {
+      final m = e as Map&lt;String, dynamic&gt;;
+      return CartItem(
+        productId: m['productId'] as int,
+        name: m['name'] as String,
+        unitPrice: (m['unitPrice'] as num).toDouble(),
+        quantity: m['quantity'] as int,
+      );
+    }).toList();
+    return Cart(items: items);
+  }
+  // ...add/updateQty/remove/clear as before...
+}</code></pre>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p><strong>"Cambio la cantidad de un item pero la UI no se actualiza."</strong> Causa raíz casi siempre: estás
+  <strong>mutando la lista existente</strong> (<code>state.items.add(...)</code> o <code>item.quantity++</code>) en
+  lugar de crear una nueva. Riverpod compara por identidad de referencia; si <code>state</code> apunta al mismo
+  objeto, no notifica. Regla de oro: <strong>nunca mutes <code>state</code> ni sus colecciones internas</strong>;
+  siempre asigna un objeto nuevo (spread <code>[...]</code> + <code>copyWith</code>).</p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>Notifier</dt><dd>Clase de Riverpod (moderna) que encapsula un estado síncrono mutable vía <code>state</code> y la lógica que lo modifica. Reemplaza a <code>StateNotifier</code>.</dd>
+  <dt>inmutabilidad</dt><dd>Modelar el estado de modo que nunca se muta, solo se reemplaza. Imprescindible para que Riverpod detecte cambios.</dd>
+  <dt>copyWith</dt><dd>Convención para crear una copia de un objeto inmutable cambiando solo algunos campos.</dd>
+  <dt>estado derivado</dt><dd>Valor calculado a partir del estado (subtotal, count) en vez de almacenado; nunca puede desincronizarse.</dd>
+  <dt>select</dt><dd>Permite observar solo una parte del estado, evitando rebuilds cuando cambian otras partes.</dd>
+  <dt>listenSelf</dt><dd>Método del Notifier para reaccionar a sus propios cambios (p.ej. persistir en cada cambio).</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Añade <code>incrementQty(int productId)</code> y <code>decrementQty(int productId)</code> reutilizando <code>updateQty</code>. Verifica que al bajar a 0 la línea se elimina.</li>
+    <li>Crea un <code>cartTotalProvider</code> que calcule el total con un 21% de IVA sobre el subtotal y un envío gratis a partir de 50. Exponlo como provider derivado.</li>
+    <li>Escribe un test unitario del <code>CartNotifier</code> con un <code>ProviderContainer</code>: añade el mismo producto dos veces y comprueba que hay 1 línea con <code>quantity == 2</code>.</li>
+    <li><strong>Reto:</strong> implementa la regla de stock. Inyecta el <code>ProductDao</code> y haz que <code>add</code>/<code>updateQty</code> rechacen (o topen) la cantidad si supera el stock disponible, devolviendo un resultado que la UI pueda mostrar como "no hay suficiente stock" — el equivalente al <code>StockItem</code>/salability check de Magento al añadir al quote.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 4 — App completa
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

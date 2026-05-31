@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 3 · Riverpod: fundamentos</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L20 · Riverpod: fundamentos</h1>
+  <div class="meta">
+    <span class="chip">Fase 3 — Arquitectura + Riverpod + datos remotos</span>
+    <span class="chip">03-weather-app</span>
+    <span class="chip">~70 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Instalar <code>flutter_riverpod</code> y envolver la app con <code>ProviderScope</code>.</li>
+    <li>Entender <code>Provider</code>, <code>Notifier</code>/<code>NotifierProvider</code>, <code>ConsumerWidget</code> y el objeto <code>ref</code>.</li>
+    <li>Dominar la diferencia entre <code>ref.watch</code>, <code>ref.read</code> y <code>ref.listen</code> y cuándo usar cada uno.</li>
+  </ul>
+</section>
+
+<h2>Qué es Riverpod y por qué</h2>
+<p>En la To-Do app usaste <code>setState</code>: el estado vivía dentro del widget. Eso obliga a "levantar el estado" hacia arriba en el árbol cuando dos pantallas lo comparten, y termina en un infierno de callbacks pasados por constructor. Riverpod resuelve esto: declaras el estado y la lógica <strong>fuera del árbol de widgets</strong>, en objetos globales llamados <em>providers</em>, y cualquier widget los consume directamente, sin importar dónde esté.</p>
+
+<p>Un <strong>provider</strong> es una declaración de "cómo se crea y se obtiene una pieza de estado o un servicio". Riverpod los cachea, los inyecta donde se piden y reconstruye la UI cuando cambian. Es DI <strong>reactiva</strong>.</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>Riverpod es el <strong>service container + inyección de dependencias</strong> de Laravel. Un <code>Provider</code> que crea un <code>WeatherRepository</code> es como un <code>$this-&gt;app-&gt;bind(WeatherRepository::class, ...)</code> o un binding en <code>di.xml</code> de Magento. <code>ref.watch(repoProvider)</code> es como hacer <code>app(WeatherRepository::class)</code> o pedirlo por constructor: te lo resuelve y cachea. La gran diferencia es <strong>reactiva</strong>: cuando el estado de un provider cambia, los widgets que hicieron <code>watch</code> se reconstruyen solos. En Laravel un cambio en el modelo no re-renderiza tu Blade automáticamente; aquí sí.</p>
+</div>
+
+<h2>Instalación y <code>ProviderScope</code></h2>
+<p>Añade la dependencia y envuelve toda la app. <code>ProviderScope</code> es el contenedor raíz donde viven los providers; sin él, Riverpod lanza error.</p>
+
+<p class="code-label">Terminal</p>
+<pre><code>flutter pub add flutter_riverpod</code></pre>
+
+<p class="code-label">Dart — main.dart</p>
+<pre><code>import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+void main() {
+  runApp(
+    // ProviderScope holds the state of all providers (the "container").
+    const ProviderScope(
+      child: WeatherApp(),
+    ),
+  );
+}
+
+class WeatherApp extends StatelessWidget {
+  const WeatherApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(home: HomeScreen());
+  }
+}</code></pre>
+
+<h2>Provider simple: inyectar un servicio</h2>
+<p>El <code>Provider</code> básico expone un valor que no cambia (un servicio, un repositorio). Aquí inyectamos dependencias entre providers: el repositorio recibe su <code>api</code> vía <code>ref.watch</code>.</p>
+
+<p class="code-label">Dart — providers de servicios</p>
+<pre><code>import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+final weatherApiProvider = Provider&lt;WeatherApi&gt;((ref) {
+  return WeatherApi();
+});
+
+final weatherRepositoryProvider = Provider&lt;WeatherRepository&gt;((ref) {
+  // ref.watch resolves another provider, like asking the container.
+  final api = ref.watch(weatherApiProvider);
+  return WeatherRepository(api);
+});</code></pre>
+
+<h2><code>Notifier</code> + <code>NotifierProvider</code>: estado mutable</h2>
+<p>Para estado que cambia (un contador, un filtro, una selección) se usa <code>Notifier</code>, el sustituto moderno del antiguo <code>StateNotifier</code>. Defines una clase que extiende <code>Notifier&lt;T&gt;</code>, implementas <code>build()</code> devolviendo el estado inicial, y mutas con <code>state = ...</code>.</p>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>Olvida <code>StateNotifier</code> y <code>StateProvider</code> de tutoriales antiguos. En Riverpod moderno (2.x+) la API recomendada es <code>Notifier</code> / <code>NotifierProvider</code> para estado síncrono y <code>AsyncNotifier</code> / <code>AsyncNotifierProvider</code> para asíncrono (próxima lección). Si usas <code>riverpod_generator</code> con <code>@riverpod</code> el código es aún más corto, pero aquí lo escribimos a mano para que veas las piezas.</p>
+</div>
+
+<p class="code-label">Dart — Notifier para el contador de búsquedas</p>
+<pre><code>class SearchCountNotifier extends Notifier&lt;int&gt; {
+  @override
+  int build() =&gt; 0; // initial state
+
+  void increment() =&gt; state = state + 1;
+  void reset() =&gt; state = 0;
+}
+
+final searchCountProvider =
+    NotifierProvider&lt;SearchCountNotifier, int&gt;(SearchCountNotifier.new);</code></pre>
+
+<h2>Consumir en la UI: <code>ConsumerWidget</code> y <code>ref</code></h2>
+<p>Para leer providers en un widget, extiende <code>ConsumerWidget</code> en vez de <code>StatelessWidget</code>. Su <code>build</code> recibe un <code>WidgetRef ref</code> extra. Con él haces <code>watch</code> (suscribirte) o <code>read</code> (leer una vez).</p>
+
+<p class="code-label">Dart — ConsumerWidget</p>
+<pre><code>class SearchCounter extends ConsumerWidget {
+  const SearchCounter({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    // watch: rebuilds this widget whenever the count changes.
+    final count = ref.watch(searchCountProvider);
+
+    return Column(
+      children: [
+        Text('Searches: \$count'),
+        ElevatedButton(
+          // read: we only need to CALL a method, not rebuild on change.
+          onPressed: () =&gt; ref.read(searchCountProvider.notifier).increment(),
+          child: const Text('Search'),
+        ),
+      ],
+    );
+  }
+}</code></pre>
+
+<h2>watch vs read vs listen</h2>
+<ul>
+  <li><strong><code>ref.watch</code></strong>: te <em>suscribes</em>. Úsalo en <code>build</code> para leer valores que quieres que reconstruyan la UI cuando cambien.</li>
+  <li><strong><code>ref.read</code></strong>: lee <em>una sola vez</em>, sin suscripción. Úsalo en callbacks (<code>onPressed</code>) para llamar métodos del <code>.notifier</code>.</li>
+  <li><strong><code>ref.listen</code></strong>: reacciona a un cambio para ejecutar un <em>efecto secundario</em> (mostrar un <code>SnackBar</code>, navegar) sin reconstruir. Va en <code>build</code> pero no devuelve UI.</li>
+</ul>
+
+<p class="code-label">Dart — ref.listen para efectos secundarios</p>
+<pre><code>@override
+Widget build(BuildContext context, WidgetRef ref) {
+  ref.listen&lt;int&gt;(searchCountProvider, (previous, next) {
+    if (next == 10) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('10 searches!')));
+    }
+  });
+  // ...rest of UI
+}</code></pre>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p>Usar <code>ref.watch</code> dentro de un <code>onPressed</code> (o cualquier callback), o usar <code>ref.read</code> en el cuerpo de <code>build</code> para mostrar un valor. <strong>Causa raíz:</strong> <code>watch</code> crea una suscripción y debe vivir en <code>build</code>; llamarlo en un callback provoca el error <em>"Cannot use ref.watch inside a callback"</em> o suscripciones fantasma. Y <code>read</code> en <code>build</code> lee el valor una vez y <strong>no reconstruye</strong> cuando cambia, así que la UI se queda congelada. Regla mnemotécnica: <em>watch para mostrar, read para actuar, listen para efectos</em>.</p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>ProviderScope</dt><dd>Widget raíz que almacena el estado de todos los providers. Debe envolver la app.</dd>
+  <dt>Provider</dt><dd>Provider de solo lectura para exponer servicios/valores inmutables (repos, clientes).</dd>
+  <dt>Notifier / NotifierProvider</dt><dd>API moderna para estado mutable síncrono. Reemplaza al obsoleto StateNotifier.</dd>
+  <dt>ConsumerWidget</dt><dd>Widget cuyo build recibe un WidgetRef para leer providers.</dd>
+  <dt>ref.watch / read / listen</dt><dd>Suscribirse y reconstruir / leer una vez / reaccionar con un efecto secundario.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Instala <code>flutter_riverpod</code> en <code>03-weather-app</code> y envuelve <code>WeatherApp</code> con <code>ProviderScope</code>. Corre la app y verifica que sigue arrancando.</li>
+    <li>Crea <code>weatherApiProvider</code> y <code>weatherRepositoryProvider</code> (el segundo haciendo <code>ref.watch</code> del primero) conectando las clases de la L19.</li>
+    <li>Escribe un <code>SearchCountNotifier</code> y muéstralo en un <code>ConsumerWidget</code> con un botón que incremente. Observa que la UI se actualiza sola sin <code>setState</code>.</li>
+    <li><strong>Reto:</strong> añade un <code>ref.listen</code> que muestre un <code>SnackBar</code> cuando el contador llegue a 5. Luego explica por escrito por qué <code>listen</code> no puede sustituirse por <code>watch</code> en ese caso (pista: efecto secundario vs. reconstrucción de UI).</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 3
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

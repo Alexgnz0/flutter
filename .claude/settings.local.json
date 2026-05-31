@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter:*)",
+      "Bash(dart:*)",
+      "Bash(fvm flutter:*)",
+      "Bash(fvm dart:*)",
+      "Bash(pub:*)",
+      "mcp__dart-flutter",
+      "Bash(grep -nA3 'class=\"handwriting\"' 00-dart-basics/notes/leccion-01-setup-primer-programa.html)",
+      "Bash(cat)",
+      "Bash(python3 /tmp/patch_notes.py)",
+      "Bash(cd /home/agonzalez/Documents/me/labs/flutter *)",
+      "Bash(python3 -c \"from PIL import Image; im=Image.open\\('_b.png'\\); w,h=im.size; print\\('full',w,h\\); im.crop\\(\\(0,max\\(0,h-860\\),w,h\\)\\).save\\('_bb.png'\\)\")",
+      "Bash(python3 -c 'from PIL import Image; im=Image.open\\('\\\\''_b.png'\\\\''\\); px=im.load\\(\\); w,h=im.size; import sys; *)",
+      "Bash(python3 -c \"from PIL import Image; print\\(Image.open\\('_bb.png'\\).size\\)\")",
+      "Bash(rm -f _b.png _bb.png _v.png _v_bottom.png _l.png _full.png _notes.png _idx.png && rm -f /tmp/patch_notes.py && echo limpio)",
+      "Bash(git init *)",
+      "Bash(git config *)",
+      "Bash(git add *)",
+      "Bash(git -c commit.gpgsign=false commit -q -m ' *)"
+    ],
+    "additionalDirectories": [
+      "/home/agonzalez/Documents/me/labs/flutter",
+      "/tmp"
+    ]
+  },
+  "enableAllProjectMcpServers": true
+}

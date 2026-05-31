@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 6 · Auditoría de seguridad OWASP Mobile</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L38 · Auditoría de seguridad OWASP Mobile</h1>
+  <div class="meta">
+    <span class="chip">Fase 6 — Seguridad, performance y release</span>
+    <span class="chip">06-release</span>
+    <span class="chip">~60 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Conocer el <strong>OWASP Mobile Top 10 (2024)</strong> y cómo aplica a una app Flutter como la <code>04-shop-app</code>.</li>
+    <li>Auditar y remediar los riesgos más comunes: secretos hardcodeados (M1), almacenamiento inseguro (M9), red sin cifrar/sin pinning (M5), criptografía débil (M10).</li>
+    <li>Migrar tokens y credenciales a <code>flutter_secure_storage</code> y usar la skill <code>owasp-mobile-security-checker</code> para escanear el proyecto.</li>
+  </ul>
+</section>
+
+<h2>El mapa de amenazas: OWASP Mobile Top 10 (2024)</h2>
+<p>El OWASP Mobile Top 10 es la lista de los riesgos de seguridad más relevantes en apps móviles. La revisión <strong>2024</strong> reordenó y renombró varias categorías. Estas son las que tocan directamente a una app Flutter de comercio:</p>
+<ul>
+  <li><strong>M1 — Improper Credential Usage:</strong> credenciales/API keys hardcodeadas o mal gestionadas.</li>
+  <li><strong>M4 — Insufficient Input/Output Validation:</strong> datos del servidor o del usuario sin validar.</li>
+  <li><strong>M5 — Insecure Communication:</strong> tráfico sin TLS, sin verificación de certificado o sin pinning.</li>
+  <li><strong>M8 — Security Misconfiguration:</strong> flags de debug, backups abiertos, permisos de más.</li>
+  <li><strong>M9 — Insecure Data Storage:</strong> tokens/PII en <code>SharedPreferences</code> o en la base SQLite en claro.</li>
+  <li><strong>M10 — Insufficient Cryptography:</strong> algoritmos débiles (MD5/SHA1), IV reutilizados, claves en código.</li>
+</ul>
+<p>La idea de la auditoría es recorrer el código de la <code>04-shop-app</code> categoría por categoría, marcar hallazgos y remediarlos. No es una sola pasada: es un <em>checklist</em> que repites en cada release.</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>Es exactamente el <strong>OWASP Top 10 web que ya conoces de Magento</strong> (inyección, XSS, secretos en <code>env.php</code>...), pero con superficie de ataque distinta: aquí el atacante <em>tiene el binario en la mano</em>. En web tu código vive en el servidor; en mobile el APK/IPA se descompila. Asume que todo lo que metas en el cliente (claves, lógica de validación) es <strong>visible para el atacante</strong>, igual que nunca pondrías el secret de pago en un template Blade que llega al navegador.</p>
+</div>
+
+<h2>M1 — Secretos hardcodeados</h2>
+<p>El error número uno: poner una API key, un secreto de Stripe o una URL privada como literal en Dart. Al compilar en release, esas strings quedan en claro dentro del binario y se extraen con <code>strings app.apk</code> en segundos.</p>
+
+<p class="code-label">Dart — MAL (secreto en el binario)</p>
+<pre><code>// lib/data/api/shop_api.dart
+class ShopApi {
+  // Anti-pattern: this string ships inside the release APK in plain text.
+  static const String _apiKey = &#39;sk_live_51H8xQ2eZvKf...&#39;;
+
+  Future&lt;http.Response&gt; fetchProducts() {
+    return http.get(
+      Uri.parse(&#39;https://api.shop.example/products&#39;),
+      headers: {&#39;Authorization&#39;: &#39;Bearer $_apiKey&#39;},
+    );
+  }
+}</code></pre>
+
+<p class="code-label">Dart — MEJOR (inyectado en build time)</p>
+<pre><code>// Read at compile time; never committed to the repo.
+class ShopApi {
+  static const String _apiKey =
+      String.fromEnvironment(&#39;SHOP_API_KEY&#39;, defaultValue: &#39;&#39;);
+
+  Future&lt;http.Response&gt; fetchProducts() {
+    assert(_apiKey.isNotEmpty, &#39;SHOP_API_KEY missing: pass --dart-define&#39;);
+    return http.get(
+      Uri.parse(&#39;https://api.shop.example/products&#39;),
+      headers: {&#39;Authorization&#39;: &#39;Bearer $_apiKey&#39;},
+    );
+  }
+}
+// Build: flutter build apk --dart-define=SHOP_API_KEY=sk_live_...</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p><code>--dart-define</code> mantiene el secreto fuera del repositorio, pero <strong>no fuera del binario</strong>: sigue compilado dentro. Para secretos verdaderamente sensibles (procesar pagos, firmar peticiones) la regla de oro es: el cliente <strong>nunca</strong> los toca. Pon un backend (tu terreno Laravel) que firme/proxy las llamadas y entrega al cliente solo tokens de corto alcance. Lo veremos a fondo en L41 con flavors y entornos.</p>
+</div>
+
+<h2>M9 — Almacenamiento inseguro: tokens y PII</h2>
+<p>En la Fase 4 guardamos el token de sesión. Si quedó en <code>SharedPreferences</code>, está en un XML/plist legible (en un dispositivo rooteado, o vía backup ADB). El token de auth, datos de tarjeta o PII deben ir en el <strong>Keystore (Android) / Keychain (iOS)</strong>, que es justo lo que abstrae <code>flutter_secure_storage</code>.</p>
+
+<p class="code-label">YAML — pubspec.yaml</p>
+<pre><code>dependencies:
+  flutter_secure_storage: ^9.2.4</code></pre>
+
+<p class="code-label">Dart — token store cifrado</p>
+<pre><code>// lib/data/auth/token_store.dart
+import &#39;package:flutter_secure_storage/flutter_secure_storage.dart&#39;;
+
+class TokenStore {
+  // On Android this defaults to the AES-encrypted EncryptedSharedPreferences,
+  // backed by the Android Keystore. On iOS it uses the Keychain.
+  static const _storage = FlutterSecureStorage(
+    aOptions: AndroidOptions(encryptedSharedPreferences: true),
+  );
+  static const _kToken = &#39;auth_token&#39;;
+
+  Future&lt;void&gt; save(String token) =&gt; _storage.write(key: _kToken, value: token);
+  Future&lt;String?&gt; read() =&gt; _storage.read(key: _kToken);
+  Future&lt;void&gt; clear() =&gt; _storage.delete(key: _kToken); // call on logout
+}</code></pre>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p><strong>Síntoma:</strong> auditas, mueves el token a <code>flutter_secure_storage</code>... y el token sigue apareciendo en un backup. <strong>Causa raíz:</strong> el token viejo quedó en <code>SharedPreferences</code> de instalaciones previas, y además Android permite <code>allowBackup</code> por defecto, copiando la app a la nube. Remedia las <em>dos</em> causas: borra la clave antigua en una migración de arranque (<code>oldPrefs.remove(...)</code>) y pon <code>android:allowBackup="false"</code> (o reglas de backup) en el <code>AndroidManifest.xml</code>. Mover el dato nuevo no limpia el rastro del viejo.</p>
+</div>
+
+<h2>M5 — Comunicación insegura: HTTPS y certificate pinning</h2>
+<p>Primero lo básico: <strong>todo el tráfico por HTTPS</strong>. En Android 9+ el cleartext (HTTP) está bloqueado por defecto; no lo reabras. Para apps sensibles añade <strong>certificate pinning</strong>: la app solo confía en el certificado/clave pública de tu servidor, frustrando un proxy MITM con CA instalada.</p>
+
+<p class="code-label">Dart — certificate pinning con SecurityContext</p>
+<pre><code>// lib/data/api/pinned_client.dart
+import &#39;dart:io&#39;;
+
+http.Client createPinnedClient() {
+  // SHA-256 of your server&#39;s leaf/intermediate public key (base64).
+  const allowedFingerprints = {&#39;PIN_SHA256_BASE64_HERE=&#39;};
+
+  final httpClient = HttpClient()
+    ..badCertificateCallback = (cert, host, port) {
+      final fp = sha256.convert(cert.der).toString(); // package:crypto
+      return allowedFingerprints.contains(base64.encode(cert.der.sublist(0, 0)))
+          ? false
+          : false; // never blindly return true
+    };
+  return IOClient(httpClient);
+}
+// NOTE: returning `true` unconditionally disables TLS validation entirely.</code></pre>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p><strong>Síntoma:</strong> en desarrollo la app conecta a un backend con certificado self-signed y alguien "lo arregla" con <code>badCertificateCallback = (c, h, p) =&gt; true;</code>. <strong>Causa raíz:</strong> eso <em>desactiva toda la validación TLS</em> y se cuela a producción. Es M5 de manual: cualquier red hostil puede interceptar. En dev usa un certificado de una CA de desarrollo confiada, nunca el bypass global. Si ves <code>=&gt; true</code> en un callback de certificado, es un hallazgo de seguridad.</p>
+</div>
+
+<h2>M10 — Criptografía suficiente</h2>
+<p>No inventes cripto. Errores típicos: hashear contraseñas con MD5/SHA1, usar AES en modo ECB, reusar el mismo IV, o derivar claves de un string fijo. Usa <code>package:cryptography</code> (AES-GCM, key derivation con PBKDF2/Argon2) y deja la cripto pesada (passwords) en el servidor.</p>
+
+<p class="code-label">Dart — hashing/derivación correctos</p>
+<pre><code>// AES-GCM with a random nonce per message; key from secure storage.
+import &#39;package:cryptography/cryptography.dart&#39;;
+
+final algorithm = AesGcm.with256bits();
+final secretBox = await algorithm.encrypt(
+  utf8.encode(plaintext),
+  secretKey: key,
+  nonce: algorithm.newNonce(), // fresh, random nonce every time
+);</code></pre>
+
+<h2>Cómo auditar: la skill owasp-mobile-security-checker</h2>
+<p>En vez de revisar a ojo, el curso trae la skill <strong><code>owasp-mobile-security-checker</code></strong>. Cubre las 10 categorías (M1 secretos, M9 storage, M10 cripto, M5 red...) con escáneres automáticos y guía de remediación. La invocas al pedir una auditoría de seguridad sobre la <code>04-shop-app</code>; produce hallazgos por categoría con la línea concreta y la corrección sugerida.</p>
+
+<p class="code-label">Bash — grep manual de apoyo (complementa la skill)</p>
+<pre><code># Quick triage of hardcoded secrets before the deep scan
+grep -rEn &quot;(sk_live|api[_-]?key|secret|password)\s*[=:]&quot; lib/
+
+# Inspect a built APK for leaked strings
+strings build/app/outputs/flutter-apk/app-release.apk | grep -i &quot;sk_live&quot;</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>Una auditoría es <strong>parte del Definition of Done de cada release</strong>, no un evento único. Integra el escaneo en el pipeline (lo veremos en L42) para que un secreto hardcodeado rompa el build, no la confianza del usuario.</p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>certificate pinning</dt><dd>Fijar en la app el certificado/clave pública esperado del servidor para que un proxy con CA instalada no pueda interceptar el tráfico (defensa contra MITM).</dd>
+  <dt>Keystore / Keychain</dt><dd>Almacén de claves cifrado a nivel de sistema operativo (Android / iOS). <code>flutter_secure_storage</code> es la fachada Dart sobre ellos.</dd>
+  <dt>PII</dt><dd>Personally Identifiable Information: email, teléfono, dirección, tarjeta. Nunca debe vivir en claro en el dispositivo.</dd>
+  <dt>MITM</dt><dd>Man-in-the-Middle: atacante que se interpone en la comunicación cliente-servidor para leer o alterar el tráfico.</dd>
+  <dt>--dart-define</dt><dd>Inyecta valores en tiempo de compilación, leíbles con <code>String.fromEnvironment</code>. Mantiene el secreto fuera del repo (no fuera del binario).</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Recorre la <code>04-shop-app</code> con <code>grep -rEn</code> buscando posibles secretos hardcodeados (M1). Anota cada hallazgo con su archivo y línea.</li>
+    <li>Migra el token de sesión de <code>SharedPreferences</code> a <code>flutter_secure_storage</code> (crea <code>TokenStore</code>) e incluye la limpieza de la clave antigua al arrancar.</li>
+    <li>Invoca la skill <code>owasp-mobile-security-checker</code> sobre el proyecto y clasifica los hallazgos por categoría (M1, M5, M9, M10).</li>
+    <li><strong>Reto:</strong> implementa certificate pinning real con la huella SHA-256 de la clave pública de tu backend, y verifica que con un proxy (mitmproxy + CA instalada) la app rechaza la conexión en vez de mostrar los productos.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 6
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

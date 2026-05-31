@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 4 · Autenticación y secure storage</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L26 · Autenticación y secure storage</h1>
+  <div class="meta">
+    <span class="chip">Fase 4 — App completa</span>
+    <span class="chip">04-shop-app</span>
+    <span class="chip">~70 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Modelar el flujo de <strong>login / registro</strong> contra una API y entender el ciclo de vida de un token de sesión.</li>
+    <li>Persistir el token de forma <strong>segura</strong> con <code>flutter_secure_storage</code> (Keychain en iOS, EncryptedSharedPreferences en Android).</li>
+    <li>Centralizar el estado de auth en un <code>AsyncNotifier</code> de Riverpod y <strong>proteger rutas</strong> con el <code>redirect</code> de <code>go_router</code>.</li>
+  </ul>
+</section>
+
+<h2>El modelo mental: sesión sin servidor de sesiones</h2>
+<p>En Magento la sesión vive en el <strong>servidor</strong>: cuando un customer hace login, PHP guarda
+<code>customer/session</code> y el navegador solo lleva una cookie (<code>PHPSESSID</code>) que la referencia.
+En mobile no hay sesión de servidor que te pertenezca: la app es un cliente más que habla con una API
+REST. El patrón estándar es <strong>token-based auth</strong> (normalmente un JWT o un bearer token): haces
+<code>POST /login</code>, el backend devuelve un token, y a partir de ahí <strong>tú</strong> eres responsable de
+guardarlo y enviarlo en cada request (<code>Authorization: Bearer &lt;token&gt;</code>).</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>El token es el <strong>equivalente al <code>PHPSESSID</code> de Magento o a un token de Sanctum/Passport en Laravel</strong>,
+  con un matiz crucial: en Magento la cookie la gestiona el navegador y el estado real vive en el servidor.
+  Aquí el token es un dato que <strong>persiste en el dispositivo</strong> y eres tú quien decide dónde guardarlo,
+  cuándo adjuntarlo y cuándo borrarlo. El <code>logout</code> ya no es destruir <code>customer/session</code> en el
+  servidor: es borrar el token local (y opcionalmente avisar al backend para invalidarlo).</p>
+</div>
+
+<h2>Por qué <code>flutter_secure_storage</code> y no <code>shared_preferences</code></h2>
+<p>En la Fase 2 usaste <code>shared_preferences</code> para persistir cosas triviales. Pero <code>shared_preferences</code>
+guarda en texto plano (un XML en Android, plist en iOS): cualquiera con acceso al dispositivo o a un backup
+puede leerlo. Un token de sesión es una <strong>credencial</strong>; guardarlo en claro es un fallo de seguridad
+(OWASP Mobile M9: Insecure Data Storage). <code>flutter_secure_storage</code> delega en el almacén cifrado del
+sistema operativo: <strong>Keychain</strong> en iOS y <strong>EncryptedSharedPreferences / Keystore</strong> en Android.</p>
+
+<p class="code-label">pubspec.yaml (dependencias)</p>
+<pre><code>dependencies:
+  flutter_riverpod: ^2.6.1
+  flutter_secure_storage: ^9.2.4
+  go_router: ^14.6.2
+  http: ^1.2.2</code></pre>
+
+<p class="code-label">Dart — wrapper sobre el storage (data layer)</p>
+<pre><code>// lib/data/auth/token_storage.dart
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+class TokenStorage {
+  TokenStorage(this._storage);
+
+  final FlutterSecureStorage _storage;
+  static const _kTokenKey = 'auth_token';
+
+  // On Android, request EncryptedSharedPreferences explicitly.
+  static const _aOptions = AndroidOptions(
+    encryptedSharedPreferences: true,
+  );
+
+  Future&lt;void&gt; saveToken(String token) =&gt;
+      _storage.write(key: _kTokenKey, value: token, aOptions: _aOptions);
+
+  Future&lt;String?&gt; readToken() =&gt;
+      _storage.read(key: _kTokenKey, aOptions: _aOptions);
+
+  Future&lt;void&gt; clear() =&gt;
+      _storage.delete(key: _kTokenKey, aOptions: _aOptions);
+}</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>Nunca guardes la <strong>contraseña</strong> del usuario, solo el token que devuelve el backend. La
+  contraseña debe viajar una sola vez (en el <code>POST /login</code>, siempre sobre HTTPS) y desaparecer de la
+  memoria. Si necesitas "login biométrico", guarda un <em>refresh token</em> protegido por biometría, no el password.</p>
+</div>
+
+<h2>El repositorio de autenticación</h2>
+<p>Igual que en Laravel separas el <code>Controller</code> del <code>Repository</code>, aquí el <code>AuthRepository</code>
+encapsula las llamadas HTTP y el storage. La capa de UI nunca habla con <code>http</code> ni con el storage
+directamente: solo pide <code>login(...)</code>, <code>register(...)</code> o <code>logout()</code>.</p>
+
+<p class="code-label">Dart — AuthRepository</p>
+<pre><code>// lib/data/auth/auth_repository.dart
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'token_storage.dart';
+
+class AuthException implements Exception {
+  AuthException(this.message);
+  final String message;
+}
+
+class AuthRepository {
+  AuthRepository({required this.client, required this.storage});
+
+  final http.Client client;
+  final TokenStorage storage;
+  static const _base = 'https://api.shop.example';
+
+  Future&lt;String&gt; login(String email, String password) async {
+    final res = await client.post(
+      Uri.parse('$_base/login'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({'email': email, 'password': password}),
+    );
+    if (res.statusCode != 200) {
+      throw AuthException('Invalid credentials');
+    }
+    final token = (jsonDecode(res.body) as Map&lt;String, dynamic&gt;)['token'] as String;
+    await storage.saveToken(token);
+    return token;
+  }
+
+  Future&lt;String&gt; register(String email, String password) async {
+    final res = await client.post(
+      Uri.parse('$_base/register'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({'email': email, 'password': password}),
+    );
+    if (res.statusCode != 201) {
+      throw AuthException('Could not create account');
+    }
+    final token = (jsonDecode(res.body) as Map&lt;String, dynamic&gt;)['token'] as String;
+    await storage.saveToken(token);
+    return token;
+  }
+
+  Future&lt;void&gt; logout() =&gt; storage.clear();
+
+  Future&lt;String?&gt; currentToken() =&gt; storage.readToken();
+}</code></pre>
+
+<h2>El estado de auth con <code>AsyncNotifier</code></h2>
+<p>El estado de autenticación es asíncrono por naturaleza: al arrancar la app hay que <em>leer</em> el token
+del storage (operación async), y login/logout también son async. Por eso el tipo idóneo es
+<code>AsyncNotifier&lt;AuthState&gt;</code>: su método <code>build()</code> puede ser <code>async</code> y devolver el
+estado inicial. La UI observa un <code>AsyncValue</code> y reacciona a loading/data/error sin que tú gestiones
+flags a mano.</p>
+
+<p class="code-label">Dart — AuthState + providers</p>
+<pre><code>// lib/logic/auth/auth_providers.dart
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import '../../data/auth/auth_repository.dart';
+import '../../data/auth/token_storage.dart';
+
+// Sealed state: either authenticated (with token) or not.
+sealed class AuthState {
+  const AuthState();
+}
+
+class Authenticated extends AuthState {
+  const Authenticated(this.token);
+  final String token;
+}
+
+class Unauthenticated extends AuthState {
+  const Unauthenticated();
+}
+
+final authRepositoryProvider = Provider&lt;AuthRepository&gt;((ref) {
+  return AuthRepository(
+    client: http.Client(),
+    storage: TokenStorage(const FlutterSecureStorage()),
+  );
+});
+
+final authControllerProvider =
+    AsyncNotifierProvider&lt;AuthController, AuthState&gt;(AuthController.new);
+
+class AuthController extends AsyncNotifier&lt;AuthState&gt; {
+  AuthRepository get _repo =&gt; ref.read(authRepositoryProvider);
+
+  @override
+  Future&lt;AuthState&gt; build() async {
+    // Runs once on startup: read persisted token from secure storage.
+    final token = await _repo.currentToken();
+    return token == null ? const Unauthenticated() : Authenticated(token);
+  }
+
+  Future&lt;void&gt; login(String email, String password) async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(() async {
+      final token = await _repo.login(email, password);
+      return Authenticated(token);
+    });
+  }
+
+  Future&lt;void&gt; logout() async {
+    await _repo.logout();
+    state = const AsyncData(Unauthenticated());
+  }
+}</code></pre>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>El <code>authControllerProvider</code> es tu <strong>guard de autenticación</strong>: el equivalente al
+  <code>Auth::user()</code> de Laravel o a <code>$customerSession-&gt;isLoggedIn()</code> de Magento, pero
+  <strong>reactivo</strong>. En Magento consultas la sesión cuando la necesitas; aquí, cuando el estado cambia
+  (login/logout), <em>toda</em> la UI que lo observa se reconstruye sola. El <code>AsyncNotifier.build()</code> que
+  lee el token al arrancar es como el bootstrap del <code>SessionManager</code> al inicio del request.</p>
+</div>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p><code>AsyncValue.guard</code> captura cualquier excepción y la convierte en <code>AsyncError</code>
+  automáticamente, sin <code>try/catch</code> manual. Si <code>_repo.login</code> lanza <code>AuthException</code>,
+  el estado pasa a <code>AsyncError</code> y la UI puede mostrar el mensaje con <code>.when(error: ...)</code>.</p>
+</div>
+
+<h2>Proteger rutas con <code>go_router</code> redirect</h2>
+<p>El <code>redirect</code> de <code>go_router</code> es un <em>middleware</em>: se ejecuta antes de resolver
+cualquier ruta y puede desviar al usuario. Lo conectamos al estado de auth para que: si NO está autenticado
+e intenta entrar a una ruta protegida, lo mandamos a <code>/login</code>; y si YA está autenticado e intenta
+ver <code>/login</code>, lo mandamos al catálogo.</p>
+
+<p class="code-label">Dart — router con guard</p>
+<pre><code>// lib/router.dart
+import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'logic/auth/auth_providers.dart';
+
+final routerProvider = Provider&lt;GoRouter&gt;((ref) {
+  return GoRouter(
+    initialLocation: '/catalog',
+    redirect: (context, state) {
+      final auth = ref.read(authControllerProvider);
+
+      // While reading the token at startup, don't redirect yet.
+      if (auth.isLoading) return null;
+
+      final loggedIn = auth.valueOrNull is Authenticated;
+      final goingToLogin = state.matchedLocation == '/login';
+
+      if (!loggedIn &amp;&amp; !goingToLogin) return '/login';
+      if (loggedIn &amp;&amp; goingToLogin) return '/catalog';
+      return null; // no redirect
+    },
+    routes: [
+      GoRoute(path: '/login', builder: (_, __) =&gt; const LoginScreen()),
+      GoRoute(path: '/catalog', builder: (_, __) =&gt; const CatalogScreen()),
+    ],
+  );
+});</code></pre>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p><strong>"Hago login pero la app no me redirige al catálogo."</strong> Causa raíz: <code>go_router</code> solo
+  re-evalúa <code>redirect</code> cuando algo dispara una re-navegación o cuando se lo dices vía
+  <code>refreshListenable</code>. El cambio de estado en Riverpod, por sí solo, no notifica al router. La solución
+  moderna es conectar ambos con un pequeño <code>Listenable</code> que se "refresque" cuando cambie el auth:</p>
+</div>
+
+<p class="code-label">Dart — puente Riverpod → go_router</p>
+<pre><code>// A ChangeNotifier that fires whenever auth state changes.
+class _RouterRefresh extends ChangeNotifier {
+  _RouterRefresh(Ref ref) {
+    ref.listen(authControllerProvider, (_, __) =&gt; notifyListeners());
+  }
+}
+
+final routerProvider = Provider&lt;GoRouter&gt;((ref) {
+  final refresh = _RouterRefresh(ref);
+  return GoRouter(
+    refreshListenable: refresh, // re-runs redirect on auth change
+    initialLocation: '/catalog',
+    redirect: (context, state) { /* ...as above... */ },
+    routes: [ /* ... */ ],
+  );
+});</code></pre>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>token (bearer/JWT)</dt><dd>Credencial que el backend emite al hacer login; se adjunta en cada request como <code>Authorization: Bearer &lt;token&gt;</code>. Reemplaza a la cookie de sesión de Magento.</dd>
+  <dt>flutter_secure_storage</dt><dd>Plugin que guarda valores en el almacén cifrado del SO (Keychain / Keystore). Para credenciales, no para datos triviales.</dd>
+  <dt>AsyncNotifier</dt><dd>Notifier de Riverpod cuyo <code>build()</code> es async y cuyo estado es un <code>AsyncValue&lt;T&gt;</code>. Ideal cuando el estado inicial requiere I/O.</dd>
+  <dt>AsyncValue.guard</dt><dd>Helper que ejecuta una función async y empaqueta el resultado en <code>AsyncData</code> o la excepción en <code>AsyncError</code>.</dd>
+  <dt>redirect (go_router)</dt><dd>Callback tipo middleware que corre antes de resolver una ruta y puede devolver otra ubicación para desviar la navegación.</dd>
+  <dt>refreshListenable</dt><dd>Objeto que <code>go_router</code> escucha para re-evaluar <code>redirect</code> cuando cambia un estado externo (aquí, el auth).</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Añade un método <code>refreshSession()</code> al <code>AuthController</code> que vuelva a leer el token del storage y actualice el estado. Útil tras volver de background.</li>
+    <li>Crea un <code>authedClientProvider</code>: un <code>http.Client</code> envuelto que adjunte automáticamente <code>Authorization: Bearer &lt;token&gt;</code> leyendo el token del <code>AuthController</code>. Pista: implementa un <code>http.BaseClient</code> que sobreescriba <code>send</code>.</li>
+    <li>En la <code>LoginScreen</code>, observa <code>authControllerProvider</code> y muestra un <code>CircularProgressIndicator</code> mientras está en <code>AsyncLoading</code> y un <code>SnackBar</code> con el mensaje en <code>AsyncError</code>.</li>
+    <li><strong>Reto:</strong> implementa <em>auto-logout en 401</em>. Cuando cualquier request del catálogo o checkout devuelva <code>401 Unauthorized</code> (token expirado), llama a <code>authController.logout()</code> para que el <code>redirect</code> empuje al usuario a <code>/login</code> automáticamente. Es el equivalente mobile a "tu sesión ha caducado" de Magento.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 4 — App completa
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

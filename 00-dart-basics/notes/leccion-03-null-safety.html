@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 0 · Null safety</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L03 · Null safety</h1>
+  <div class="meta">
+    <span class="chip">Fase 0 — Dart desde cero</span>
+    <span class="chip">00-dart-basics</span>
+    <span class="chip">~60 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Entender la distinción entre tipos <em>non-nullable</em> (<code>T</code>) y <em>nullable</em> (<code>T?</code>), el cambio mental más grande respecto a PHP.</li>
+    <li>Usar con criterio los operadores <code>?.</code>, <code>??</code>, <code>??=</code>, <code>!</code> y la palabra clave <code>late</code>.</li>
+    <li>Comprender el <em>flow analysis</em>: cómo el compilador estrecha el tipo y por qué desaparecen los <em>null errors</em> típicos de PHP.</li>
+  </ul>
+</section>
+
+<h2>El gran cambio: null deja de ser invisible</h2>
+<p>En PHP cualquier variable puede ser <code>null</code> sin avisar, y descubres el problema cuando explota
+<em>"Call to a member function on null"</em> en producción. En Dart con <strong>sound null safety</strong>, un
+tipo <code>String</code> <strong>nunca</strong> puede ser <code>null</code>. Si quieres permitir ausencia de
+valor, lo declaras explícitamente como <code>String?</code>. El compilador entonces te <strong>obliga</strong>
+a manejar el caso nulo antes de usar la variable.</p>
+
+<p class="code-label">Dart</p>
+<pre><code>String name = 'Alexis';   // can never be null
+// name = null;           // COMPILE ERROR
+
+String? nickname;         // nullable: defaults to null
+nickname = 'Alex';        // OK
+nickname = null;          // OK
+
+// You can't call methods on a nullable without handling null:
+// print(nickname.length); // COMPILE ERROR: nickname could be null</code></pre>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>Es como pasar de los <em>nullable types</em> opcionales de PHP (<code>?string</code>, que casi nadie
+  respeta y el runtime no fuerza) a un sistema donde el compilador <strong>rechaza el build</strong> si no tratas
+  el null. Esos clásicos errores de Magento del tipo <em>"Call to a member function getId() on null"</em>
+  simplemente no pueden compilar en Dart.</p>
+</div>
+
+<h2>Los operadores: <code>?.</code>, <code>??</code>, <code>??=</code></h2>
+<p>Dart te da azúcar para trabajar con nullables de forma segura y concisa:</p>
+
+<p class="code-label">Dart</p>
+<pre><code>String? city;
+
+// ?.  null-aware access: returns null instead of crashing
+int? len = city?.length;          // len is null if city is null
+
+// ??  default value if the left side is null
+String shown = city ?? 'Unknown'; // 'Unknown' when city == null
+
+// ??= assign only if currently null
+city ??= 'Madrid';                // sets it only if it was null
+
+// Chaining works too:
+int chars = city?.trim().length ?? 0;</code></pre>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p><code>?.</code> es el <strong>nullsafe operator <code>?-&gt;</code></strong> de PHP 8. <code>??</code> es
+  el <strong>null coalescing <code>??</code></strong> (idéntico nombre y semántica). <code>??=</code> es el
+  <strong><code>??=</code></strong> de PHP. La gran diferencia: en Dart usar <code>?.</code> no es opcional para
+  un nullable, es <strong>obligatorio</strong> o el código no compila.</p>
+</div>
+
+<h2>El operador <code>!</code> y <code>late</code></h2>
+<p>El <em>bang</em> <code>!</code> es una afirmación: "yo sé que esto no es null, confía en mí". Convierte un
+<code>T?</code> en <code>T</code>. Si te equivocas y era null, <strong>revienta en runtime</strong>. Úsalo solo
+cuando realmente tengas la certeza.</p>
+<p><code>late</code> declara una variable non-nullable que prometes inicializar <em>antes</em> de leerla
+(inicialización diferida). Útil para dependencias inyectadas o valores costosos que se computan una sola vez.</p>
+
+<p class="code-label">Dart</p>
+<pre><code>String? maybe = fetchName();
+
+// I'm certain it's non-null here:
+String sure = maybe!;   // throws at runtime if maybe is actually null
+
+// late: promise to assign before first read
+late String token;
+void init() {
+  token = loadToken(); // assigned before any read
+}
+
+// late + lazy initialization (computed once, on first access)
+late final String heavy = computeExpensiveValue();</code></pre>
+
+<h2>Flow analysis: el compilador razona por ti</h2>
+<p>Dart hace <em>flow analysis</em>: dentro de un bloque donde ya comprobaste que algo no es null, el tipo se
+<strong>estrecha</strong> automáticamente de <code>T?</code> a <code>T</code>, y puedes usarlo sin
+<code>?.</code> ni <code>!</code>.</p>
+
+<p class="code-label">Dart</p>
+<pre><code>String describe(String? text) {
+  if (text == null) {
+    return 'no text';
+  }
+  // From here on, the compiler knows text is non-null:
+  return 'length is ${text.length}'; // no ! needed
+}</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>El flow analysis funciona mejor con variables <strong>locales</strong>. Para campos de instancia mutables
+  el compilador no garantiza que no cambien entre la comprobación y el uso, así que a veces conviene copiar el
+  campo a una variable local antes de comprobarlo.</p>
+</div>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p>Usar <code>!</code> "para que compile" cuando el null sí es posible. Eso reintroduce exactamente el bug de
+  PHP que el sistema intentaba evitar: en vez de fallar al compilar, lanza un <em>"Null check operator used on a
+  null value"</em> en runtime, normalmente en el dispositivo del usuario. Causa raíz: silenciar al compilador en
+  lugar de manejar el caso. Prefiere <code>??</code>, un <code>if (x != null)</code> o <code>?.</code>.</p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>T?</dt><dd>Tipo nullable; el valor puede ser de tipo <code>T</code> o <code>null</code>.</dd>
+  <dt>?? / ?. / ??=</dt><dd>Operadores null-aware: valor por defecto, acceso seguro y asignación condicional.</dd>
+  <dt>! (bang)</dt><dd>Afirma que un nullable no es null; lanza excepción si te equivocas.</dd>
+  <dt>late</dt><dd>Variable non-nullable de inicialización diferida; debe asignarse antes de leerse.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Declara <code>String? middleName;</code> e imprime su longitud de forma segura, mostrando <code>0</code> si es null. Usa <code>?.</code> y <code>??</code> en una sola línea.</li>
+    <li>Escribe una función <code>String greet(String? name)</code> que devuelva <code>'Hi NAME'</code> o <code>'Hi guest'</code> usando flow analysis (un <code>if (name == null)</code>).</li>
+    <li><strong>Reto:</strong> crea un caso donde un <code>!</code> reviente en runtime y luego reescríbelo sin <code>!</code> usando <code>??</code>. Explica por qué la segunda versión es más segura.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 0 — Dart desde cero
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

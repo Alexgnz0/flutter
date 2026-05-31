@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 6 · Performance y rebuilds</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L39 · Performance y rebuilds</h1>
+  <div class="meta">
+    <span class="chip">Fase 6 — Seguridad, performance y release</span>
+    <span class="chip">06-release</span>
+    <span class="chip">~55 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Entender qué cuesta un <code>build()</code> y cómo Flutter decide qué reconstruir y qué repintar.</li>
+    <li>Reducir rebuilds innecesarios con <code>const</code> constructors, acotando el alcance del estado y usando <code>Key</code> correctamente.</li>
+    <li>Diagnosticar jank con DevTools: <code>widget_inspector</code> (rebuild counts), el Performance overlay y el modo profile.</li>
+  </ul>
+</section>
+
+<h2>UI = f(state), pero ¿cuánto cuesta esa f?</h2>
+<p>En Flutter la UI es función del estado: cuando el estado cambia, Flutter llama <code>build()</code> otra vez. <code>build()</code> es <strong>barato por diseño</strong> (crea objetos de configuración inmutables, los <em>Widgets</em>), y un algoritmo de diffing decide qué partes del árbol de render (<em>RenderObjects</em>) realmente cambian de tamaño/pintura. El problema no es que <code>build()</code> corra; es que corra de más, sobre subárboles que no cambiaron, o que haga trabajo pesado dentro.</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>Piensa en el <strong>full page cache + bloques cacheables de Magento</strong>. Una página se compone de muchos bloques; si invalidas el carrito, no quieres re-renderizar toda la home. Magento marca cada bloque con su <em>cache tag</em> para repintar solo lo afectado. En Flutter el equivalente es <strong>acotar el alcance del rebuild</strong>: que cambiar el carrito reconstruya solo el badge del carrito, no toda la pantalla del catálogo. Un rebuild de más es como invalidar el FPC entero por cambiar un precio.</p>
+</div>
+
+<h2>const constructors: el rebuild que nunca ocurre</h2>
+<p>Si un widget no depende de estado, márcalo <code>const</code>. Un widget <code>const</code> se crea una sola vez (es canónico/cacheado en compilación) y Flutter lo salta en el diffing: <strong>no se reconstruye</strong> aunque su padre sí. Es la optimización de mayor retorno por menor esfuerzo, y el linter <code>prefer_const_constructors</code> te avisa.</p>
+
+<p class="code-label">Dart — sin const (se reconstruye con el padre)</p>
+<pre><code>// lib/ui/cart/cart_screen.dart
+AppBar(
+  title: Text(&#39;Your cart&#39;),          // rebuilt every time
+  leading: Icon(Icons.arrow_back),   // rebuilt every time
+)</code></pre>
+
+<p class="code-label">Dart — con const (Flutter lo salta)</p>
+<pre><code>AppBar(
+  title: const Text(&#39;Your cart&#39;),        // built once, reused
+  leading: const Icon(Icons.arrow_back), // identical instance, skipped
+)</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>Un constructor solo puede ser <code>const</code> si <strong>todos</strong> sus argumentos son constantes en compilación. Por eso conviene que tus propios widgets tengan constructores <code>const</code> con campos <code>final</code>: así se propaga la posibilidad de <code>const</code> hacia arriba. Activa el lint y deja que <code>dart fix --apply</code> te ponga los <code>const</code> mecánicos.</p>
+</div>
+
+<h2>Acotar el estado: que el cambio toque lo mínimo</h2>
+<p>El segundo gran principio: el estado debe vivir <strong>lo más abajo posible</strong> en el árbol. Si el contador del carrito vive en el <code>StatefulWidget</code> de toda la pantalla, cualquier cambio reconstruye la pantalla entera. Con Riverpod, un <code>Consumer</code>/<code>ref.watch</code> localizado hace que solo el widget que observa ese provider se reconstruya.</p>
+
+<p class="code-label">Dart — rebuild localizado con Riverpod</p>
+<pre><code>// Only this small widget rebuilds when the cart count changes.
+class CartBadge extends ConsumerWidget {
+  const CartBadge({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final count = ref.watch(cartCountProvider); // narrow dependency
+    return Badge(label: Text(&#39;$count&#39;), child: const Icon(Icons.shopping_cart));
+  }
+}</code></pre>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p><code>ref.watch</code> de un provider muy específico es como suscribir un bloque Magento a un <strong>cache tag</strong> concreto (p. ej. <code>quote_123</code>) en vez de a uno genérico. Invalidas el tag del carrito y solo se repinta lo que depende de ese tag. Observar un provider "gordo" (todo el estado de la app) equivale a un bloque con un cache tag global: se invalida con todo.</p>
+</div>
+
+<h2>Keys: identidad en listas que cambian</h2>
+<p>Las <code>Key</code> le dicen a Flutter "este widget es <em>el mismo</em> aunque se mueva de posición". Sin keys, al reordenar/insertar/borrar elementos de una lista de <code>StatefulWidget</code>s, Flutter empareja por posición y el estado se "pega" al elemento equivocado (campos de texto que saltan, animaciones erróneas). Usa <code>ValueKey(item.id)</code> con un identificador estable.</p>
+
+<p class="code-label">Dart — key estable por elemento</p>
+<pre><code>ListView(
+  children: [
+    for (final item in cartItems)
+      CartTile(key: ValueKey(item.id), item: item), // stable identity
+  ],
+)</code></pre>
+
+<h2>ListView.builder: nunca construyas listas largas de golpe</h2>
+<p>Un <code>ListView(children: [...])</code> construye <strong>todos</strong> los hijos de inmediato, estén en pantalla o no. Para el catálogo de la <code>04-shop-app</code> (cientos de productos) eso es jank y memoria desperdiciada. <code>ListView.builder</code> es <em>lazy</em>: construye solo los ítems visibles (más un pequeño cache alrededor) y recicla a medida que haces scroll.</p>
+
+<p class="code-label">Dart — lista perezosa para el catálogo</p>
+<pre><code>// lib/ui/catalog/catalog_list.dart
+ListView.builder(
+  itemCount: products.length,
+  itemBuilder: (context, index) {
+    final product = products[index];
+    return ProductTile(key: ValueKey(product.id), product: product);
+  },
+)</code></pre>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p><strong>Síntoma:</strong> el scroll del catálogo va a tirones (jank) y el frame chart de DevTools muestra barras rojas. <strong>Causa raíz frecuente:</strong> trabajo pesado dentro de <code>build()</code> o del <code>itemBuilder</code> — parsear JSON, formatear fechas con <code>intl</code> creando el formatter en cada item, o decodificar imágenes sin cache. <code>build()</code> puede llamarse 60 veces por segundo; no es el lugar para cálculos. Mueve el trabajo fuera: cachea el <code>NumberFormat</code>, decodifica imágenes con <code>cacheWidth</code>, y precomputa en la capa de datos, no en la UI.</p>
+</div>
+
+<h2>Medir, no adivinar: DevTools y modo profile</h2>
+<p>Optimizar a ciegas es un anti-pattern. Mide primero. <strong>Siempre en modo profile</strong> (no debug: el modo debug es mucho más lento y engaña), y en un dispositivo físico real (como manda el curso).</p>
+
+<p class="code-label">Bash — correr en profile y abrir DevTools</p>
+<pre><code># Profile mode on the physical device (mirrored via scrcpy)
+flutter run --profile
+
+# DevTools opens via the printed URL; key tabs:
+#  - Performance: frame chart, find frames &gt; 16ms (jank at 60Hz)
+#  - CPU Profiler: where time is spent inside a janky frame
+#  - Widget Inspector: &quot;Track widget rebuilds&quot; -&gt; rebuild counts per widget</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>En el <strong>Widget Inspector</strong> activa <em>"Track widget rebuilds"</em>: te muestra cuántas veces se reconstruye cada widget. Si ves un contador que sube sin que esa parte de la UI cambie, ahí tienes un rebuild de más que arreglar con <code>const</code> o acotando el provider. El <strong>Performance overlay</strong> (dos gráficas de barras superpuestas) marca en rojo los frames que pasan de ~16 ms a 60 Hz: eso es jank visible.</p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>rebuild</dt><dd>Reejecución del método <code>build()</code> de un widget. Barato por diseño, pero hay que evitar los innecesarios.</dd>
+  <dt>jank</dt><dd>Tirones visibles: un frame que tarda más de 16 ms (a 60 Hz) y se "salta", rompiendo la fluidez.</dd>
+  <dt>const constructor</dt><dd>Constructor evaluado en compilación; su instancia es canónica y Flutter la salta en el diffing (no se reconstruye).</dd>
+  <dt>Key / ValueKey</dt><dd>Identidad estable de un widget entre rebuilds; clave para listas que se reordenan o filtran.</dd>
+  <dt>profile mode</dt><dd>Compilación optimizada (AOT) pensada para medir performance con datos realistas, a diferencia de debug.</dd>
+  <dt>RenderObject</dt><dd>La capa que realmente mide, posiciona y pinta. Los Widgets son su configuración; el diffing decide qué RenderObject cambia.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Activa <code>prefer_const_constructors</code> en la <code>04-shop-app</code>, corre <code>dart fix --apply</code> y cuenta cuántos <code>const</code> añadió. Revisa 2-3 a mano para entender por qué eran posibles.</li>
+    <li>Convierte cualquier <code>ListView(children: [...])</code> del catálogo a <code>ListView.builder</code> con <code>ValueKey(product.id)</code>.</li>
+    <li>Corre la app en <code>--profile</code>, abre el Widget Inspector con "Track widget rebuilds" y encuentra un widget que se reconstruye más de lo necesario; arréglalo y vuelve a medir.</li>
+    <li><strong>Reto:</strong> introduce jank a propósito (un cálculo pesado en el <code>itemBuilder</code>), confírmalo en el frame chart de DevTools (barras rojas &gt; 16 ms), muévelo fuera del build y demuestra con la gráfica que el jank desapareció.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 6
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

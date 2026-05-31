@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 7 · Construcción y checklist de calidad</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>Construcción y checklist de calidad</h1>
+  <div class="meta">
+    <span class="chip">Fase 7 — Capstone</span>
+    <span class="chip">07-capstone</span>
+    <span class="chip">~75 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Tener un <strong>flujo de trabajo</strong> repetible para construir el capstone end-to-end, integrando todo lo aprendido.</li>
+    <li>Construir cada feature como un <strong>vertical slice</strong> (de Data a UI) en vez de por capas horizontales.</li>
+    <li>Recorrer un <strong>checklist exhaustivo</strong> de calidad de producción y dejarlo verde.</li>
+    <li>Cerrar el curso: saber <strong>qué seguir aprendiendo</strong> después del capstone.</li>
+  </ul>
+</section>
+
+<h2>El flujo de trabajo: vertical slices</h2>
+<p>Con el <code>PLAN.md</code> de la L43 en la mano, no construyas "primero toda la capa Data,
+luego toda la Logic, luego toda la UI". Eso te deja semanas sin nada que correr. Construye por
+<strong>vertical slices</strong>: una feature completa de extremo a extremo (Data → Logic → UI),
+que <em>funciona</em> en tu celular, antes de empezar la siguiente. Así siempre tienes una app
+ejecutable y detectas problemas de integración al instante.</p>
+
+<p>Orden recomendado de slices para un capstone tipo:</p>
+<ol>
+  <li><strong>Esqueleto:</strong> <code>flutter create</code>, theme, <code>go_router</code> con
+  rutas placeholder, scaffolding de Riverpod (<code>ProviderScope</code> en <code>main</code>).</li>
+  <li><strong>Slice 1 — lista remota:</strong> model + API + repository + <code>AsyncNotifier</code>
+  + pantalla con loading/error/data. Esta es la columna vertebral.</li>
+  <li><strong>Slice 2 — detalle:</strong> ruta con param, provider por id, pantalla de detalle.</li>
+  <li><strong>Slice 3 — caché offline:</strong> añade el DAO local y la lógica offline-first <em>al
+  repository ya existente</em> (la UI no cambia).</li>
+  <li><strong>Slice 4 — favoritos/estado local:</strong> <code>Notifier</code> + persistencia.</li>
+  <li><strong>Slice 5 — pulido:</strong> i18n, dark/light, estados vacíos, animaciones suaves.</li>
+</ol>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>Vertical slice es lo mismo que entregar un <strong>módulo Magento feature-completo</strong> en
+  vez de "primero todas las migrations del proyecto, luego todos los repositorios, luego todos los
+  bloques". Tú ya sabes que un PR que toca Controller → Service → Repository → template de UNA
+  feature es revisable, testeable y desplegable; uno que solo añade 30 tablas vacías no sirve de
+  nada. Aquí igual: cada slice es un PR mental que arranca en el celular y pasa sus tests antes de
+  abrir el siguiente.</p>
+</div>
+
+<p class="code-label">Bash — arranque del proyecto y dependencias típicas</p>
+<pre><code>flutter create --org com.example capstone
+cd capstone
+
+# Core dependencies for a production-grade capstone
+flutter pub add flutter_riverpod go_router http \
+  drift sqlite3_flutter_libs path_provider path \
+  flutter_secure_storage intl
+
+# Dev / codegen / testing
+flutter pub add --dev build_runner drift_dev \
+  mockito flutter_lints integration_test
+
+# Enable localization codegen in pubspec.yaml: flutter: generate: true</code></pre>
+
+<p class="code-label">Dart — main.dart: ProviderScope + MaterialApp.router</p>
+<pre><code>void main() {
+  runApp(const ProviderScope(child: CapstoneApp()));
+}
+
+class CapstoneApp extends ConsumerWidget {
+  const CapstoneApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(routerProvider);
+    return MaterialApp.router(
+      onGenerateTitle: (ctx) =&gt; AppLocalizations.of(ctx)!.appTitle,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      routerConfig: router,
+    );
+  }
+}</code></pre>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p><strong>Dejar los tests para "el final".</strong> En el capstone es tentador construir todas
+  las features primero y testear al cierre. El resultado es siempre el mismo: descubres que tu
+  <code>AsyncNotifier</code> es imposible de testear porque instancia el repository directamente en
+  vez de recibirlo por <code>ref</code>, y tienes que refactorizar media app. La causa raíz es
+  acoplar la creación de dependencias dentro de la lógica. <strong>Escribe el test de cada slice
+  junto con el slice.</strong> Si algo es difícil de testear, es señal de mal diseño, no de que el
+  test sobre. Esto es exactamente la disciplina de PHPUnit que ya tienes; solo cambia la sintaxis.</p>
+</div>
+
+<p class="code-label">Dart — el test que escribes JUNTO con el slice (unit)</p>
+<pre><code>// Repository injected via ref =&gt; trivially testable with an override.
+void main() {
+  test('falls back to local cache on network error', () async {
+    final api = _ThrowingApi();          // simulates SocketException
+    final local = _FakeLocalDao(seed: [aRecipe]);
+    final repo = RecipeRepository(api: api, local: local);
+
+    final result = await repo.getAll();
+
+    expect(result, isA&lt;Ok&lt;List&lt;Recipe&gt;&gt;&gt;());
+    expect((result as Ok).value, hasLength(1));
+  });
+}</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>Para testear providers de Riverpod, crea un <code>ProviderContainer</code> con
+  <code>overrides</code> que inyecten fakes/mocks de los repositorios, y siempre llama
+  <code>addTearDown(container.dispose)</code>. La skill <code>flutter-tester</code> tiene los
+  patrones Given-When-Then exactos para unit, widget y provider testing; la skill
+  <code>dart-generate-test-mocks</code> genera los mocks de Mockito vía <code>build_runner</code>.
+  Apóyate en ellas en vez de improvisar el setup.</p>
+</div>
+
+<h2>Checklist final de calidad de producción</h2>
+<p>Recorre esta lista al cerrar el capstone. Cada ítem o está verde o tienes una razón escrita de
+por qué no aplica. Marca a mano en la columna de la izquierda.</p>
+
+<h3>Arquitectura por capas</h3>
+<ul>
+  <li>[ ] La capa Data no importa nada de <code>flutter/material.dart</code> (es Dart puro + paquetes de datos).</li>
+  <li>[ ] No hay lógica de negocio ni llamadas a API dentro de widgets.</li>
+  <li>[ ] La UI depende de la Logic, la Logic de la Data; nunca al revés.</li>
+  <li>[ ] Repositories programados contra una abstracción (interface) reemplazable por un fake.</li>
+</ul>
+
+<h3>Estado con Riverpod</h3>
+<ul>
+  <li>[ ] <code>setState</code> solo para estado efímero y local (ej. un toggle de UI), nunca compartido.</li>
+  <li>[ ] Datos remotos vía <code>AsyncNotifier</code>; estado síncrono vía <code>Notifier</code>.</li>
+  <li>[ ] Dependencias inyectadas por <code>ref.watch</code>/<code>ref.read</code>, no instanciadas a mano.</li>
+  <li>[ ] <code>autoDispose</code> donde corresponde para no fugar estado de pantallas cerradas.</li>
+</ul>
+
+<h3>Manejo de errores y loading</h3>
+<ul>
+  <li>[ ] Toda pantalla remota maneja los 3 estados de <code>AsyncValue</code>: loading / data / error.</li>
+  <li>[ ] Los errores se muestran con mensaje útil y opción de reintentar, no un stack trace crudo.</li>
+  <li>[ ] La capa Data devuelve <code>Result</code>/<code>Failure</code> tipados, no excepciones sueltas.</li>
+  <li>[ ] Estados vacíos diseñados (lista sin resultados, sin favoritos, etc.).</li>
+</ul>
+
+<h3>Testing y coverage</h3>
+<ul>
+  <li>[ ] Unit tests de repositorios y notifiers (lógica de negocio cubierta).</li>
+  <li>[ ] Widget tests de las pantallas clave (render + interacción).</li>
+  <li>[ ] Al menos un integration test del flujo principal (lista → detalle → favorito).</li>
+  <li>[ ] Mocks de dependencias externas (API, DB) con Mockito.</li>
+  <li>[ ] Coverage medido con reporte LCOV; objetivo &gt;= 70 %.</li>
+</ul>
+
+<h3>Análisis estático y código limpio</h3>
+<ul>
+  <li>[ ] <code>flutter analyze</code> sin errores ni warnings.</li>
+  <li>[ ] <code>flutter_lints</code> (o <code>very_good_analysis</code>) activado en <code>analysis_options.yaml</code>.</li>
+  <li>[ ] <code>dart format</code> aplicado a todo el proyecto.</li>
+  <li>[ ] Sin <code>print()</code> de depuración ni código muerto.</li>
+</ul>
+
+<h3>i18n y theming</h3>
+<ul>
+  <li>[ ] <code>generate: true</code> y <code>l10n.yaml</code> configurados; strings en <code>.arb</code> (es/en).</li>
+  <li>[ ] Cero strings de UI hardcodeados; todo vía <code>AppLocalizations.of(context)</code>.</li>
+  <li>[ ] Tema claro y oscuro; respeta el del sistema.</li>
+  <li>[ ] Fechas/números/moneda formateados con <code>intl</code> según el locale.</li>
+</ul>
+
+<h3>Seguridad (OWASP Mobile)</h3>
+<ul>
+  <li>[ ] Sin secretos/API keys hardcodeados (M1); usar <code>--dart-define</code> o backend.</li>
+  <li>[ ] Tokens/credenciales en <code>flutter_secure_storage</code>, no en <code>shared_preferences</code> (M9).</li>
+  <li>[ ] Todo el tráfico por HTTPS; sin <code>cleartextTraffic</code> habilitado (M5).</li>
+  <li>[ ] Sin logging de datos sensibles; criptografía estándar, nada casero (M10).</li>
+  <li>[ ] Pasada la skill <code>owasp-mobile-security-checker</code> sin hallazgos críticos.</li>
+</ul>
+
+<h3>Performance</h3>
+<ul>
+  <li>[ ] <code>const</code> en todos los widgets que pueden serlo (menos rebuilds).</li>
+  <li>[ ] Listas largas con <code>ListView.builder</code> (lazy), no <code>ListView(children: [...])</code>.</li>
+  <li>[ ] Sin rebuilds innecesarios verificados con <code>widget_inspector</code> / DevTools.</li>
+  <li>[ ] Imágenes cacheadas y dimensionadas; sin jank visible al hacer scroll.</li>
+</ul>
+
+<h3>Build release y CI</h3>
+<ul>
+  <li>[ ] Build release firmado (<code>key.properties</code> fuera de control de versiones).</li>
+  <li>[ ] Flavors/entornos (dev/stg/prod) si aplica, vía <code>--dart-define</code>.</li>
+  <li>[ ] El APK/AAB release arranca y funciona en tu celular físico.</li>
+  <li>[ ] CI que corre <code>analyze</code> + <code>test</code> en cada push (GitHub Actions u otro).</li>
+  <li>[ ] README con cómo correr, cómo testear y el alcance del MVP.</li>
+</ul>
+
+<p class="code-label">Bash — los comandos del checklist, en orden</p>
+<pre><code>dart format --set-exit-if-changed .       # formatting is enforced
+flutter analyze                           # zero warnings
+flutter test --coverage                   # unit + widget tests
+genhtml coverage/lcov.info -o coverage/html   # human-readable report
+flutter test integration_test            # full-flow integration
+flutter build apk --release              # signed release build</code></pre>
+
+<p class="code-label">YAML — CI mínimo (.github/workflows/ci.yml)</p>
+<pre><code>name: ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable }
+      - run: flutter pub get
+      - run: dart format --set-exit-if-changed .
+      - run: flutter analyze
+      - run: flutter test --coverage</code></pre>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>Este checklist es tu <strong>Definition of Done</strong> de equipo: lo que en Magento serían
+  los checks de <code>bin/magento setup:di:compile</code>, <code>phpcs</code> con el ruleset de
+  Magento, <code>phpstan</code> a nivel alto, PHPUnit verde y el pipeline de CI antes del merge.
+  La idea es idéntica: "compila + lint + tests + build" automatizado y obligatorio. La única
+  novedad mobile es el <strong>build firmado que corre en un dispositivo real</strong>, que no
+  tiene equivalente en backend pero es tu "deploy a staging".</p>
+</div>
+
+<h2>Cierre del curso y siguientes pasos</h2>
+<p>Si tu capstone pasa el checklist, has demostrado el ciclo completo: lenguaje Dart, UI
+declarativa, estado reactivo con Riverpod, arquitectura por capas, datos remotos + locales,
+testing en tres niveles, seguridad y release. Eso es un perfil Flutter <strong>productivo</strong>,
+no un junior. Has trasladado tu seniority de backend a un stack nuevo.</p>
+
+<p>Qué profundizar a partir de aquí, según hacia dónde quieras crecer:</p>
+<ul>
+  <li><strong>Animaciones e interacciones:</strong> <code>AnimationController</code>, <code>Hero</code>,
+  <code>implicit animations</code>, y paquetes como <code>flutter_animate</code>. Es lo que separa
+  una app correcta de una que "se siente premium".</li>
+  <li><strong>Platform channels:</strong> <code>MethodChannel</code> para llamar código nativo
+  Kotlin/Swift cuando un paquete no existe. Tu equivalente a escribir una extensión PHP en C.</li>
+  <li><strong>Codegen avanzado:</strong> <code>riverpod_generator</code>, <code>freezed</code>,
+  <code>json_serializable</code> para eliminar boilerplate de models y providers.</li>
+  <li><strong>Backend e integración:</strong> Firebase (auth, Firestore, push) o un backend propio;
+  notificaciones push reales con <code>firebase_messaging</code>.</li>
+  <li><strong>Multiplataforma:</strong> adaptar tu app a web y desktop, layouts adaptativos y
+  <code>Material 3</code> a fondo.</li>
+  <li><strong>Publicación real:</strong> el ciclo completo de Play Store / App Store, fastlane,
+  feature flags y observabilidad (Crashlytics, Sentry).</li>
+</ul>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>El mejor "siguiente paso" no es un tutorial más: es <strong>mantener tu capstone vivo</strong>.
+  Añade una feature del backlog "v2" cada cierto tiempo, refactoriza una capa cuando aprendas algo
+  mejor, sube la cobertura. Una app real que evoluciona te enseña más que diez proyectos de juguete
+  empezados desde cero. Igual que tu mejor aprendizaje de Magento vino de mantener una tienda en
+  producción, no de leer la documentación.</p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>vertical slice</dt><dd>Construir una feature completa de Data a UI que funciona, antes de empezar la siguiente, en vez de completar capas horizontales.</dd>
+  <dt>Definition of Done</dt><dd>Lista acordada de criterios que una feature debe cumplir para considerarse terminada (tests, lint, build, etc.).</dd>
+  <dt>LCOV</dt><dd>Formato de reporte de cobertura de tests; <code>flutter test --coverage</code> lo genera en <code>coverage/lcov.info</code>.</dd>
+  <dt>ProviderContainer</dt><dd>Contenedor de Riverpod para tests: permite instanciar providers con overrides sin necesidad de un widget tree.</dd>
+  <dt>MethodChannel</dt><dd>Puente entre Dart y código nativo (Kotlin/Swift) para acceder a APIs de plataforma no cubiertas por paquetes.</dd>
+  <dt>--dart-define</dt><dd>Forma de inyectar configuración/entorno en tiempo de compilación sin hardcodear valores en el código.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Construye el <strong>Slice 1</strong> (lista remota) completo de tu capstone y verifica que corre en tu celular físico con loading/error/data funcionando.</li>
+    <li>Escribe el unit test del repository de ese slice JUNTO con el código, incluyendo el caso de fallback a caché. Córrelo con <code>flutter test</code>.</li>
+    <li>Recorre el <strong>checklist de calidad</strong> sobre el estado actual de tu app y marca a mano cada ítem; anota los que aún están en rojo.</li>
+    <li><strong>Reto:</strong> Deja el checklist <strong>entero en verde</strong>: <code>flutter analyze</code> sin warnings, coverage &gt;= 70 % con reporte LCOV, un integration test del flujo principal pasando, build release firmado arrancando en tu celular, y un CI verde en cada push. Documenta en el README qué quedó como "v2".</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 7 — Capstone
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

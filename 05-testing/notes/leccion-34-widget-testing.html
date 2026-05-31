@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 5 · Widget testing</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L34 · Widget testing</h1>
+  <div class="meta">
+    <span class="chip">Fase 5 — Testing y calidad</span>
+    <span class="chip">05-testing</span>
+    <span class="chip">~60 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Montar un widget en un entorno de test con <code>testWidgets</code> y <code>WidgetTester</code> sin necesidad de dispositivo.</li>
+    <li>Controlar el ciclo de frames con <code>pump</code> / <code>pumpAndSettle</code> y localizar widgets con <code>find</code>.</li>
+    <li>Simular interacciones (<code>tap</code>, <code>enterText</code>) y verificar la UI con <code>findsOneWidget</code> en una pantalla de la shop-app.</li>
+  </ul>
+</section>
+
+<h2>El porqué: probar la UI sin un teléfono</h2>
+<p>Un <strong>widget test</strong> renderiza un trozo del árbol de widgets en un entorno headless (sin GPU ni dispositivo), interactúa con él y comprueba qué se muestra. Es el punto medio: más realista que un unit test, mucho más rápido que un integration test. Usas <code>flutter_test</code> y la función <code>testWidgets</code>.</p>
+<p>El motor renderiza en un <em>fake</em> de la pantalla, así que controlas tú cuándo avanza el tiempo y cuándo se pinta cada frame. Esa es la pieza mental nueva respecto a un test normal.</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>Esto se parece a los <strong>tests HTTP/feature de Laravel</strong> (<code>$this-&gt;get('/cart')-&gt;assertSee('Total')</code>): renderizas la vista y haces aserciones sobre lo que el usuario vería, sin abrir un navegador real. <code>find.text('Total')</code> es tu <code>assertSee('Total')</code>; <code>tester.tap(...)</code> es lo que en Laravel Dusk harías con <code>$browser-&gt;click(...)</code>, pero sin Selenium ni Chrome: todo corre en la VM de Dart.</p>
+</div>
+
+<h2>Anatomía de un widget test</h2>
+<p>Lo construyes con <code>tester.pumpWidget(...)</code>. Como casi cualquier widget asume estar dentro de un <code>MaterialApp</code> (necesita <code>Directionality</code>, tema, <code>MediaQuery</code>), lo envuelves.</p>
+
+<p class="code-label">test/ui/cart_screen_test.dart</p>
+<pre><code>import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shop_app/ui/cart/cart_screen.dart';
+
+void main() {
+  testWidgets('CartScreen shows the empty-state message', (tester) async {
+    // Given — pump the widget into a minimal app shell.
+    await tester.pumpWidget(
+      const MaterialApp(home: CartScreen()),
+    );
+
+    // Then — the empty state is visible.
+    expect(find.text('Your cart is empty'), findsOneWidget);
+    expect(find.byType(ListView), findsNothing);
+  });
+}</code></pre>
+
+<h2>pump vs pumpAndSettle</h2>
+<p>En un widget test <strong>tú</strong> avanzas los frames; nada se repinta solo. Tras una interacción que cambia el estado, debes "bombear" un frame para que el <code>build</code> se vuelva a ejecutar.</p>
+<ul>
+  <li><code>await tester.pump()</code>: renderiza <strong>un</strong> frame. Opcional un <code>Duration</code> para avanzar el reloj.</li>
+  <li><code>await tester.pumpAndSettle()</code>: bombea frames repetidamente hasta que no haya animaciones pendientes. Útil tras navegar o abrir un diálogo.</li>
+</ul>
+
+<p class="code-label">Dart — tap + pump</p>
+<pre><code>testWidgets('tapping + increments the quantity', (tester) async {
+  await tester.pumpWidget(const MaterialApp(home: CartScreen()));
+
+  // When — tap the increment button.
+  await tester.tap(find.byKey(const Key('increment-qty')));
+  await tester.pump(); // rebuild after setState/state change.
+
+  // Then — the quantity label updates.
+  expect(find.text('Quantity: 2'), findsOneWidget);
+});</code></pre>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p>Haces <code>tester.tap(...)</code> y la aserción falla porque "no encuentra el texto nuevo". Causa raíz: olvidaste el <code>pump()</code> después de la interacción, así que el frame con el estado actualizado <strong>nunca se renderizó</strong>. Regla: toda acción que cambie el estado va seguida de <code>pump()</code> (o <code>pumpAndSettle()</code> si hay animación). El segundo clásico: <code>pumpAndSettle()</code> que <em>nunca termina</em> (timeout) porque hay una animación infinita en pantalla, como un <code>CircularProgressIndicator</code> en loading.</p>
+</div>
+
+<h2>Encontrar widgets con <code>find</code></h2>
+<p>Los <em>finders</em> localizan widgets en el árbol renderizado. Los tres más usados:</p>
+<p class="code-label">Dart — finders</p>
+<pre><code>find.text('Checkout');                 // by visible text
+find.byKey(const Key('checkout-btn')); // by a stable Key (best!)
+find.byType(ElevatedButton);           // by widget type
+find.byIcon(Icons.delete);             // by icon
+find.widgetWithText(ElevatedButton, 'Checkout'); // composed</code></pre>
+
+<p>Y los matchers de cantidad para <code>expect</code>:</p>
+<pre><code>expect(find.text('Cap'), findsOneWidget);   // exactly one
+expect(find.byType(Card), findsNWidgets(3)); // exactly three
+expect(find.text('Error'), findsNothing);    // zero
+expect(find.byType(ListTile), findsWidgets); // one or more</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>Prefiere <code>find.byKey</code> con <code>Key</code> estables sobre <code>find.text</code>: el texto cambia con la internacionalización (es/en de la shop-app) y rompe los tests, mientras que una <code>Key</code> es un identificador estable, como un <code>data-testid</code> o un selector de id en tests de front. Pon <code>Key</code>s en los elementos interactivos clave (botón checkout, campo email, botón +/-).</p>
+</div>
+
+<h2>Escribir en campos y tamaño de pantalla</h2>
+<p>Para formularios (login de la shop-app) usas <code>enterText</code>. Y si tu layout depende del tamaño, fíjalo: el surface por defecto es 800x600 px lógicos.</p>
+
+<p class="code-label">test/ui/login_screen_test.dart</p>
+<pre><code>testWidgets('login form validates and submits', (tester) async {
+  // Optional: pin a phone-sized surface so layout matches a real device.
+  tester.view.physicalSize = const Size(1080, 2400);
+  tester.view.devicePixelRatio = 3.0;
+  addTearDown(tester.view.resetPhysicalSize);
+
+  await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
+
+  await tester.enterText(find.byKey(const Key('email')), 'a@b.com');
+  await tester.enterText(find.byKey(const Key('password')), 'secret123');
+  await tester.tap(find.byKey(const Key('submit')));
+  await tester.pumpAndSettle();
+
+  expect(find.text('Invalid email'), findsNothing);
+});</code></pre>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>testWidgets()</dt><dd>Variante de <code>test()</code> para UI: entrega un <code>WidgetTester</code> al callback.</dd>
+  <dt>WidgetTester</dt><dd>API para montar widgets, bombear frames e interactuar (<code>tap</code>, <code>enterText</code>, <code>drag</code>).</dd>
+  <dt>pump()</dt><dd>Renderiza un frame. Necesario tras cada cambio de estado para ver el resultado.</dd>
+  <dt>pumpAndSettle()</dt><dd>Bombea frames hasta que terminan las animaciones. Para navegación y diálogos.</dd>
+  <dt>find</dt><dd>Fábrica de <em>finders</em> (<code>byKey</code>, <code>byType</code>, <code>text</code>) que localizan widgets.</dd>
+  <dt>findsOneWidget</dt><dd>Matcher que exige exactamente un widget encontrado. Hermanos: <code>findsNothing</code>, <code>findsNWidgets</code>.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Escribe un test que monte <code>CartScreen</code> con el carrito vacío y verifique con <code>findsOneWidget</code> que aparece el mensaje de estado vacío y con <code>findsNothing</code> que no hay <code>ListView</code>.</li>
+    <li>Añade <code>Key</code>s a los botones +/- de cantidad y escribe un test que toque "+" dos veces (con <code>pump()</code> entre medias) y verifique que la etiqueta muestra "Quantity: 3".</li>
+    <li>Testea el <code>LoginScreen</code>: introduce un email inválido con <code>enterText</code>, pulsa submit y verifica que aparece el mensaje de validación.</li>
+    <li><strong>Reto:</strong> escribe un test donde el carrito tiene 3 productos y verifica con <code>findsNWidgets(3)</code> las <code>Card</code>; luego toca el icono de borrar (<code>find.byIcon(Icons.delete)</code>) del primero, bombea, y comprueba que quedan 2. Maneja el caso de varios iconos con <code>find.byIcon(...).first</code>.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 5 — Testing y calidad
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

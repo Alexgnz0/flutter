@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 1 · Anatomía de una app Flutter y el widget tree</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>Anatomía de una app Flutter y el widget tree</h1>
+  <div class="meta">
+    <span class="chip">Fase 1 — Flutter UI</span>
+    <span class="chip">01-ui-profile-card</span>
+    <span class="chip">~60 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Entender qué genera <code>flutter create</code> y para qué sirve cada carpeta del proyecto.</li>
+    <li>Seguir el arranque de la app: <code>main()</code> &rarr; <code>runApp()</code> &rarr; <code>MaterialApp</code> &rarr; <code>Scaffold</code>.</li>
+    <li>Interiorizar el cambio mental: <strong>la UI es un árbol de Widgets</strong> y <code>UI = f(state)</code>.</li>
+    <li>Saber qué es <code>BuildContext</code> y por qué el <em>hot reload</em> cambia tu forma de trabajar.</li>
+  </ul>
+</section>
+
+<h2>El cambio mental: describir vs. componer</h2>
+<p>
+En Magento/Blade tu trabajo es <strong>describir HTML</strong>: escribes una plantilla, el motor la renderiza
+en el servidor y manda markup al navegador. El estado (sesión, modelo) vive en otra capa y el HTML es
+el resultado final, "muerto". En Flutter no escribes HTML ni una plantilla: <strong>compones objetos Dart
+llamados Widgets</strong>. Esos Widgets forman un árbol, y Flutter dibuja directamente en un canvas (no usa
+el DOM del navegador ni vistas nativas). La frase que debes tatuarte es <code>UI = f(state)</code>: la
+interfaz es el <em>valor de retorno</em> de una función que recibe el estado actual.
+</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>
+    Una plantilla Blade <code>profile.blade.php</code> o un <code>.phtml</code> de Magento describe markup
+    de forma <strong>declarativa</strong>, igual que un Widget describe UI. La diferencia clave: en Blade el
+    resultado es un <em>string de HTML</em> que se envía una vez; en Flutter el árbol de Widgets es
+    <strong>vivo</strong> y se vuelve a evaluar cada vez que el estado cambia. No piensas en "render una página",
+    piensas en "describir cómo se ve la UI <em>para este estado</em>", y Flutter recalcula lo mínimo necesario.
+  </p>
+</div>
+
+<h2>Qué genera <code>flutter create</code></h2>
+<p>
+Al ejecutar <code>flutter create profile_card</code> obtienes un proyecto con esta estructura (resumida a
+lo que importa hoy):
+</p>
+
+<p class="code-label">Estructura de carpetas</p>
+<pre><code>profile_card/
+├── lib/                 # tu código Dart vive AQUÍ. main.dart es el entrypoint
+│   └── main.dart
+├── test/                # tests (package:flutter_test)
+├── android/  ios/       # proyectos nativos host (rara vez los tocas al principio)
+├── web/  linux/  ...    # otros targets de compilación
+├── pubspec.yaml         # dependencias y assets  (≈ composer.json)
+├── pubspec.lock         # versiones bloqueadas    (≈ composer.lock)
+└── analysis_options.yaml # reglas de lint (flutter_lints)</code></pre>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>
+    <code>pubspec.yaml</code> es tu <strong>composer.json</strong> y <code>pubspec.lock</code> tu
+    <strong>composer.lock</strong>. <code>flutter pub get</code> es <code>composer install</code>. La carpeta
+    <code>lib/</code> es donde vive tu código de aplicación (como <code>app/</code> en Laravel o
+    <code>app/code/</code> en Magento), y <code>analysis_options.yaml</code> hace el papel de PHPStan/PHP_CodeSniffer.
+  </p>
+</div>
+
+<h2>El arranque: <code>main()</code> y <code>runApp()</code></h2>
+<p>
+Toda app Dart empieza en una función <code>main()</code> (como el <code>public/index.php</code> de Laravel es
+el front controller). En Flutter, <code>main()</code> llama a <code>runApp()</code> pasándole el Widget raíz.
+A partir de ahí Flutter monta el árbol y se queda corriendo escuchando eventos.
+</p>
+
+<p class="code-label">lib/main.dart</p>
+<pre><code>import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // build() returns the widget tree that describes this part of the UI.
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Profile Card',
+      theme: ThemeData(
+        colorSchemeSeed: const Color(0xFF02569B),
+        useMaterial3: true,
+      ),
+      home: const HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Profile')),
+      body: const Center(
+        child: Text('Hello, Flutter!'),
+      ),
+    );
+  }
+}</code></pre>
+
+<h3>Las piezas que acabas de ver</h3>
+<ul>
+  <li><strong><code>MaterialApp</code></strong>: el Widget raíz que aporta tema, navegación, localización y
+  las convenciones de Material Design. Es la "carcasa" de la app.</li>
+  <li><strong><code>Scaffold</code></strong>: la estructura visual de una pantalla Material: <code>appBar</code>,
+  <code>body</code>, <code>floatingActionButton</code>, <code>drawer</code>, etc. Piensa en él como el
+  <em>layout maestro</em> de una página.</li>
+  <li><strong><code>AppBar</code>, <code>Center</code>, <code>Text</code></strong>: Widgets anidados. Cada uno
+  recibe a otros como hijos (<code>child</code>) o como atributos.</li>
+</ul>
+
+<h2>"Todo es un Widget" y el widget tree</h2>
+<p>
+En Flutter <strong>todo lo que ves (y mucho de lo que no ves) es un Widget</strong>: un botón es un Widget, el
+padding es un Widget (<code>Padding</code>), centrar algo es un Widget (<code>Center</code>), incluso el tema y
+el enrutador son Widgets. Componer UI = anidar Widgets en un <strong>árbol</strong>. El árbol del ejemplo
+anterior se ve así:
+</p>
+
+<p class="code-label">Widget tree (conceptual)</p>
+<pre><code>MyApp
+└── MaterialApp
+    └── HomePage
+        └── Scaffold
+            ├── AppBar
+            │   └── Text("Profile")
+            └── Center
+                └── Text("Hello, Flutter!")</code></pre>
+
+<p>
+Un Widget es <strong>inmutable y barato</strong>: es solo una descripción ("una configuración"). Cuando algo
+cambia, Flutter crea una nueva descripción (un árbol nuevo) y la compara con la anterior para repintar solo lo
+que difiere. Por eso crear miles de Widgets en cada <code>build</code> no es un problema de rendimiento.
+</p>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>
+    El <code>const</code> que ves en <code>const HomePage()</code> y <code>const Text(...)</code> no es decoración:
+    marca el Widget como <strong>constante en tiempo de compilación</strong>. Flutter puede reutilizar esa misma
+    instancia entre rebuilds y saltarse trabajo. Usar <code>const</code> siempre que puedas es la optimización
+    más barata y la pide el linter.
+  </p>
+</div>
+
+<h2><code>BuildContext</code>: tu posición en el árbol</h2>
+<p>
+Cada <code>build(BuildContext context)</code> recibe un <code>context</code>. Ese objeto representa
+<strong>la ubicación de este Widget dentro del árbol</strong>. Sirve para "mirar hacia arriba" y acceder a cosas
+que viven en ancestros: el tema (<code>Theme.of(context)</code>), el tamaño de pantalla
+(<code>MediaQuery.of(context)</code>), el navegador (<code>Navigator.of(context)</code>). No lo construyes tú;
+Flutter te lo entrega.
+</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>
+    <code>Theme.of(context)</code> recuerda a resolver algo del <strong>service container</strong> de Laravel
+    (<code>app(SomeService::class)</code>) o al <strong>ObjectManager</strong> de Magento: pides una dependencia
+    que vive "más arriba" y el framework te la entrega. La diferencia es que aquí la búsqueda es por
+    <em>posición en el árbol de Widgets</em>, no por un contenedor global.
+  </p>
+</div>
+
+<h2>Hot reload: el superpoder del día a día</h2>
+<p>
+Con la app corriendo en el celular, al guardar un cambio Flutter hace <strong>hot reload</strong>: reinyecta el
+código nuevo, vuelve a ejecutar los <code>build()</code> afectados y repinta <em>conservando el estado actual</em>
+en menos de un segundo. No recompilas ni reinicias. <em>Hot restart</em> es el escalón siguiente: reinicia la app
+desde cero (pierde el estado) cuando un hot reload no basta (por ejemplo, al cambiar <code>main()</code> o estado
+global). Esto convierte el desarrollo de UI en un bucle casi instantáneo.
+</p>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p>
+    Confundir <strong>hot reload</strong> con <strong>hot restart</strong> y volverse loco cuando un cambio "no se
+    aplica". Causa raíz: el hot reload <em>no re-ejecuta <code>main()</code></em> ni reconstruye el estado ya
+    inicializado; reaprovecha el <code>State</code> existente. Si cambias inicializadores de campos, código en
+    <code>main()</code> o tipos de enum, el hot reload no puede reconciliarlo y verás comportamiento viejo. La
+    solución no es "Flutter está roto": es hacer <strong>hot restart</strong>. Y si tocas <code>pubspec.yaml</code>
+    o código nativo, toca un <em>full restart</em> (relanzar <code>flutter run</code>).
+  </p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>Widget</dt><dd>Objeto Dart inmutable que <em>describe</em> una parte de la UI. La unidad de composición de Flutter.</dd>
+  <dt>runApp()</dt><dd>Función que recibe el Widget raíz y lo monta como árbol de la aplicación. Se llama una vez desde <code>main()</code>.</dd>
+  <dt>MaterialApp</dt><dd>Widget raíz que provee tema, navegación y convenciones de Material Design.</dd>
+  <dt>Scaffold</dt><dd>Estructura visual de una pantalla Material (appBar, body, FAB, drawer...).</dd>
+  <dt>BuildContext</dt><dd>Handle a la posición del Widget en el árbol; permite acceder a datos de ancestros (<code>Theme.of</code>, <code>MediaQuery.of</code>).</dd>
+  <dt>Widget tree</dt><dd>El árbol que forman los Widgets al anidarse. Flutter lo compara entre rebuilds para repintar lo mínimo.</dd>
+  <dt>Hot reload</dt><dd>Reinyección de código en caliente conservando el estado; re-ejecuta los <code>build()</code> afectados.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Crea el proyecto con <code>flutter create profile_card</code>, ábrelo y localiza <code>lib/main.dart</code>, <code>pubspec.yaml</code> y <code>analysis_options.yaml</code>. Anota a qué equivale cada uno en tu mundo Laravel/Magento.</li>
+    <li>Corre la app en el celular en espejo y cambia el texto del <code>Text</code> central. Guarda y observa el <strong>hot reload</strong>. Cronometra cuánto tarda.</li>
+    <li>Cambia el <code>colorSchemeSeed</code> del <code>ThemeData</code> a otro color y comprueba que el <code>AppBar</code> y los acentos cambian. ¿Qué Widget está "leyendo" ese tema vía <code>context</code>?</li>
+    <li><strong>Reto:</strong> dibuja en papel el widget tree resultante de tu pantalla actual. Luego añade un <code>floatingActionButton</code> al <code>Scaffold</code> con un icono y vuelve a dibujar el árbol mostrando dónde encaja.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 1 — Flutter UI
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 5 · Integration testing</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L35 · Integration testing</h1>
+  <div class="meta">
+    <span class="chip">Fase 5 — Testing y calidad</span>
+    <span class="chip">05-testing</span>
+    <span class="chip">~55 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Configurar <code>integration_test</code> y entender qué prueba que un widget test no puede.</li>
+    <li>Escribir un flujo end-to-end real: login → catálogo → añadir al carrito → checkout.</li>
+    <li>Correr el test en un <strong>celular físico</strong> y conocer las diferencias prácticas con los widget tests.</li>
+  </ul>
+</section>
+
+<h2>El porqué: probar la app entera, de verdad</h2>
+<p>Un <strong>integration test</strong> arranca tu app <em>completa</em> sobre un dispositivo (o navegador) real y la maneja como lo haría un usuario, recorriendo varias pantallas. Verifica que las piezas encajan: navegación, Riverpod, DB local, HTTP — todo junto. Usa el paquete <code>integration_test</code> que viene con el SDK de Flutter.</p>
+<p>El widget test monta un trozo del árbol en headless; el integration test ejecuta el binario real con su <code>main()</code>, su base de datos SQLite real y la red real (o un backend de staging). Es lento pero es la única forma de pillar bugs de integración.</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>Esto es <strong>Laravel Dusk</strong> (o los <em>browser tests</em> de Magento con MFTF): conduces la aplicación real de punta a punta, no un componente aislado. Si el widget test es un feature test de Laravel (sin navegador), el integration test es Dusk con un navegador real. La gran diferencia: aquí el "navegador" es el propio teléfono ejecutando la app nativa.</p>
+</div>
+
+<h3>Setup</h3>
+<p>Añade la dependencia y crea la carpeta <code>integration_test/</code> en la raíz de <code>04-shop-app/</code> (es hermana de <code>test/</code>, no va dentro).</p>
+<p class="code-label">pubspec.yaml</p>
+<pre><code>dev_dependencies:
+  integration_test:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter</code></pre>
+
+<h2>Un flujo end-to-end</h2>
+<p>La estructura es casi idéntica a un widget test (usas <code>testWidgets</code>, <code>find</code>, <code>tap</code>), con dos diferencias: llamas a <code>IntegrationTestWidgetsFlutterBinding.ensureInitialized()</code> al inicio y arrancas la app real con su <code>main()</code> o su widget raíz.</p>
+
+<p class="code-label">integration_test/checkout_flow_test.dart</p>
+<pre><code>import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:shop_app/main.dart' as app;
+
+void main() {
+  // Required: wires the test harness to the real engine on the device.
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('full checkout flow: login -&gt; add to cart -&gt; pay', (tester) async {
+    // Boot the real app (real DI, real DB, real navigation).
+    app.main();
+    await tester.pumpAndSettle();
+
+    // 1) Log in.
+    await tester.enterText(find.byKey(const Key('email')), 'a@b.com');
+    await tester.enterText(find.byKey(const Key('password')), 'secret123');
+    await tester.tap(find.byKey(const Key('submit')));
+    await tester.pumpAndSettle();
+
+    // 2) Open the first product and add it to the cart.
+    await tester.tap(find.byType(ProductCard).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('add-to-cart')));
+    await tester.pumpAndSettle();
+
+    // 3) Go to the cart and check out.
+    await tester.tap(find.byKey(const Key('open-cart')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('checkout-btn')));
+    await tester.pumpAndSettle();
+
+    // Then — the confirmation screen is reached.
+    expect(find.text('Order confirmed'), findsOneWidget);
+  });
+}</code></pre>
+
+<h2>Correr en dispositivo</h2>
+<p>Con tu celular físico conectado y en espejo (recuerda: nada de emulador en este curso). El comando lanza la app en el teléfono y ejecuta el test contra ella:</p>
+<p class="code-label">terminal</p>
+<pre><code># List devices first
+flutter devices
+
+# Run the integration test on a specific device
+flutter test integration_test/checkout_flow_test.dart -d &lt;device-id&gt;
+
+# Run all integration tests
+flutter test integration_test</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>A diferencia de un widget test, un integration test <strong>sí</strong> avanza animaciones de verdad en el dispositivo. <code>pumpAndSettle()</code> es tu mejor amigo aquí: espera a que terminen las transiciones de navegación antes de buscar la pantalla siguiente. Para esperas dependientes de red (un fetch lento), usa un bucle con <code>pump(Duration(...))</code> hasta que aparezca el widget esperado, en lugar de un sleep fijo.</p>
+</div>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p>El test funciona en local pero la red real lo vuelve <em>flaky</em> (a veces pasa, a veces falla por timeout o por datos cambiantes). Causa raíz: estás probando contra un backend real no determinista. Soluciones: apunta a un entorno de <strong>staging</strong> estable con datos seed, o inyecta un cliente HTTP fake vía override de Riverpod (lección L36) para los flujos donde la red no es lo que pruebas. Segundo clásico: olvidar <code>ensureInitialized()</code>, lo que provoca un crash al primer <code>pump</code> porque el binding no existe.</p>
+</div>
+
+<h2>Widget test vs integration test — cuándo cada uno</h2>
+<dl class="glossary">
+  <dt>Velocidad</dt><dd>Widget: milisegundos, headless. Integration: segundos, necesita dispositivo.</dd>
+  <dt>Alcance</dt><dd>Widget: un componente/pantalla aislada. Integration: la app entera, varias pantallas.</dd>
+  <dt>Dependencias</dt><dd>Widget: todo mockeado. Integration: DB, navegación y (opcional) red reales.</dd>
+  <dt>Cuántos escribir</dt><dd>Muchos widget tests (pirámide ancha), pocos integration tests (la punta): solo los flujos críticos de negocio.</dd>
+</dl>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>integration_test</dt><dd>Paquete del SDK que ejecuta tests sobre la app completa en un dispositivo real.</dd>
+  <dt>ensureInitialized()</dt><dd>Inicializa el binding que conecta el harness de test con el motor del dispositivo. Obligatorio.</dd>
+  <dt>end-to-end (E2E)</dt><dd>Prueba que recorre un flujo de usuario completo a través de varias pantallas.</dd>
+  <dt>flaky test</dt><dd>Test que pasa o falla de forma no determinista, típicamente por red o tiempos reales.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Crea la carpeta <code>integration_test/</code>, añade la dependencia y escribe el esqueleto con <code>ensureInitialized()</code> y <code>app.main()</code>. Córrelo en tu celular con <code>flutter test integration_test -d &lt;device&gt;</code>.</li>
+    <li>Implementa el flujo login → catálogo → detalle de producto → añadir al carrito y verifica que el badge del carrito muestra "1".</li>
+    <li>Extiende el flujo hasta checkout y verifica que se llega a la pantalla "Order confirmed". Asegúrate de poner <code>pumpAndSettle()</code> tras cada navegación.</li>
+    <li><strong>Reto:</strong> haz el test robusto frente a la red: en vez de <code>pumpAndSettle()</code> tras el fetch del catálogo, escribe un helper <code>pumpUntilFound(tester, finder, timeout)</code> que bombee en bucle hasta que el finder encuentre algo o se agote el tiempo. Úsalo para esperar a que carguen los productos.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 5 — Testing y calidad
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 2 · setState y el ciclo de rebuild</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L14 · setState y el ciclo de rebuild</h1>
+  <div class="meta">
+    <span class="chip">Fase 2 · Interacción y estado local</span>
+    <span class="chip">02-todo-app</span>
+    <span class="chip">~60 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Entender cómo un <code>StatefulWidget</code> guarda su <code>state</code> y por qué se separa en dos clases.</li>
+    <li>Comprender qué dispara <code>setState</code>: la re-ejecución de <code>build()</code> y qué se reconstruye realmente.</li>
+    <li>Ver con un ejemplo por qué <code>setState</code> <strong>no escala</strong> cuando el estado se comparte entre pantallas (gancho hacia Riverpod en la Fase 3).</li>
+  </ul>
+</section>
+
+<h2>UI = f(state): el motor reactivo</h2>
+<p>
+  En Magento o Blade tú escribes HTML y, cuando algo cambia, manipulas el DOM o vuelves a renderizar la
+  plantilla a mano. En Flutter el modelo es otro: <strong>la interfaz es una función pura de su estado</strong>.
+  Tú no mutas la pantalla; mutas datos y <em>declaras</em> cómo se ve la UI para esos datos. El framework se
+  encarga de redibujar. La pregunta clave es: ¿quién guarda esos datos y quién avisa de que cambiaron?
+</p>
+<p>
+  Un <code>StatelessWidget</code> no tiene datos mutables: dibuja y se acabó. Cuando necesitas datos que
+  cambian con el tiempo (un contador, una lista de tareas, un switch) usas un <code>StatefulWidget</code>.
+  Este viene partido en <strong>dos clases</strong>: el widget en sí (inmutable, vive y muere con cada rebuild
+  del padre) y un objeto <code>State</code> (persistente, sobrevive a los rebuilds y guarda los campos mutables).
+</p>
+
+<p class="code-label">Dart</p>
+<pre><code>class Counter extends StatefulWidget {
+  const Counter({super.key});
+
+  @override
+  State&lt;Counter&gt; createState() =&gt; _CounterState();
+}
+
+class _CounterState extends State&lt;Counter&gt; {
+  // Mutable state lives HERE, not in the widget.
+  int _count = 0;
+
+  void _increment() {
+    setState(() {
+      _count++; // mutate state inside the callback
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // build() is re-run every time setState() is called.
+    return ElevatedButton(
+      onPressed: _increment,
+      child: Text('Count: $_count'),
+    );
+  }
+}</code></pre>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>
+    El objeto <code>State</code> es como la <strong>instancia de un controller que persiste entre peticiones</strong> —algo que en
+    PHP no existe, porque cada request nace y muere. En Magento lo más parecido sería un bloque de layout cuyo
+    <code>$data</code> sobrevive mientras tú vuelves a llamar a <code>toHtml()</code>. La diferencia clave: aquí no re-renderizas tú; cambias
+    el dato y el framework re-llama a <code>build()</code> por ti.
+  </p>
+</div>
+
+<h2>Qué hace exactamente setState()</h2>
+<p>
+  <code>setState</code> no "actualiza la pantalla". Hace dos cosas: (1) ejecuta el callback que le pasas —ahí
+  mutas tus campos— y (2) marca este elemento como <em>dirty</em>. En el siguiente frame, Flutter vuelve a
+  llamar a <code>build()</code> de ese <code>State</code> y compara el nuevo árbol de widgets con el anterior
+  (<em>diffing</em>), repintando solo lo que cambió. No se reconstruye toda la app: solo el subárbol que
+  devuelve ese <code>build()</code>.
+</p>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>
+    Muta el estado <strong>dentro</strong> del callback de <code>setState</code>, no fuera. Si haces <code>_count++;</code> y luego
+    <code>setState(() {});</code> vacío, funciona por casualidad, pero el patrón correcto y legible es mutar dentro.
+    El callback existe para que Flutter sepa que "entre el antes y el después de esto, el estado cambió".
+  </p>
+</div>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p>
+    <strong>Mutar un campo sin llamar a <code>setState</code> y esperar que la UI cambie.</strong> Haces <code>_count++;</code> en un
+    <code>onPressed</code> y la pantalla no se mueve. Causa raíz: la UI es función del estado, pero Flutter <em>solo</em> re-ejecuta
+    <code>build()</code> cuando marcas el elemento como dirty vía <code>setState</code>. Mutar el dato sin avisar deja la UI mostrando
+    el valor viejo. No es un bug del valor: es que nadie pidió repintar.
+  </p>
+</div>
+
+<h2>Por qué setState no escala (gancho a Riverpod)</h2>
+<p>
+  <code>setState</code> es perfecto cuando el estado <strong>vive y se usa en el mismo widget</strong>. El problema aparece cuando
+  ese estado lo necesitan <em>varias</em> pantallas. Imagina la lista de tareas: la dibuja la pantalla principal, pero
+  la pantalla de "añadir tarea" debe poder modificarla, y la de "detalle" también. El estado ya no pertenece a un
+  solo widget.
+</p>
+<p>
+  La salida clásica con <code>setState</code> es <strong>lifting state up</strong>: subir el estado al ancestro común y pasar callbacks
+  hacia abajo por el constructor de cada hijo. Funciona, pero a medida que crece se convierte en un reguero de
+  parámetros que atraviesan widgets que ni los usan —el famoso <em>prop drilling</em>.
+</p>
+
+<p class="code-label">Dart</p>
+<pre><code>// Lifting state up: the parent owns the list and passes
+// callbacks down. Works, but watch the plumbing grow.
+class TodoHome extends StatefulWidget {
+  const TodoHome({super.key});
+  @override
+  State&lt;TodoHome&gt; createState() =&gt; _TodoHomeState();
+}
+
+class _TodoHomeState extends State&lt;TodoHome&gt; {
+  final List&lt;String&gt; _tasks = [];
+
+  void _addTask(String title) {
+    setState(() =&gt; _tasks.add(title));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Every child that touches the list needs the data AND
+    // the callback passed in by hand. Three levels deep this hurts.
+    return TaskList(
+      tasks: _tasks,
+      onAdd: _addTask, // prop drilling starts here
+    );
+  }
+}</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte · hacia dónde vamos</span>
+  <p>
+    En la <strong>Fase 3</strong> llega <strong>Riverpod</strong>: el estado deja de "vivir" en un widget y pasa a un <em>provider</em>
+    global y reactivo. Cualquier pantalla lo <code>watch</code>-ea y se reconstruye sola cuando cambia, sin pasar callbacks
+    por el constructor. Piénsalo como el <strong>service container + DI de Laravel</strong>, pero reactivo. Hoy aprendemos
+    <code>setState</code> precisamente para sentir el dolor que Riverpod resuelve.
+  </p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>StatefulWidget</dt><dd>Widget con datos mutables. Se parte en dos clases: el widget (inmutable) y su objeto <code>State</code> (persistente).</dd>
+  <dt>State&lt;T&gt;</dt><dd>Objeto que guarda los campos mutables y define <code>build()</code>. Sobrevive a los rebuilds del padre.</dd>
+  <dt>setState</dt><dd>Método que muta el estado y marca el elemento como <em>dirty</em> para que Flutter re-ejecute <code>build()</code>.</dd>
+  <dt>rebuild</dt><dd>Re-ejecución de <code>build()</code>. Flutter hace <em>diffing</em> y repinta solo lo que cambió, no toda la pantalla.</dd>
+  <dt>lifting state up</dt><dd>Subir el estado al ancestro común para compartirlo entre hijos, pasando datos y callbacks hacia abajo.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Crea un <code>StatefulWidget</code> con un contador y dos botones (<code>+</code> y <code>-</code>). Comprueba que sin <code>setState</code> el número no cambia, y que con él sí.</li>
+    <li>Añade un <code>print('build')</code> dentro de <code>build()</code> y observa en consola cuántas veces se ejecuta al pulsar los botones. Razona qué subárbol se reconstruye.</li>
+    <li>Convierte el contador en un widget que reciba el valor por constructor y un <code>onChanged</code> callback (es decir, sube el estado al padre). Nota cuánto "fontanería" extra aparece.</li>
+    <li><strong>Reto:</strong> monta dos contadores hermanos que deban mostrar siempre el <em>mismo</em> número. Hazlo con <code>setState</code> + lifting state up. Apunta en tus notas en qué momento empieza a doler — eso es justo lo que Riverpod elimina.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 2
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

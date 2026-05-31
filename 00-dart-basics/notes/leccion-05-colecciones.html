@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 0 · Colecciones</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L05 · Colecciones</h1>
+  <div class="meta">
+    <span class="chip">Fase 0 — Dart desde cero</span>
+    <span class="chip">00-dart-basics</span>
+    <span class="chip">~60 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Crear y manipular <code>List</code>, <code>Map</code> y <code>Set</code> con tipos genéricos.</li>
+    <li>Usar <em>spread</em> (<code>...</code>) y <em>collection if/for</em> para construir colecciones declarativamente.</li>
+    <li>Encadenar métodos funcionales (<code>map</code>, <code>where</code>, <code>fold</code>, <code>reduce</code>, <code>any</code>, <code>every</code>), igual que las Collections de Laravel.</li>
+  </ul>
+</section>
+
+<h2>Las tres colecciones: List, Map, Set</h2>
+<p>Dart tiene tres estructuras base, todas con genéricos (<code>&lt;T&gt;</code>): <code>List</code> (ordenada,
+admite duplicados), <code>Map</code> (clave-valor) y <code>Set</code> (sin duplicados, sin orden garantizado).</p>
+
+<p class="code-label">Dart</p>
+<pre><code>// List&lt;String&gt;: ordered, indexable
+final fruits = &lt;String&gt;['apple', 'pear', 'apple'];
+fruits.add('kiwi');
+print(fruits[0]);        // apple
+print(fruits.length);    // 4
+
+// Map&lt;String, int&gt;: key -&gt; value
+final stock = &lt;String, int&gt;{'apple': 12, 'pear': 5};
+stock['kiwi'] = 8;
+print(stock['apple']);   // 12
+
+// Set&lt;int&gt;: unique values
+final ids = &lt;int&gt;{1, 2, 2, 3};
+print(ids);              // {1, 2, 3}</code></pre>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>En PHP un solo <code>array</code> hace de lista <em>y</em> de mapa. Dart los separa: <code>List</code> es el
+  array indexado, <code>Map</code> es el array asociativo y <code>Set</code> no tiene equivalente nativo en PHP.
+  La gran ventaja: el tipo genérico (<code>Map&lt;String, int&gt;</code>) te dice exactamente qué hay dentro, algo
+  que en PHP solo documentas en un <em>docblock</em>.</p>
+</div>
+
+<h2>Spread y collection if/for</h2>
+<p>Dart permite construir colecciones de forma <strong>declarativa</strong>: insertar el contenido de otra
+colección con <code>...</code> (o <code>...?</code> si puede ser null), e incluir elementos condicional o
+repetidamente con <code>if</code> y <code>for</code> <em>dentro</em> del literal.</p>
+
+<p class="code-label">Dart</p>
+<pre><code>final base = [1, 2, 3];
+final more = [0, ...base, 4]; // [0, 1, 2, 3, 4]
+
+const isAdmin = true;
+final menu = [
+  'home',
+  'profile',
+  if (isAdmin) 'admin-panel',     // collection if
+  for (final n in [1, 2]) 'item$n', // collection for -> 'item1', 'item2'
+];
+// menu = ['home', 'profile', 'admin-panel', 'item1', 'item2']</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>Este patrón es <strong>esencial en Flutter</strong>: dentro de la lista de <code>children</code> de un
+  <code>Column</code> o <code>Row</code> usarás constantemente <code>if</code> para mostrar widgets condicionales
+  y <code>for</code> para generar listas de widgets, sin salir del literal. Vale la pena interiorizarlo aquí.</p>
+</div>
+
+<h2>Métodos funcionales</h2>
+<p>Las colecciones implementan <code>Iterable</code>, que ofrece la misma familia de operadores funcionales que
+ya usas en Laravel. <code>map</code> transforma, <code>where</code> filtra, <code>fold</code>/<code>reduce</code>
+agregan, <code>any</code>/<code>every</code> comprueban condiciones.</p>
+
+<p class="code-label">Dart</p>
+<pre><code>final prices = [10, 25, 5, 40];
+
+// map: transform each element (returns a lazy Iterable)
+final withTax = prices.map((p) =&gt; p * 1.21).toList();
+
+// where: keep elements matching a predicate
+final expensive = prices.where((p) =&gt; p &gt; 20).toList(); // [25, 40]
+
+// fold: accumulate with an explicit seed (safe on empty lists)
+final total = prices.fold&lt;int&gt;(0, (sum, p) =&gt; sum + p); // 80
+
+// reduce: like fold but seed is the first element (throws if empty)
+final max = prices.reduce((a, b) =&gt; a &gt; b ? a : b);     // 40
+
+// any / every: boolean checks
+final hasCheap = prices.any((p) =&gt; p &lt; 10);  // true
+final allPositive = prices.every((p) =&gt; p &gt; 0); // true</code></pre>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>Es casi 1:1 con las <strong>Collections de Laravel</strong>: <code>map</code> = <code>map()</code>,
+  <code>where</code> = <code>filter()</code>, <code>fold</code> = <code>reduce()</code>,
+  <code>any</code> = <code>contains()</code>, <code>every</code> = <code>every()</code>. Y como en Laravel, son
+  encadenables: <code>prices.where(...).map(...).toList()</code>.</p>
+</div>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p>Olvidar <code>.toList()</code> (o <code>.toSet()</code>). <code>map</code> y <code>where</code> devuelven un
+  <code>Iterable</code> <strong>perezoso</strong>: no se evalúa hasta que lo recorres. Si esperas una
+  <code>List</code> para indexar o para pasarla a un widget, debes materializarla. Otro tropiezo: usar
+  <code>reduce</code> sobre una lista posiblemente vacía lanza <em>"Bad state: No element"</em>; usa
+  <code>fold</code> con semilla para ese caso.</p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>Iterable</dt><dd>Interfaz base de las colecciones recorribles; aporta <code>map</code>, <code>where</code>, etc.</dd>
+  <dt>spread (...)</dt><dd>Inserta los elementos de otra colección dentro de un literal; <code>...?</code> tolera null.</dd>
+  <dt>collection if/for</dt><dd>Condicionales y bucles escritos dentro de un literal de colección.</dd>
+  <dt>fold</dt><dd>Reduce con valor semilla explícito; seguro sobre colecciones vacías.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Crea un <code>Map&lt;String, double&gt;</code> de productos a precios y obtén con <code>where</code>/<code>fold</code> la suma de los precios mayores a 10.</li>
+    <li>Usa <em>collection if</em> y <em>collection for</em> para construir una lista de etiquetas de menú a partir de un flag <code>isAdmin</code> y una lista de secciones.</li>
+    <li><strong>Reto:</strong> partiendo de una <code>List</code> con nombres duplicados, obtén los nombres únicos en MAYÚSCULAS y ordenados, encadenando <code>toSet</code>, <code>map</code> y <code>sort</code> (o <code>..sort()</code>).</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 0 — Dart desde cero
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

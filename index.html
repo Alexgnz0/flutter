@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flutter &amp; Dart · de 0 a experto — Índice del curso</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--note-bd:#1a73e8;--note-bg:#e8f0fe;--ok:#1e8e3e;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.6;font-size:15px;margin:0;background:var(--surface-alt);-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 1.2rem 5rem}
+
+/* Header */
+.hero{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;padding:2rem 0 1.6rem}
+.hero .inner{max-width:920px;margin:0 auto;padding:0 1.2rem}
+.hero .brand{display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem}
+.hero .brand svg{width:30px;height:37px}
+.hero .brand span{font-size:.9rem;font-weight:500;opacity:.95}
+.hero h1{margin:0;font-size:2rem;font-weight:700;line-height:1.15}
+.hero p{margin:.5rem 0 0;opacity:.92;font-size:.95rem}
+
+/* Progress */
+.progress-card{background:var(--surface);border-radius:14px;padding:1.1rem 1.3rem;margin:-1.2rem 0 1.6rem;box-shadow:0 2px 10px rgba(0,0,0,.08);display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.progress-card .bar{flex:1;min-width:200px;height:10px;background:var(--surface-alt);border-radius:999px;overflow:hidden}
+.progress-card .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--flutter-deep),var(--flutter-sky));transition:width .3s}
+.progress-card .stat{font-weight:600;color:var(--flutter-deep);white-space:nowrap}
+.btn{font-family:inherit;font-size:.82rem;font-weight:600;border:1px solid var(--rule);background:var(--surface);color:var(--muted);border-radius:999px;padding:.35rem .9rem;cursor:pointer}
+.btn:hover{border-color:var(--flutter-sky);color:var(--flutter-deep)}
+
+/* Global notes */
+details.global{background:var(--surface);border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:1.6rem;overflow:hidden}
+details.global > summary{cursor:pointer;padding:1rem 1.3rem;font-weight:600;color:var(--flutter-deep);list-style:none}
+details.global > summary::-webkit-details-marker{display:none}
+details.global > summary::before{content:"▸ ";color:var(--flutter-sky)}
+details.global[open] > summary::before{content:"▾ "}
+details.global .body{padding:0 1.3rem 1.2rem}
+
+/* Phase */
+.phase{margin-bottom:1.4rem}
+.phase h2{display:flex;align-items:baseline;gap:.6rem;font-size:1.15rem;font-weight:700;color:var(--flutter-navy);margin:1.6rem 0 .7rem}
+.phase h2 .tag{font-family:var(--font-mono);font-size:.72rem;font-weight:600;color:#fff;background:var(--flutter-deep);border-radius:6px;padding:.12rem .5rem}
+.phase h2 .folder{font-family:var(--font-mono);font-size:.78rem;font-weight:500;color:var(--muted)}
+
+/* Lesson row */
+.lesson{background:var(--surface);border:1px solid var(--rule);border-radius:12px;margin-bottom:.6rem;overflow:hidden;transition:border-color .15s}
+.lesson.done{border-color:var(--ok)}
+.lesson .row{display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem}
+.lesson .num{font-family:var(--font-mono);font-size:.78rem;font-weight:700;color:#fff;background:var(--flutter-sky);border-radius:8px;min-width:34px;height:30px;display:flex;align-items:center;justify-content:center}
+.lesson.done .num{background:var(--ok)}
+.lesson .title{flex:1;font-weight:500}
+.lesson .title a{color:var(--ink);text-decoration:none}
+.lesson .title a:hover{color:var(--flutter-deep);text-decoration:underline}
+.lesson .actions{display:flex;align-items:center;gap:.5rem}
+.lesson .open{font-size:.78rem;font-weight:600;color:var(--flutter-deep);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:.25rem .75rem;white-space:nowrap}
+.lesson .open:hover{border-color:var(--flutter-sky)}
+.lesson .chk{display:flex;align-items:center;gap:.3rem;font-size:.78rem;color:var(--muted);cursor:pointer;white-space:nowrap}
+.lesson .chk input{width:17px;height:17px;accent-color:var(--ok);cursor:pointer}
+.lesson .notes-toggle{background:none;border:0;cursor:pointer;color:var(--muted);font-size:.78rem;font-weight:600;padding:.25rem .4rem}
+.lesson .notes-toggle:hover{color:var(--flutter-deep)}
+.lesson .notes-toggle.has::after{content:"●";color:var(--note-bd);font-size:.6rem;vertical-align:super;margin-left:.15rem}
+.lesson .note{display:none;padding:0 .9rem .9rem 3.5rem}
+.lesson.note-open .note{display:block}
+textarea{width:100%;font-family:var(--font-ui);font-size:.9rem;line-height:1.5;color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:.6rem .7rem;resize:vertical;background:var(--note-bg)}
+textarea:focus{outline:none;border-color:var(--note-bd)}
+.saved{font-size:.7rem;color:var(--ok);margin-top:.25rem;height:1em;opacity:0;transition:opacity .2s}
+.saved.show{opacity:1}
+
+footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:2rem}
+footer .mark{display:inline-flex;align-items:center;gap:.4rem}
+footer .mark svg{width:13px;height:16px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="inner">
+    <div class="brand">
+      <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+        <path fill="#fff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+        <path fill="#fff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+        <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+        <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+      </svg>
+      <span>Flutter &amp; Dart · de 0 a experto</span>
+    </div>
+    <h1>Índice del curso</h1>
+    <p>44 lecciones · 8 fases · para devs PHP/Laravel/Magento. Tu progreso y tus notas se guardan en este navegador.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="progress-card">
+    <span class="stat" id="stat">0 / 44 completadas</span>
+    <div class="bar"><i id="barFill"></i></div>
+    <button class="btn" id="resetBtn">Reiniciar progreso</button>
+  </div>
+
+  <details class="global">
+    <summary>Notas generales del curso</summary>
+    <div class="body">
+      <textarea id="globalNote" rows="5" placeholder="Apuntes globales, dudas, links útiles, recordatorios…"></textarea>
+      <div class="saved" id="globalSaved">Guardado</div>
+    </div>
+  </details>
+
+  <div id="course"></div>
+
+  <footer>
+    <span class="mark">
+      <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+        <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+        <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+        <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+      </svg>
+      Generado para tu curso de Flutter &amp; Dart
+    </span>
+  </footer>
+</div>
+
+<script>
+const PHASES = [
+  { tag:"Fase 0", name:"Dart desde cero", folder:"00-dart-basics", lessons:[
+    [1,"Setup y tu primer programa en Dart","00-dart-basics/notes/leccion-01-setup-primer-programa.html"],
+    [2,"Variables, tipos e inferencia","00-dart-basics/notes/leccion-02-variables-tipos-inferencia.html"],
+    [3,"Null safety","00-dart-basics/notes/leccion-03-null-safety.html"],
+    [4,"Funciones","00-dart-basics/notes/leccion-04-funciones.html"],
+    [5,"Colecciones","00-dart-basics/notes/leccion-05-colecciones.html"],
+    [6,"Clases y OOP en Dart","00-dart-basics/notes/leccion-06-clases-oop.html"],
+    [7,"enum, sealed classes, records y pattern matching","00-dart-basics/notes/leccion-07-enum-sealed-records-pattern-matching.html"],
+    [8,"Programación asíncrona + proyecto CLI","00-dart-basics/notes/leccion-08-async-proyecto-cli.html"],
+  ]},
+  { tag:"Fase 1", name:"Flutter UI: el modelo declarativo", folder:"01-ui-profile-card", lessons:[
+    [9,"Anatomía de una app Flutter y el widget tree","01-ui-profile-card/notes/leccion-09-anatomia-app-flutter-widget-tree.html"],
+    [10,"StatelessWidget vs StatefulWidget y build()","01-ui-profile-card/notes/leccion-10-stateless-vs-stateful-build.html"],
+    [11,"Layout esencial: Row, Column, Stack","01-ui-profile-card/notes/leccion-11-layout-esencial.html"],
+    [12,"Constraints y overflow","01-ui-profile-card/notes/leccion-12-constraints-y-overflow.html"],
+    [13,"Diseño responsive y proyecto profile-card","01-ui-profile-card/notes/leccion-13-responsive-proyecto-profile-card.html"],
+  ]},
+  { tag:"Fase 2", name:"Interacción y estado local", folder:"02-todo-app", lessons:[
+    [14,"setState y el ciclo de rebuild","02-todo-app/notes/leccion-14-setstate-y-ciclo-de-rebuild.html"],
+    [15,"Formularios y validación","02-todo-app/notes/leccion-15-formularios-y-validacion.html"],
+    [16,"Navegación entre pantallas","02-todo-app/notes/leccion-16-navegacion-entre-pantallas.html"],
+    [17,"Persistencia local con shared_preferences","02-todo-app/notes/leccion-17-persistencia-local-shared-preferences.html"],
+    [18,"Proyecto: To-Do app completa","02-todo-app/notes/leccion-18-proyecto-todo-app-completa.html"],
+  ]},
+  { tag:"Fase 3", name:"Arquitectura + Riverpod + datos remotos", folder:"03-weather-app", lessons:[
+    [19,"Arquitectura por capas (UI / Logic / Data)","03-weather-app/notes/leccion-19-arquitectura-por-capas.html"],
+    [20,"Riverpod: fundamentos","03-weather-app/notes/leccion-20-riverpod-fundamentos.html"],
+    [21,"Riverpod: estado asíncrono","03-weather-app/notes/leccion-21-riverpod-estado-asincrono.html"],
+    [22,"Consumir una API REST con http","03-weather-app/notes/leccion-22-consumir-api-rest-http.html"],
+    [23,"Serialización JSON","03-weather-app/notes/leccion-23-serializacion-json.html"],
+    [24,"Navegación declarativa con go_router","03-weather-app/notes/leccion-24-navegacion-go-router.html"],
+    [25,"Proyecto: Weather app","03-weather-app/notes/leccion-25-proyecto-weather-app.html"],
+  ]},
+  { tag:"Fase 4", name:"App completa: mini e-commerce", folder:"04-shop-app", lessons:[
+    [26,"Autenticación y secure storage","04-shop-app/notes/leccion-26-autenticacion-secure-storage.html"],
+    [27,"Base de datos local","04-shop-app/notes/leccion-27-base-de-datos-local.html"],
+    [28,"Estado de carrito con Riverpod","04-shop-app/notes/leccion-28-estado-carrito-riverpod.html"],
+    [29,"Internacionalización (i18n)","04-shop-app/notes/leccion-29-internacionalizacion-i18n.html"],
+    [30,"UX: loading, errores y optimistic updates","04-shop-app/notes/leccion-30-ux-estados-optimistic-updates.html"],
+    [31,"Proyecto: Mini e-commerce","04-shop-app/notes/leccion-31-proyecto-mini-ecommerce.html"],
+  ]},
+  { tag:"Fase 5", name:"Testing y calidad", folder:"05-testing", lessons:[
+    [32,"Unit testing en Dart","05-testing/notes/leccion-32-unit-testing-en-dart.html"],
+    [33,"Mocks con Mockito y build_runner","05-testing/notes/leccion-33-mocks-con-mockito-y-build-runner.html"],
+    [34,"Widget testing","05-testing/notes/leccion-34-widget-testing.html"],
+    [35,"Integration testing","05-testing/notes/leccion-35-integration-testing.html"],
+    [36,"Testing de Riverpod providers","05-testing/notes/leccion-36-testing-de-riverpod-providers.html"],
+    [37,"Análisis estático y coverage","05-testing/notes/leccion-37-analisis-estatico-y-coverage.html"],
+  ]},
+  { tag:"Fase 6", name:"Seguridad, performance y release", folder:"06-release", lessons:[
+    [38,"Auditoría de seguridad OWASP Mobile","06-release/notes/leccion-38-auditoria-seguridad-owasp-mobile.html"],
+    [39,"Performance y rebuilds","06-release/notes/leccion-39-performance-y-rebuilds.html"],
+    [40,"Widget previews","06-release/notes/leccion-40-widget-previews.html"],
+    [41,"Build release: signing, flavors y entornos","06-release/notes/leccion-41-build-release-signing-flavors-entornos.html"],
+    [42,"CI/CD y publicación a stores","06-release/notes/leccion-42-ci-cd-y-publicacion-stores.html"],
+  ]},
+  { tag:"Fase 7", name:"Capstone", folder:"07-capstone", lessons:[
+    [43,"Planificación del capstone","07-capstone/notes/leccion-43-planificacion-del-capstone.html"],
+    [44,"Construcción y checklist de calidad","07-capstone/notes/leccion-44-construccion-y-checklist-de-calidad.html"],
+  ]},
+];
+
+const TOTAL = PHASES.reduce((n,p)=>n+p.lessons.length,0);
+const K = (s)=>"flutterCourse:"+s;
+const get = (k,d)=>{ try{ const v=localStorage.getItem(K(k)); return v===null?d:v; }catch(e){ return d; } };
+const set = (k,v)=>{ try{ localStorage.setItem(K(k),v); }catch(e){} };
+const del = (k)=>{ try{ localStorage.removeItem(K(k)); }catch(e){} };
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function updateProgress(){
+  let done=0;
+  for(const p of PHASES) for(const [n] of p.lessons) if(get("done:"+n,"0")==="1") done++;
+  document.getElementById("stat").textContent = done+" / "+TOTAL+" completadas";
+  document.getElementById("barFill").style.width = (TOTAL? (done/TOTAL*100):0)+"%";
+}
+
+function flashSaved(el){ el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),900); }
+
+function render(){
+  const root = document.getElementById("course");
+  root.innerHTML = "";
+  for(const p of PHASES){
+    const sec = document.createElement("div"); sec.className="phase";
+    const h2 = document.createElement("h2");
+    h2.innerHTML = '<span class="tag">'+esc(p.tag)+'</span> '+esc(p.name)+' <span class="folder">'+esc(p.folder)+'/</span>';
+    sec.appendChild(h2);
+    for(const [n,title,href] of p.lessons){
+      const done = get("done:"+n,"0")==="1";
+      const noteVal = get("note:"+n,"");
+      const card = document.createElement("div");
+      card.className = "lesson"+(done?" done":"");
+      card.innerHTML =
+        '<div class="row">'+
+          '<span class="num">L'+String(n).padStart(2,"0")+'</span>'+
+          '<span class="title"><a href="'+href+'">'+esc(title)+'</a></span>'+
+          '<span class="actions">'+
+            '<button class="notes-toggle'+(noteVal?' has':'')+'" title="Mis notas">Notas</button>'+
+            '<a class="open" href="'+href+'">Abrir</a>'+
+            '<label class="chk"><input type="checkbox"'+(done?" checked":"")+'> hecho</label>'+
+          '</span>'+
+        '</div>'+
+        '<div class="note">'+
+          '<textarea rows="4" placeholder="Tus notas de esta lección…">'+esc(noteVal)+'</textarea>'+
+          '<div class="saved">Guardado</div>'+
+        '</div>';
+
+      const chk = card.querySelector('input[type=checkbox]');
+      chk.addEventListener("change", ()=>{
+        if(chk.checked){ set("done:"+n,"1"); card.classList.add("done"); }
+        else { del("done:"+n); card.classList.remove("done"); }
+        updateProgress();
+      });
+
+      const toggle = card.querySelector(".notes-toggle");
+      toggle.addEventListener("click", ()=> card.classList.toggle("note-open"));
+
+      const ta = card.querySelector("textarea");
+      const saved = card.querySelector(".saved");
+      ta.addEventListener("input", ()=>{
+        if(ta.value.trim()){ set("note:"+n, ta.value); toggle.classList.add("has"); }
+        else { del("note:"+n); toggle.classList.remove("has"); }
+        flashSaved(saved);
+      });
+
+      sec.appendChild(card);
+    }
+    root.appendChild(sec);
+  }
+  updateProgress();
+}
+
+// Global note
+const gn = document.getElementById("globalNote");
+const gnSaved = document.getElementById("globalSaved");
+gn.value = get("globalNote","");
+gn.addEventListener("input", ()=>{ set("globalNote", gn.value); flashSaved(gnSaved); });
+
+// Reset
+document.getElementById("resetBtn").addEventListener("click", ()=>{
+  if(!confirm("¿Reiniciar SOLO el progreso (checkboxes)? Tus notas se conservan.")) return;
+  for(const p of PHASES) for(const [n] of p.lessons) del("done:"+n);
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

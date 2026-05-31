@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 6 · CI/CD y publicación a stores</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L42 · CI/CD y publicación a stores</h1>
+  <div class="meta">
+    <span class="chip">Fase 6 — Seguridad, performance y release</span>
+    <span class="chip">06-release</span>
+    <span class="chip">~65 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Montar un pipeline básico de CI para la <code>04-shop-app</code>: <code>analyze</code> + <code>test</code> + <code>build</code> en GitHub Actions.</li>
+    <li>Gestionar el <strong>versionado</strong> con <code>pubspec.yaml</code> (<code>version: x.y.z+build</code>) y entender version name vs build number.</li>
+    <li>Conocer el camino de publicación a <strong>Play Store</strong> (tracks, AAB firmado) y notas de <strong>App Store</strong> (TestFlight, App Store Connect).</li>
+  </ul>
+</section>
+
+<h2>CI/CD: la red de seguridad antes de publicar</h2>
+<p>CI (Continuous Integration) corre tu suite de calidad en cada push/PR; CD (Continuous Delivery) construye y opcionalmente sube el artefacto. Para la <code>04-shop-app</code> el pipeline mínimo es la cadena que ya practicaste a mano en la Fase 5, ahora automatizada: <strong>formato → análisis estático → tests → build release</strong>. Si algo falla, el PR no se mergea.</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>Es tu <strong>pipeline de Laravel/Magento con GitHub Actions o GitLab CI</strong>: <code>composer install</code> → <code>php-cs-fixer</code>/<code>phpstan</code> → <code>phpunit</code> → build de artefacto/deploy. Aquí <code>flutter pub get</code> ≈ <code>composer install</code>, <code>dart analyze</code> ≈ <code>phpstan</code>/Psalm, <code>flutter test</code> ≈ <code>phpunit</code>, y <code>flutter build appbundle</code> ≈ empaquetar el release para el "servidor" (la store). Misma filosofía: que la rama principal esté siempre verde y desplegable.</p>
+</div>
+
+<h2>Versionado: version name + build number</h2>
+<p>En <code>pubspec.yaml</code> la versión tiene dos partes separadas por <code>+</code>:</p>
+<p class="code-label">YAML — pubspec.yaml</p>
+<pre><code># version: &lt;versionName&gt;+&lt;buildNumber&gt;
+version: 1.4.0+27</code></pre>
+<ul>
+  <li><strong><code>1.4.0</code> (version name):</strong> lo que ve el usuario. SemVer. Mapea a <code>versionName</code> (Android) / <code>CFBundleShortVersionString</code> (iOS).</li>
+  <li><strong><code>27</code> (build number):</strong> entero que <strong>debe crecer en cada subida</strong> a la store. Mapea a <code>versionCode</code> (Android) / <code>CFBundleVersion</code> (iOS).</li>
+</ul>
+<p>Puedes sobreescribirlos en el build sin tocar el pubspec, ideal para que el CI inyecte el número de build:</p>
+<p class="code-label">Bash — versión desde el CI</p>
+<pre><code>flutter build appbundle --release \
+  --build-name=1.4.0 \
+  --build-number=$GITHUB_RUN_NUMBER</code></pre>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p><strong>Síntoma:</strong> subes un AAB nuevo a Play y lo rechaza: "Version code 27 has already been used". <strong>Causa raíz:</strong> el <strong>build number</strong> no se incrementó (olvidaste el <code>+N</code> en el pubspec o el CI reusó el mismo número). El version <em>name</em> (<code>1.4.0</code>) puede repetirse para el usuario, pero el <em>build number</em>/<code>versionCode</code> es una clave única monótona creciente por track. Automatízalo en el CI (p. ej. <code>$GITHUB_RUN_NUMBER</code>) para no depender de la memoria.</p>
+</div>
+
+<h2>Un pipeline básico en GitHub Actions</h2>
+<p>Workflow que en cada PR formatea, analiza, testea y construye el AAB. Empieza por validar (rápido) y solo construye si todo pasó.</p>
+
+<p class="code-label">YAML — .github/workflows/ci.yml</p>
+<pre><code>name: CI
+
+on:
+  push: { branches: [main] }
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: 04-shop-app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: &#39;3.44.0&#39;, channel: stable, cache: true }
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: flutter analyze
+      - run: flutter test --coverage
+      - uses: actions/upload-artifact@v4
+        with: { name: coverage, path: 04-shop-app/coverage/lcov.info }
+
+  build:
+    needs: quality
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: 04-shop-app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: &#39;3.44.0&#39;, channel: stable, cache: true }
+      - run: flutter pub get
+      - run: flutter build appbundle --release --build-number=${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with: { name: appbundle, path: 04-shop-app/build/app/outputs/bundle/release/*.aab }</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>Los <strong>secretos no van en el YAML</strong>. El keystore y el <code>key.properties</code> de L41 se inyectan vía <em>GitHub Secrets</em>: guardas el <code>.jks</code> como base64 (<code>${{ secrets.KEYSTORE_B64 }}</code>) y un step lo decodifica a un archivo temporal antes del build, junto con las contraseñas como secrets. Nunca commitees claves ni passwords al repo, igual que con el escaneo OWASP de L38: un secreto filtrado en el historial de git es un incidente.</p>
+</div>
+
+<h2>Publicar en Play Store</h2>
+<p>Camino resumido para Android:</p>
+<ol>
+  <li>Cuenta de <strong>Google Play Console</strong> (pago único de alta). Crea la app y completa la ficha (descripción, capturas, política de privacidad, content rating, Data Safety).</li>
+  <li>Activa <strong>Play App Signing</strong> (L41): subes con tu clave de subida, Google custodia la de firma final.</li>
+  <li>Sube el <strong>AAB firmado</strong> a un <em>track</em>: <code>internal</code> (testers, propagación inmediata) → <code>closed</code>/<code>open</code> (beta) → <code>production</code>.</li>
+  <li>Lanzamiento <strong>escalonado</strong> (staged rollout): liberas al 5–10% y subes el porcentaje vigilando crashes.</li>
+</ol>
+<p>Subir releases puede automatizarse desde el CI con <strong>Fastlane</strong> (<code>supply</code>) o la action de Play Publisher, usando una cuenta de servicio.</p>
+
+<h2>Notas para App Store (iOS)</h2>
+<p>El flujo conceptual es parecido pero exige macOS para compilar y firmar:</p>
+<ul>
+  <li>Necesitas el <strong>Apple Developer Program</strong> (cuota anual) y certificados/perfiles de aprovisionamiento.</li>
+  <li><code>flutter build ipa</code> genera el archivo; se sube a <strong>App Store Connect</strong> con Xcode, <code>xcrun altool</code>/Transporter o Fastlane (<code>pilot</code>/<code>deliver</code>).</li>
+  <li><strong>TestFlight</strong> es el canal de beta (≈ tracks internos/cerrados de Play).</li>
+  <li>Hay <strong>App Review</strong> manual: Apple revisa cada versión antes de aprobarla (más estricto que Play). Cuida permisos, descripciones de privacidad (<code>NSUsageDescription</code>) y que no haya APIs no documentadas.</li>
+</ul>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>Los <strong>tracks de Play / TestFlight</strong> son tus <strong>entornos de deploy escalonado</strong>: <code>internal</code> ≈ staging para QA, <code>closed/open beta</code> ≈ un canary o UAT, <code>production</code> ≈ el deploy a prod. El <strong>staged rollout</strong> es exactamente un <em>blue-green / canary release</em>: liberas a un % de usuarios y haces rollback (halt rollout) si suben los errores, como vigilarías el rate de 500s tras un deploy de Magento.</p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>CI / CD</dt><dd>Integración continua (correr calidad en cada cambio) y entrega continua (construir/desplegar el artefacto automáticamente).</dd>
+  <dt>version name</dt><dd>La versión visible al usuario (SemVer, <code>1.4.0</code>). Parte antes del <code>+</code> en <code>pubspec.yaml</code>.</dd>
+  <dt>build number / versionCode</dt><dd>Entero único y creciente por cada subida a la store. Parte tras el <code>+</code>. Debe incrementarse siempre.</dd>
+  <dt>track</dt><dd>Canal de distribución en Play (internal / closed / open / production) para liberar por etapas.</dd>
+  <dt>staged rollout</dt><dd>Lanzamiento a un porcentaje creciente de usuarios, con opción de pausar o revertir si hay problemas.</dd>
+  <dt>TestFlight</dt><dd>Canal oficial de beta de Apple para distribuir builds a testers antes de publicar en App Store.</dd>
+  <dt>Fastlane</dt><dd>Herramienta de automatización de release móvil (firmar, subir a Play/App Store) integrable en el CI.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Crea <code>.github/workflows/ci.yml</code> para la <code>04-shop-app</code> con los pasos <code>format</code> → <code>analyze</code> → <code>test --coverage</code>. Abre un PR y verifica que el check aparece.</li>
+    <li>Cambia la versión en <code>pubspec.yaml</code> a <code>1.0.1+2</code> y construye un AAB; confirma que <code>versionCode=2</code> en el manifiesto resultante.</li>
+    <li>Añade el job <code>build</code> que dependa de <code>quality</code> (<code>needs:</code>) y suba el AAB como artifact, inyectando el build number desde <code>github.run_number</code>.</li>
+    <li><strong>Reto:</strong> configura el step de firma en el CI: guarda el keystore como secret base64, decodifícalo en un step y genera un AAB firmado en CI. Verifica con <code>jarsigner -verify</code> que el artefacto del pipeline está correctamente firmado, sin que ninguna credencial aparezca en el repo ni en los logs.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 6
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

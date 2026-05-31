@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 2 · Proyecto: To-Do app completa</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>L18 · Proyecto: To-Do app completa</h1>
+  <div class="meta">
+    <span class="chip">Fase 2 · Interacción y estado local</span>
+    <span class="chip">02-todo-app</span>
+    <span class="chip">~70 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Integrar todo lo de la Fase 2: <code>setState</code>, formulario, navegación y persistencia, en una app real.</li>
+    <li>Implementar el CRUD completo de tareas: añadir, editar, completar y eliminar.</li>
+    <li>Organizar el proyecto en archivos (model / screens) y cargar/guardar la lista con <code>shared_preferences</code>.</li>
+  </ul>
+</section>
+
+<h2>Qué vamos a construir</h2>
+<p>
+  Tu primera app "de verdad": una lista de tareas que persiste. La pantalla principal muestra las tareas con un
+  checkbox para completarlas y un gesto para borrarlas. Un <code>FloatingActionButton</code> abre un formulario para
+  crear una nueva (navegación + resultado de vuelta). Tocar una tarea abre su detalle, donde se puede editar. Todo
+  el estado vive con <code>setState</code> en la pantalla principal, y cada cambio se guarda en <code>shared_preferences</code>.
+</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>
+    Es el clásico <strong>CRUD de un recurso</strong> (como un <code>resource controller</code> de Laravel: index, create, store, edit,
+    update, destroy), pero todo en el cliente y sin base de datos relacional. La "tabla" es una <code>List&lt;Task&gt;</code> en
+    memoria; el "<code>migrate</code>" es serializar a JSON en <code>shared_preferences</code>. La diferencia mental: aquí cada mutación de
+    la lista <strong>redibuja la UI sola</strong> vía <code>setState</code> — no hay request ni recarga de página.
+  </p>
+</div>
+
+<h2>Estructura del proyecto</h2>
+<p>Mantenemos los archivos separados por responsabilidad. Suficiente para esta fase; la arquitectura por capas llega en la Fase 3.</p>
+
+<p class="code-label">Árbol</p>
+<pre><code>02-todo-app/
+  lib/
+    main.dart            // app entry + MaterialApp + routes
+    models/
+      task.dart          // Task model + toJson/fromJson
+    data/
+      task_storage.dart  // load/save with shared_preferences
+    screens/
+      home_screen.dart   // list + setState state owner
+      task_form_screen.dart  // add/edit form (returns a Task)
+      task_detail_screen.dart // detail + edit/delete
+  pubspec.yaml</code></pre>
+
+<h2>El modelo y el almacenamiento</h2>
+<p>
+  El <code>Task</code> es inmutable y trae un <code>copyWith</code> para producir copias modificadas (patrón clave en Flutter:
+  no mutamos, creamos uno nuevo). <code>TaskStorage</code> encapsula el JSON y <code>shared_preferences</code>.
+</p>
+
+<p class="code-label">Dart · models/task.dart</p>
+<pre><code>class Task {
+  final String id;
+  final String title;
+  final String notes;
+  final bool done;
+
+  const Task({
+    required this.id,
+    required this.title,
+    this.notes = '',
+    this.done = false,
+  });
+
+  Task copyWith({String? title, String? notes, bool? done}) =&gt; Task(
+        id: id,
+        title: title ?? this.title,
+        notes: notes ?? this.notes,
+        done: done ?? this.done,
+      );
+
+  Map&lt;String, dynamic&gt; toJson() =&gt;
+      {'id': id, 'title': title, 'notes': notes, 'done': done};
+
+  factory Task.fromJson(Map&lt;String, dynamic&gt; json) =&gt; Task(
+        id: json['id'] as String,
+        title: json['title'] as String,
+        notes: json['notes'] as String? ?? '',
+        done: json['done'] as bool? ?? false,
+      );
+}</code></pre>
+
+<p class="code-label">Dart · data/task_storage.dart</p>
+<pre><code>import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../models/task.dart';
+
+class TaskStorage {
+  static const _key = 'tasks';
+
+  Future&lt;List&lt;Task&gt;&gt; load() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_key);
+    if (raw == null) return [];
+    final list = jsonDecode(raw) as List&lt;dynamic&gt;;
+    return list
+        .map((e) =&gt; Task.fromJson(e as Map&lt;String, dynamic&gt;))
+        .toList();
+  }
+
+  Future&lt;void&gt; save(List&lt;Task&gt; tasks) async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = jsonEncode(tasks.map((t) =&gt; t.toJson()).toList());
+    await prefs.setString(_key, raw);
+  }
+}</code></pre>
+
+<h2>La pantalla principal: dueña del estado</h2>
+<p>
+  <code>HomeScreen</code> es un <code>StatefulWidget</code> que posee la <code>List&lt;Task&gt;</code>. En <code>initState</code> carga las tareas
+  guardadas. Cada operación (toggle, delete, add, edit) muta la lista dentro de <code>setState</code> y luego persiste.
+</p>
+
+<p class="code-label">Dart · screens/home_screen.dart (extracto)</p>
+<pre><code>class _HomeScreenState extends State&lt;HomeScreen&gt; {
+  final _storage = TaskStorage();
+  List&lt;Task&gt; _tasks = [];
+  bool _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadTasks();
+  }
+
+  Future&lt;void&gt; _loadTasks() async {
+    final tasks = await _storage.load();
+    if (!mounted) return;
+    setState(() {
+      _tasks = tasks;
+      _loading = false;
+    });
+  }
+
+  Future&lt;void&gt; _persist() =&gt; _storage.save(_tasks);
+
+  void _toggle(Task task) {
+    setState(() {
+      final i = _tasks.indexWhere((t) =&gt; t.id == task.id);
+      _tasks[i] = _tasks[i].copyWith(done: !_tasks[i].done);
+    });
+    _persist();
+  }
+
+  void _delete(Task task) {
+    setState(() =&gt; _tasks.removeWhere((t) =&gt; t.id == task.id));
+    _persist();
+  }
+
+  Future&lt;void&gt; _openForm({Task? existing}) async {
+    final result = await Navigator.push&lt;Task&gt;(
+      context,
+      MaterialPageRoute(
+        builder: (_) =&gt; TaskFormScreen(existing: existing),
+      ),
+    );
+    if (result == null || !mounted) return;
+    setState(() {
+      final i = _tasks.indexWhere((t) =&gt; t.id == result.id);
+      if (i == -1) {
+        _tasks.add(result);     // new task
+      } else {
+        _tasks[i] = result;     // edited task
+      }
+    });
+    _persist();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_loading) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(title: const Text('My Tasks')),
+      body: _tasks.isEmpty
+          ? const Center(child: Text('No tasks yet. Add one!'))
+          : ListView.builder(
+              itemCount: _tasks.length,
+              itemBuilder: (context, index) {
+                final task = _tasks[index];
+                return Dismissible(
+                  key: ValueKey(task.id),
+                  onDismissed: (_) =&gt; _delete(task),
+                  background: Container(color: Colors.red),
+                  child: CheckboxListTile(
+                    value: task.done,
+                    title: Text(task.title),
+                    onChanged: (_) =&gt; _toggle(task),
+                    secondary: IconButton(
+                      icon: const Icon(Icons.edit),
+                      onPressed: () =&gt; _openForm(existing: task),
+                    ),
+                  ),
+                );
+              },
+            ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () =&gt; _openForm(),
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte · un solo flujo para crear y editar</span>
+  <p>
+    Reusamos <code>TaskFormScreen</code> para alta y edición: si recibe <code>existing</code>, prellena los campos y conserva el mismo
+    <code>id</code>; si no, genera un <code>id</code> nuevo. La pantalla devuelve el <code>Task</code> con <code>Navigator.pop(context, task)</code> y
+    <code>HomeScreen</code> decide si es alta (no existe el id) o edición (sí existe). Un único camino, menos código.
+  </p>
+</div>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p>
+    <strong>Mutar la lista sin reemplazar el elemento (mutar el <code>Task</code> en sitio) o usar <code>index</code> como <code>key</code> del
+    <code>Dismissible</code>.</strong> Como <code>Task</code> es inmutable, para "completar" creamos uno nuevo con <code>copyWith</code> y lo asignamos
+    en su índice; intentar cambiar un campo <code>final</code> ni compila. Y la <code>key</code> debe ser estable y única por tarea
+    (<code>ValueKey(task.id)</code>), no el índice: si usas el índice, al borrar un elemento Flutter confunde qué fila se eliminó y
+    desaparece la equivocada. Causa raíz: las <code>keys</code> son cómo Flutter identifica widgets entre rebuilds.
+  </p>
+</div>
+
+<div class="callout note">
+  <span class="label">Apunte · y aquí se siente el límite de setState</span>
+  <p>
+    Fíjate en que <code>HomeScreen</code> es el dueño absoluto del estado y todas las pantallas dependen de él. Si mañana la barra
+    inferior mostrara "3 tareas pendientes" o un widget aparte filtrara por etiqueta, tendrías que subir más estado y pasar
+    más callbacks. Justo eso —el estado compartido entre muchas pantallas— es lo que <strong>Riverpod</strong> resolverá en la
+    <strong>Fase 3</strong> moviendo la lista a un <em>provider</em> reactivo.
+  </p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>copyWith</dt><dd>Método que devuelve una copia del objeto inmutable cambiando solo los campos indicados.</dd>
+  <dt>initState</dt><dd>Hook del <code>State</code> que corre una vez al crearse; ideal para cargar datos iniciales (no es <code>async</code>, lanza un <code>Future</code> aparte).</dd>
+  <dt>ListView.builder</dt><dd>Lista perezosa que construye solo los items visibles; eficiente para colecciones largas.</dd>
+  <dt>Dismissible</dt><dd>Widget que permite descartar un item con un gesto de swipe; requiere una <code>key</code> única.</dd>
+  <dt>CheckboxListTile</dt><dd>Fila de lista con checkbox, título y un widget secundario; perfecta para tareas con estado done.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Monta la estructura de carpetas y crea <code>Task</code> + <code>TaskStorage</code>. Verifica con un test rápido en <code>main</code> que guardar y cargar devuelve la misma lista.</li>
+    <li>Implementa <code>HomeScreen</code> con la lista, el toggle y el borrado por swipe. Comprueba que el estado persiste al reiniciar la app.</li>
+    <li>Construye <code>TaskFormScreen</code> reutilizable para alta y edición, con validación del título y retorno del <code>Task</code> vía <code>pop</code>.</li>
+    <li><strong>Reto:</strong> añade un contador "X de Y completadas" en el <code>AppBar</code> y un filtro (todas / pendientes / hechas). Observa cómo, al crecer el estado compartido, empieza a pesar el <code>setState</code> + lifting state up — y anota por qué Riverpod lo simplificaría.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 2
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

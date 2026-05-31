@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 1 · Layout esencial: Row, Column, Stack y compañía</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>Layout esencial: Row, Column, Stack y compañía</h1>
+  <div class="meta">
+    <span class="chip">Fase 1 — Flutter UI</span>
+    <span class="chip">01-ui-profile-card</span>
+    <span class="chip">~65 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Componer UI con los Widgets de layout base: <code>Row</code>, <code>Column</code>, <code>Stack</code>.</li>
+    <li>Usar Widgets de espaciado y caja: <code>Container</code>, <code>Padding</code>, <code>SizedBox</code>, <code>Align</code>, <code>Center</code>.</li>
+    <li>Controlar la distribución con <code>mainAxisAlignment</code> y <code>crossAxisAlignment</code>.</li>
+    <li>Repartir el espacio sobrante con <code>Expanded</code> y <code>Flexible</code>.</li>
+  </ul>
+</section>
+
+<h2>Layout = composición, no propiedades CSS</h2>
+<p>
+En la web tienes <em>una</em> caja (el <code>div</code>) y le aplicas decenas de propiedades CSS (<code>display</code>,
+<code>flex</code>, <code>padding</code>, <code>position</code>...). En Flutter el enfoque es el opuesto: muchos Widgets
+<strong>pequeños y especializados</strong> que envuelven a otros. ¿Quieres centrar? Envuelves en <code>Center</code>.
+¿Padding? <code>Padding</code>. ¿Apilar en horizontal? <code>Row</code>. El layout se construye <strong>anidando</strong>,
+y cada Widget hace una cosa.
+</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>
+    Si vienes de maquetar con Flexbox: <code>Row</code> es <code>display:flex; flex-direction:row</code> y
+    <code>Column</code> es <code>flex-direction:column</code>. <code>mainAxisAlignment</code> equivale a
+    <code>justify-content</code> y <code>crossAxisAlignment</code> a <code>align-items</code>. <code>Expanded</code> es
+    el <code>flex-grow:1</code> de un hijo. La gran diferencia con tus <code>.phtml</code>/Blade: no hay una hoja CSS
+    aparte — el "estilo de layout" es <strong>parte del árbol de Widgets</strong>, en el mismo Dart, junto al contenido.
+  </p>
+</div>
+
+<h2>Row y Column: los ejes</h2>
+<p>
+Ambos colocan una lista de <code>children</code> en línea. <code>Row</code> en horizontal, <code>Column</code> en
+vertical. Cada uno tiene dos ejes: el <strong>main axis</strong> (la dirección en que apila) y el <strong>cross
+axis</strong> (el perpendicular). En una <code>Row</code> el main es horizontal; en una <code>Column</code> es vertical.
+</p>
+
+<p class="code-label">Dart — Row con alineaciones</p>
+<pre><code>Row(
+  // Distribute children along the horizontal (main) axis.
+  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  // Align children on the vertical (cross) axis.
+  crossAxisAlignment: CrossAxisAlignment.center,
+  children: const [
+    Icon(Icons.person),
+    Text('Alexis Gonzalez'),
+    Icon(Icons.more_vert),
+  ],
+)</code></pre>
+
+<p>
+Valores útiles de <code>mainAxisAlignment</code>: <code>start</code>, <code>center</code>, <code>end</code>,
+<code>spaceBetween</code>, <code>spaceAround</code>, <code>spaceEvenly</code>. Para
+<code>crossAxisAlignment</code>: <code>start</code>, <code>center</code>, <code>end</code>, <code>stretch</code>.
+</p>
+
+<h2>Container, Padding, SizedBox: caja y espacio</h2>
+<p>
+<strong><code>Container</code></strong> es la navaja suiza: combina padding, margin, color, borde, radio,
+restricciones de tamaño y decoración en un solo Widget. <strong><code>Padding</code></strong> solo añade espacio
+interior. <strong><code>SizedBox</code></strong> es una caja de tamaño fijo, ideal como <em>separador</em> entre
+hijos de una <code>Row</code>/<code>Column</code>.
+</p>
+
+<p class="code-label">Dart — Container y separadores</p>
+<pre><code>Container(
+  padding: const EdgeInsets.all(16),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(16),
+    boxShadow: const [
+      BoxShadow(blurRadius: 8, color: Color(0x1A000000)),
+    ],
+  ),
+  child: Column(
+    children: const [
+      Text('Senior Backend Engineer'),
+      SizedBox(height: 8), // vertical gap between children
+      Text('PHP · Laravel · Magento 2'),
+    ],
+  ),
+)</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>
+    Para separaciones simples, <code>SizedBox(height: 8)</code> o <code>SizedBox(width: 8)</code> es más claro y
+    barato que envolver en <code>Padding</code>. Y desde Flutter reciente, <code>Row</code>/<code>Column</code>
+    aceptan el parámetro <code>spacing:</code> para un hueco uniforme entre hijos sin meter <code>SizedBox</code>
+    a mano. Reserva <code>Container</code> para cuando de verdad necesitas color/decoración; si solo quieres padding,
+    usa <code>Padding</code> (comunica mejor la intención).
+  </p>
+</div>
+
+<h2>Center y Align: posicionar dentro del espacio disponible</h2>
+<p>
+<code>Center</code> coloca a su <code>child</code> en el centro del espacio que tiene. <code>Align</code> generaliza:
+con <code>alignment: Alignment.topRight</code> (u otro) lo pega a una esquina o borde. Ambos toman tanto espacio como
+les den los constraints (tema de la próxima lección).
+</p>
+
+<h2>Stack: superponer en capas (eje Z)</h2>
+<p>
+<code>Stack</code> apila hijos <strong>uno encima de otro</strong>, como capas. Combinado con <code>Positioned</code>
+colocas un hijo en coordenadas concretas respecto al Stack. Es el "position: relative/absolute" de Flutter, perfecto
+para un badge sobre un avatar o un texto sobre una imagen.
+</p>
+
+<p class="code-label">Dart — Stack con Positioned</p>
+<pre><code>Stack(
+  children: [
+    const CircleAvatar(radius: 48, child: Icon(Icons.person, size: 48)),
+    Positioned(
+      right: 0,
+      bottom: 0,
+      child: Container(
+        padding: const EdgeInsets.all(4),
+        decoration: const BoxDecoration(
+          color: Colors.green,
+          shape: BoxShape.circle,
+        ),
+        child: const Icon(Icons.check, size: 14, color: Colors.white),
+      ),
+    ),
+  ],
+)</code></pre>
+
+<h2>Expanded y Flexible: repartir el espacio sobrante</h2>
+<p>
+Dentro de una <code>Row</code> o <code>Column</code>, <code>Expanded</code> hace que su hijo
+<strong>ocupe todo el espacio libre del main axis</strong>; con varios, el <code>flex</code> reparte
+proporcionalmente. <code>Flexible</code> es más suave: <em>permite</em> al hijo encoger hasta su tamaño natural sin
+forzarlo a llenar. Son la herramienta para que un layout no se desborde (lo veremos a fondo en la próxima lección).
+</p>
+
+<p class="code-label">Dart — Expanded reparte 1:2</p>
+<pre><code>Row(
+  children: [
+    Expanded(flex: 1, child: Container(color: Colors.blue, height: 40)),
+    Expanded(flex: 2, child: Container(color: Colors.cyan, height: 40)),
+  ],
+)</code></pre>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p>
+    Usar <code>Expanded</code> como hijo directo de un <code>Container</code> o un <code>Center</code> y recibir
+    <em>"Expanded widgets must be placed inside Flex widgets"</em>. Causa raíz: <code>Expanded</code> y
+    <code>Flexible</code> solo tienen sentido dentro de un <strong>Flex</strong> (<code>Row</code>, <code>Column</code>),
+    porque su trabajo es repartir el <em>espacio sobrante del main axis</em> — y un <code>Container</code> no tiene main
+    axis ni "hijos a repartir". Solución: pon el <code>Expanded</code> directamente como hijo de la <code>Row</code> o
+    <code>Column</code> correspondiente.
+  </p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>Row / Column</dt><dd>Widgets Flex que apilan sus <code>children</code> en horizontal / vertical respectivamente.</dd>
+  <dt>main axis / cross axis</dt><dd>Eje de apilado (main) y su perpendicular (cross). En <code>Row</code> el main es horizontal; en <code>Column</code>, vertical.</dd>
+  <dt>mainAxisAlignment / crossAxisAlignment</dt><dd>Distribución de los hijos a lo largo del main axis y alineación en el cross axis (≈ <code>justify-content</code> / <code>align-items</code>).</dd>
+  <dt>Container</dt><dd>Widget "todo en uno": padding, margin, color, borde, decoración y tamaño.</dd>
+  <dt>SizedBox</dt><dd>Caja de tamaño fijo; muy usado como separador entre hijos.</dd>
+  <dt>Stack / Positioned</dt><dd>Apilado en capas (eje Z); <code>Positioned</code> coloca un hijo con coordenadas dentro del Stack.</dd>
+  <dt>Expanded / Flexible</dt><dd>Dentro de un Flex, reparten el espacio sobrante; <code>Expanded</code> fuerza a llenar, <code>Flexible</code> lo permite.</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Construye una <code>Row</code> con tres <code>StatLabel</code> (posts, followers, following) y prueba los seis valores de <code>mainAxisAlignment</code>. Anota cuál te gusta para una fila de stats.</li>
+    <li>Crea una tarjeta con <code>Container</code> (padding 16, radio 16, sombra suave) que contenga un <code>CircleAvatar</code> y, debajo, nombre y rol separados por <code>SizedBox</code>.</li>
+    <li>Usa un <code>Stack</code> para poner un badge verde "online" en la esquina inferior derecha del avatar.</li>
+    <li><strong>Reto:</strong> maqueta una barra de acciones con dos botones donde el primero ocupe 1 parte y el segundo 2 partes del ancho, usando <code>Expanded</code> con <code>flex</code>. Luego cambia uno a <code>Flexible</code> y describe la diferencia visual.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 1 — Flutter UI
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>

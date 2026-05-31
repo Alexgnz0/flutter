@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 1 · StatelessWidget vs StatefulWidget y build()</title>
+<style>
+:root{--flutter-deep:#02569b;--flutter-blue:#0553b1;--flutter-sky:#13b9fd;--flutter-navy:#042b59;--ink:#202124;--muted:#5f6368;--rule:#dadce0;--surface:#fff;--surface-alt:#f1f3f4;--code-bg:#f6f8fa;--note-bd:#1a73e8;--note-bg:#e8f0fe;--warn-bd:#f9ab00;--warn-bg:#fef7e0;--analogy-bd:#5f6368;--analogy-bg:#f1f3f4;--font-ui:"Google Sans","Roboto","Inter","Segoe UI",system-ui,sans-serif;--font-mono:"Roboto Mono","JetBrains Mono","SF Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{font-family:var(--font-ui);color:var(--ink);line-height:1.65;font-size:15px;max-width:840px;margin:0 auto;padding:2.4rem 1.6rem 4rem;background:var(--surface);-webkit-font-smoothing:antialiased}
+.lesson-header{background:linear-gradient(120deg,var(--flutter-deep) 0%,var(--flutter-sky) 100%);color:#fff;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:2rem}
+.lesson-header .brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.lesson-header .brand svg{width:26px;height:32px;display:block}
+.lesson-header .brand .course{font-size:.82rem;font-weight:500;letter-spacing:.02em;opacity:.92}
+.lesson-header h1{font-size:1.95rem;font-weight:700;margin:0 0 .9rem;line-height:1.18}
+.lesson-header .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.lesson-header .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:500}
+h2{font-size:1.32rem;font-weight:600;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:2px solid var(--flutter-sky)}
+h3{font-size:1.05rem;font-weight:600;margin-top:1.5rem;color:var(--flutter-deep)}
+a{color:var(--flutter-blue)}strong{font-weight:600}
+.goals{background:var(--surface-alt);border-radius:12px;padding:1.1rem 1.3rem}
+.goals h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.goals ul{margin:.5rem 0 0;padding-left:1.2rem}.goals li{margin:.25rem 0}
+.callout{border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.callout .label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout p:last-child{margin-bottom:0}
+.analogy{background:var(--analogy-bg);border-left:4px solid var(--analogy-bd)}.analogy .label{color:var(--analogy-bd)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-bd)}.note .label{color:var(--note-bd)}
+.pitfall{background:var(--warn-bg);border-left:4px solid var(--warn-bd)}.pitfall .label{color:#b06000}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:.12em .35em;border-radius:4px}
+pre{font-family:var(--font-mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.code-label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 -.5rem}
+.glossary dt{font-family:var(--font-mono);font-weight:600;color:var(--flutter-deep);margin-top:.6rem}
+.glossary dd{margin:0 0 .25rem 0}
+.exercises{border:1.5px solid var(--flutter-sky);border-radius:12px;padding:1.1rem 1.3rem;margin-top:1.8rem}
+.exercises h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.exercises ol{margin:.4rem 0 0;padding-left:1.3rem}.exercises li{margin:.3rem 0}
+.handwriting{margin-top:2rem;page-break-inside:avoid}
+.handwriting h2{border:0;padding:0;font-size:1.05rem;color:var(--flutter-deep)}
+.handwriting .lines{background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 31px,var(--rule) 32px);height:210px;border:1px solid var(--rule);border-radius:10px;margin-top:.5rem}
+.lesson-footer{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.76rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.lesson-footer .mark{display:flex;align-items:center;gap:.4rem}.lesson-footer .mark svg{width:13px;height:16px}
+@media print{@page{size:A4;margin:15mm 14mm}body{max-width:none;padding:0;font-size:10.8pt}h2{page-break-after:avoid}pre,.callout,.exercises,.handwriting,.goals{page-break-inside:avoid}.lesson-header,.goals,.callout,.exercises,pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:var(--ink);text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="brand">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#ffffff" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#ffffff" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#e6f4ff" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#cfe9ff" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    <div class="course">Flutter &amp; Dart · de 0 a experto</div>
+  </div>
+  <h1>StatelessWidget vs StatefulWidget y build()</h1>
+  <div class="meta">
+    <span class="chip">Fase 1 — Flutter UI</span>
+    <span class="chip">01-ui-profile-card</span>
+    <span class="chip">~55 min</span>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>Objetivos de la lección</h2>
+  <ul>
+    <li>Distinguir cuándo usar <code>StatelessWidget</code> y cuándo <code>StatefulWidget</code>.</li>
+    <li>Entender que las <em>props</em> de un Widget son <strong>inmutables</strong> (campos <code>final</code>).</li>
+    <li>Comprender qué es el objeto <code>State</code>, por qué es persistente y cómo dispara rebuilds con <code>setState</code>.</li>
+    <li>Conocer el ciclo básico: construcción, <code>build</code>, actualización y disposición.</li>
+  </ul>
+</section>
+
+<h2>Dos sabores de Widget</h2>
+<p>
+Casi todo lo que construyes hereda de uno de dos tipos. Un <strong><code>StatelessWidget</code></strong> describe
+una UI que solo depende de su <em>configuración de entrada</em> (sus props): mismos inputs &rarr; mismo render.
+Un <strong><code>StatefulWidget</code></strong> describe una UI que tiene <em>estado mutable interno</em> que puede
+cambiar durante su vida (un contador, si un switch está activado, el texto de un campo), y que debe repintarse
+cuando ese estado cambia.
+</p>
+
+<div class="callout analogy">
+  <span class="label">Equivalente en PHP / Laravel / Magento</span>
+  <p>
+    Un <code>StatelessWidget</code> es como un <strong>componente Blade "puro"</strong>
+    (<code>&lt;x-avatar :url="$url" /&gt;</code>): recibe props, pinta y no recuerda nada entre invocaciones.
+    Un <code>StatefulWidget</code> se parece a un <strong>componente Livewire</strong> con propiedades que cambian
+    y re-renderizan el componente: tiene memoria propia (el <code>State</code>) que sobrevive entre re-renders y, al
+    mutarla, dispara un nuevo render. La diferencia: aquí no hay round-trip al servidor, todo ocurre en el dispositivo.
+  </p>
+</div>
+
+<h2>StatelessWidget: props inmutables</h2>
+<p>
+Sus campos son <code>final</code>: se fijan en el constructor y no cambian. Si necesitas otra apariencia, el
+<em>padre</em> crea una nueva instancia con otros valores. El propio Widget nunca se muta a sí mismo.
+</p>
+
+<p class="code-label">Dart — StatelessWidget</p>
+<pre><code>class StatLabel extends StatelessWidget {
+  // Immutable props: set once via the constructor, never reassigned.
+  final String value;
+  final String label;
+
+  const StatLabel({super.key, required this.value, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(value, style: theme.textTheme.titleLarge),
+        Text(label, style: theme.textTheme.bodySmall),
+      ],
+    );
+  }
+}</code></pre>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>
+    El parámetro <code>required</code> es null-safety en acción: el compilador <strong>obliga</strong> a pasar
+    <code>value</code> y <code>label</code>. Nada de "ups, olvidé un dato y peta en runtime" como con un array
+    asociativo en PHP. Y como todo es <code>final</code>, puedes marcar el constructor <code>const</code> y ganar
+    la optimización de reutilización entre rebuilds.
+  </p>
+</div>
+
+<h2>StatefulWidget: el Widget y su State son dos objetos</h2>
+<p>
+Aquí está la pieza que suele chocar al venir de otros frameworks: un <code>StatefulWidget</code> se divide en
+<strong>dos clases</strong>. El Widget en sí (inmutable, con sus props <code>final</code>) y un objeto
+<code>State&lt;T&gt;</code> aparte que <strong>sí es mutable y persistente</strong>. ¿Por qué? Porque el Widget se
+recrea constantemente en cada rebuild del padre, pero el <code>State</code> sobrevive a esas recreaciones: Flutter
+lo mantiene asociado a su posición en el árbol. Ahí guardas lo que debe recordarse.
+</p>
+
+<p class="code-label">Dart — StatefulWidget + State</p>
+<pre><code>class FollowButton extends StatefulWidget {
+  final String username;
+  const FollowButton({super.key, required this.username});
+
+  @override
+  State&lt;FollowButton&gt; createState() =&gt; _FollowButtonState();
+}
+
+class _FollowButtonState extends State&lt;FollowButton&gt; {
+  // Mutable state lives here, not in the widget itself.
+  bool _following = false;
+
+  void _toggle() {
+    // setState tells Flutter: "my state changed, rebuild me".
+    setState(() {
+      _following = !_following;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Note: access props through `widget.` (e.g. widget.username).
+    return FilledButton(
+      onPressed: _toggle,
+      child: Text(_following ? 'Following' : 'Follow ${widget.username}'),
+    );
+  }
+}</code></pre>
+
+<p>
+Tres detalles importantes: (1) accedes a las props del Widget desde el <code>State</code> con
+<code>widget.username</code>; (2) <code>setState</code> no "actualiza la pantalla" directamente: marca al elemento
+como sucio y Flutter programa un rebuild que vuelve a llamar a <code>build</code>; (3) <code>UI = f(state)</code>
+sigue vigente: tú cambias el dato (<code>_following</code>) y la UI se recalcula sola, nunca tocas widgets "a mano".
+</p>
+
+<h2>El ciclo de vida básico del State</h2>
+<ul>
+  <li><strong><code>createState()</code></strong>: Flutter crea el objeto <code>State</code> una vez, al insertar el Widget en el árbol.</li>
+  <li><strong><code>initState()</code></strong>: se ejecuta una sola vez tras la creación. Aquí inicializas controladores, suscripciones, etc.</li>
+  <li><strong><code>build()</code></strong>: se llama cada vez que hay que repintar (al inicio, tras <code>setState</code>, o si el padre reconstruye).</li>
+  <li><strong><code>dispose()</code></strong>: se llama cuando el Widget sale del árbol. Aquí liberas recursos (controllers, streams).</li>
+</ul>
+
+<div class="callout note">
+  <span class="label">Apunte</span>
+  <p>
+    Regla práctica: <strong>empieza siempre con <code>StatelessWidget</code></strong>. Solo conviértelo a
+    <code>StatefulWidget</code> cuando un dato debe cambiar <em>dentro</em> de ese Widget y persistir entre rebuilds.
+    En el proyecto de esta fase (profile-card) casi todo será <code>Stateless</code>; el estado real llegará en la
+    Fase 2 con formularios e interacción.
+  </p>
+</div>
+
+<div class="callout pitfall">
+  <span class="label">Error común</span>
+  <p>
+    Mutar una variable de estado <strong>sin</strong> envolverla en <code>setState</code> ("cambié <code>_following</code>
+    pero la UI no se actualiza"). Causa raíz: Flutter no observa tus campos. Asignar
+    <code>_following = true</code> a secas cambia el valor en memoria pero <strong>no marca al Widget para rebuild</strong>,
+    así que <code>build</code> nunca se vuelve a ejecutar y ves el estado viejo. <code>setState</code> es justamente la
+    señal "este State cambió, vuelve a llamar a build". El error gemelo es lo contrario: meter trabajo pesado o llamadas
+    de red <em>dentro</em> del callback de <code>setState</code> — ahí solo deben ir las mutaciones de estado, rápidas y
+    síncronas.
+  </p>
+</div>
+
+<h2>Mini-glosario</h2>
+<dl class="glossary">
+  <dt>StatelessWidget</dt><dd>Widget cuya apariencia depende solo de sus props inmutables; no recuerda nada entre rebuilds.</dd>
+  <dt>StatefulWidget</dt><dd>Widget con estado mutable interno; se compone de la clase Widget (inmutable) + una clase <code>State</code>.</dd>
+  <dt>State&lt;T&gt;</dt><dd>Objeto persistente y mutable asociado a un <code>StatefulWidget</code>; sobrevive a los rebuilds del Widget.</dd>
+  <dt>setState()</dt><dd>Método que marca al <code>State</code> como sucio para que Flutter vuelva a ejecutar <code>build</code>.</dd>
+  <dt>initState() / dispose()</dt><dd>Ganchos del ciclo de vida: inicialización única y liberación de recursos.</dd>
+  <dt>widget.</dt><dd>Desde un <code>State</code>, prefijo para acceder a las props del Widget asociado (ej. <code>widget.username</code>).</dd>
+</dl>
+
+<section class="exercises">
+  <h2>Ejercicios y reto</h2>
+  <ol>
+    <li>Escribe un <code>StatelessWidget</code> llamado <code>InfoRow</code> que reciba un <code>IconData</code> y un <code>String</code> y los muestre en una <code>Row</code>. Hazlo <code>const</code>-construible.</li>
+    <li>Convierte el <code>FollowButton</code> para que, además, lleve un contador interno de cuántas veces se ha pulsado y lo muestre. Identifica qué dato vive en el <code>State</code>.</li>
+    <li>Añade <code>initState</code> y <code>dispose</code> con un <code>debugPrint</code> en cada uno; corre la app y observa en consola cuándo se llaman al navegar fuera y volver.</li>
+    <li><strong>Reto:</strong> sin usar <code>setState</code>, intenta cambiar el texto del botón asignando directamente <code>_following = true</code> en <code>onPressed</code>. Explica por escrito por qué la UI no cambia y qué hace exactamente <code>setState</code> que tu asignación no hace.</li>
+  </ol>
+</section>
+
+<section class="handwriting">
+  <h2>Mis notas</h2>
+  <textarea class="notes-input" placeholder="Escribe aqui tus notas... (se guardan en este navegador y se sincronizan con el indice)"></textarea>
+  <div class="notes-saved">Guardado</div>
+  <div class="notes-print"></div>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+
+<footer class="lesson-footer">
+  <span class="mark">
+    <svg viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg" aria-label="Flutter">
+      <path fill="#02569b" d="M157.666 0 0 157.667l48.8 48.8L255.267 0z"/>
+      <path fill="#02569b" d="M156.567 145.396 72.892 229.07l48.913 49.444 48.71-48.71 84.752-84.408z"/>
+      <path fill="#042b59" d="m121.805 278.514 37.011 37.012h96.451l-84.752-84.722z"/>
+      <path fill="#13b9fd" d="m72.434 229.529 48.715-48.715 48.464 48.464-48.71 48.71z"/>
+    </svg>
+    Flutter &amp; Dart · Fase 1 — Flutter UI
+  </span>
+  <span>Fecha: __ / __ / ____</span>
+</footer>
+
+<style>
+.handwriting .notes-input{width:100%;min-height:190px;font-family:var(--font-ui);font-size:.95rem;line-height:1.6;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.7rem .8rem;resize:vertical;background:#fffdf6;margin-top:.5rem}
+.handwriting .notes-input:focus{outline:none;border-color:var(--flutter-sky)}
+.handwriting .notes-saved{font-size:.72rem;font-weight:600;color:#1e8e3e;height:1.1em;opacity:0;transition:opacity .2s;margin:.25rem 0}
+.handwriting .notes-saved.show{opacity:1}
+.handwriting .notes-print{display:none}
+.handwriting .lines{display:none}
+@media print{
+  .handwriting .notes-input,.handwriting .notes-saved{display:none!important}
+  .handwriting .notes-print{display:block;white-space:pre-wrap;font-size:11pt;line-height:1.7;margin-top:.4rem}
+  .handwriting .lines{display:block}
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/leccion-(\d+)/);
+  var ta=document.querySelector(".handwriting .notes-input");
+  if(!m||!ta)return;
+  var key="flutterCourse:note:"+parseInt(m[1],10);
+  var pr=document.querySelector(".handwriting .notes-print");
+  var sv=document.querySelector(".handwriting .notes-saved");
+  var t=0;
+  try{var v=localStorage.getItem(key);if(v!=null)ta.value=v;}catch(e){}
+  pr.textContent=ta.value;
+  ta.addEventListener("input",function(){
+    try{if(ta.value.trim())localStorage.setItem(key,ta.value);else localStorage.removeItem(key);}catch(e){}
+    pr.textContent=ta.value;
+    sv.classList.add("show");clearTimeout(t);t=setTimeout(function(){sv.classList.remove("show");},900);
+  });
+  window.addEventListener("storage",function(e){if(e.key===key){try{var nv=localStorage.getItem(key)||"";ta.value=nv;pr.textContent=nv;}catch(err){}}});
+})();
+</script>
+</body>
+</html>
